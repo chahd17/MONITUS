@@ -1,0 +1,5890 @@
+[
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "237",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "198",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "210",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "206",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "245",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-01T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "198",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "222",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-02T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "206",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "186",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-03T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "178",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-04T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "107",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "174",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "203",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-05T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "136",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "122",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-06T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "155",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "134",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "100",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-07T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "130",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "214",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "219",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-08T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "197",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "221",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "189",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "130",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-09T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "214",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "210",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-10T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "111",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "178",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-11T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "200",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-12T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "186",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "113",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "115",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-13T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "112",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "129",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-14T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "188",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-15T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "132",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-16T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "174",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "222",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-17T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "210",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "178",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-18T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "174",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "136",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-19T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "133",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-20T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "121",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "114",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "132",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "123",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "114",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-21T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "225",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-22T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "174",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "188",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "149",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "190",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "129",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-23T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "1",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "121",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "135",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-24T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "86",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "108",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "121",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "103",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "115",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "78",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-25T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "119",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "114",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "149",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-26T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "170",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "109",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "137",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "126",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "99",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-27T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "135",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "79",
+    "ili_pne_visits": "0",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "110",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-28T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "221",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "212",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "197",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-29T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "170",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "188",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-11-30T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "27",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "199",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "133",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "193",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-01T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "197",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "200",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-02T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "184",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "182",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-03T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "137",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "163",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "111",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-04T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "155",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "112",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-05T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "114",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "230",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-06T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "186",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "209",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "217",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-07T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "155",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "202",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "184",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "129",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-08T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "201",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-09T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "198",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-10T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "134",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "132",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "113",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-11T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "119",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "124",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-12T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "126",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "222",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "222",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "221",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "202",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-13T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "206",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "242",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "200",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "201",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-14T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "190",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "226",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "202",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "214",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-15T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "240",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "223",
+    "ili_pne_visits": "35",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "182",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "155",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-16T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "218",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "221",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "202",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "217",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-17T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "197",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "155",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-18T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "217",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-19T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "236",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "226",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "242",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "35",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "203",
+    "ili_pne_visits": "31",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "267",
+    "ili_pne_visits": "41",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-20T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "37",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "240",
+    "ili_pne_visits": "44",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "262",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "268",
+    "ili_pne_visits": "32",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "224",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "195",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "281",
+    "ili_pne_visits": "66",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "32",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-21T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "31",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "241",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "271",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "285",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "228",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "252",
+    "ili_pne_visits": "49",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "283",
+    "ili_pne_visits": "55",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "214",
+    "ili_pne_visits": "41",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-22T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "170",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "223",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "219",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "269",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "202",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "186",
+    "ili_pne_visits": "44",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-23T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "223",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "199",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "210",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "221",
+    "ili_pne_visits": "36",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "199",
+    "ili_pne_visits": "54",
+    "ili_pne_admissions": "13"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-24T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "215",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "41",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "41",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "37",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-25T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "212",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "206",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "209",
+    "ili_pne_visits": "52",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "185",
+    "ili_pne_visits": "52",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "207",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-26T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "218",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "270",
+    "ili_pne_visits": "55",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "297",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "329",
+    "ili_pne_visits": "50",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "284",
+    "ili_pne_visits": "65",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "47",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "285",
+    "ili_pne_visits": "57",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "189",
+    "ili_pne_visits": "48",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-27T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "242",
+    "ili_pne_visits": "58",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "230",
+    "ili_pne_visits": "60",
+    "ili_pne_admissions": "13"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "308",
+    "ili_pne_visits": "57",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "289",
+    "ili_pne_visits": "32",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "273",
+    "ili_pne_visits": "61",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "228",
+    "ili_pne_visits": "50",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "253",
+    "ili_pne_visits": "57",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "58",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-28T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "204",
+    "ili_pne_visits": "59",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "245",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "290",
+    "ili_pne_visits": "47",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "314",
+    "ili_pne_visits": "53",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "258",
+    "ili_pne_visits": "65",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "220",
+    "ili_pne_visits": "51",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "240",
+    "ili_pne_visits": "53",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "171",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-29T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "56",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "218",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "242",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "286",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "246",
+    "ili_pne_visits": "65",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "47",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "230",
+    "ili_pne_visits": "49",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-30T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "45",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "27",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "50",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "200",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "170",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "66",
+    "ili_pne_admissions": "12"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2021-12-31T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "199",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "186",
+    "ili_pne_visits": "31",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "13"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-01T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "55",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "11"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "215",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "220",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "243",
+    "ili_pne_visits": "51",
+    "ili_pne_admissions": "13"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "36",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "217",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "44",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-02T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "222",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "269",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "265",
+    "ili_pne_visits": "31",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "232",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "213",
+    "ili_pne_visits": "49",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "184",
+    "ili_pne_visits": "46",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-03T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "179",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "12"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "235",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "273",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "34",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "203",
+    "ili_pne_visits": "42",
+    "ili_pne_admissions": "13"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "43",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-04T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "40",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "12"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "216",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "253",
+    "ili_pne_visits": "36",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "199",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "201",
+    "ili_pne_visits": "36",
+    "ili_pne_admissions": "14"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "137",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-05T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "178",
+    "ili_pne_visits": "38",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "187",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "212",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "273",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "27",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-06T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "134",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "10"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "39",
+    "ili_pne_admissions": "12"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "149",
+    "ili_pne_visits": "22",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-07T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "129",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "184",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "153",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "9"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "123",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-08T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "135",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "29",
+    "ili_pne_admissions": "11"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "124",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-09T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "126",
+    "ili_pne_visits": "27",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "163",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "11"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "219",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "293",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "32",
+    "ili_pne_admissions": "12"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "211",
+    "ili_pne_visits": "26",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-10T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "176",
+    "ili_pne_visits": "27",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "161",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "169",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "122",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "30",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "136",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-11T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "126",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "190",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "205",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "33",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "174",
+    "ili_pne_visits": "19",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "20",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-12T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "157",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "194",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "183",
+    "ili_pne_visits": "25",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "28",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-13T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "129",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "208",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "207",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "210",
+    "ili_pne_visits": "24",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "137",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-14T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "119",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "124",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "101",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "121",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "102",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-15T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "100",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "18",
+    "ili_pne_admissions": "8"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "122",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "130",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "105",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "123",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "94",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-16T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "108",
+    "ili_pne_visits": "17",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "158",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "149",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "135",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "23",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-17T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "117",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "148",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "193",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "197",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "196",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "175",
+    "ili_pne_visits": "15",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "112",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-18T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "21",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "212",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "230",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "180",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "163",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "16",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-19T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "132",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "178",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "177",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "156",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "130",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "6"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-20T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "168",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "142",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "137",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "130",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "124",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-21T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "122",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "141",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "122",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "119",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-22T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "13",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "114",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "115",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "121",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "98",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "99",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-23T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "101",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "152",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "192",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "181",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "163",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-24T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "191",
+    "ili_pne_visits": "11",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "166",
+    "ili_pne_visits": "12",
+    "ili_pne_admissions": "7"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "173",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "162",
+    "ili_pne_visits": "14",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "125",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-25T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "139",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "143",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "138",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-26T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "127",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "167",
+    "ili_pne_visits": "1",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "165",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "145",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "172",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "123",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-27T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "136",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "131",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "164",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "159",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "151",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "120",
+    "ili_pne_visits": "9",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "140",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "144",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-28T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "112",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "89",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "87",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "109",
+    "ili_pne_visits": "1",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "82",
+    "ili_pne_visits": "0",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "58",
+    "ili_pne_visits": "1",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "88",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "61",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-29T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "92",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "103",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "101",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "111",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "119",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "99",
+    "ili_pne_visits": "2",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "97",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "80",
+    "ili_pne_visits": "4",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-30T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "90",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "10029",
+    "total_ed_visits": "154",
+    "ili_pne_visits": "6",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "10456",
+    "total_ed_visits": "170",
+    "ili_pne_visits": "3",
+    "ili_pne_admissions": "0"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "10457",
+    "total_ed_visits": "160",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "1"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "10467",
+    "total_ed_visits": "150",
+    "ili_pne_visits": "5",
+    "ili_pne_admissions": "2"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "11207",
+    "total_ed_visits": "147",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "4"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "11212",
+    "total_ed_visits": "184",
+    "ili_pne_visits": "8",
+    "ili_pne_admissions": "5"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "11226",
+    "total_ed_visits": "118",
+    "ili_pne_visits": "7",
+    "ili_pne_admissions": "3"
+  },
+  {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date": "2022-01-31T00:00:00.000",
+    "mod_zcta": "11368",
+    "total_ed_visits": "146",
+    "ili_pne_visits": "10",
+    "ili_pne_admissions": "1"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "dataset": {
+    "id": "2nwg-uqyg",
+    "name": "Emergency Department Visits and Admissions for Influenza-like Illness and/or Pneumonia",
+    "agency": "NYC Department of Health and Mental Hygiene (DOHMH)",
+    "api_url": "https://data.cityofnewyork.us/resource/2nwg-uqyg.json",
+    "metadata_url": "https://data.cityofnewyork.us/api/views/2nwg-uqyg.json",
+    "notes": "Residential mod_zcta areas, not hospitals and not individuals. Historical data; no real patient data."
+  },
+  "selection": {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date_start": "2021-11-01",
+    "date_end": "2022-01-31",
+    "selected_mod_zctas": [
+      "10029",
+      "10456",
+      "10457",
+      "10467",
+      "11207",
+      "11212",
+      "11226",
+      "11368"
+    ],
+    "borough_by_mod_zcta": {
+      "10029": "Manhattan",
+      "10456": "Bronx",
+      "10457": "Bronx",
+      "10467": "Bronx",
+      "11207": "Brooklyn",
+      "11212": "Brooklyn",
+      "11226": "Brooklyn",
+      "11368": "Queens"
+    },
+    "snapshot_policy": "Use latest available extract_date (2022-12-05) as the single retrospective snapshot; deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
+    "as_of_note": "As-of replay is constrained by observation date (no future leakage). The dataset is historical/static; extract_date is recorded for provenance."
+  },
+  "query": {
+    "$select": "extract_date,date,mod_zcta,total_ed_visits,ili_pne_visits,ili_pne_admissions",
+    "$where": "extract_date='2022-12-05T00:00:00.000' AND date>='2021-11-01T00:00:00.000' AND date<='2022-01-31T00:00:00.000' AND mod_zcta in('10029','10456','10457','10467','11207','11212','11226','11368')",
+    "$order": "date ASC, mod_zcta ASC",
+    "$limit": "5000"
+  },
+  "source_mode": "downloaded_from_api",
+  "preparation": {
+    "raw_rows": 736,
+    "prepared_rows": 736,
+    "duplicate_rows_dropped": 0,
+    "conflicting_duplicates_count": 0,
+    "invalid_rows": 0
+  },
+  "summary": {
+    "rows": 736,
+    "distinct_dates": 92,
+    "distinct_zctas": 8,
+    "date_min": "2021-11-01",
+    "date_max": "2022-01-31",
+    "zctas": [
+      "10029",
+      "10456",
+      "10457",
+      "10467",
+      "11207",
+      "11212",
+      "11226",
+      "11368"
+    ],
+    "rows_per_zcta": {
+      "10029": 92,
+      "10456": 92,
+      "10457": 92,
+      "10467": 92,
+      "11207": 92,
+      "11212": 92,
+      "11226": 92,
+      "11368": 92
+    },
+    "missing_cells": [],
+    "total_ed_visits_sum": 124988,
+    "ili_pne_visits_sum": 12564,
+    "ili_pne_admissions_sum": 2053
+  },
+  "integrity": {
+    "raw_sha256": "872c7b01f89bdd2e1b9d08a514fe02971779fcb44c9bf434e36763fd7bfb8b2e",
+    "prepared_csv_sha256": "d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230",
+    "manifest_sha256": "7d2ab25dde3699d127d8e64b746b15fb1d906d78b8549a85adc272bd131a120f"
+  },
+  "prepared_at_utc": "2026-12-21T23:00:06+00:00"
+}

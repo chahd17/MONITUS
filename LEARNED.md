@@ -1240,3 +1240,50 @@ Objectif : inclure l'implémentation fédérée comme module expérimental isol�
 - Dans le navigateur, la preuve commence `pending/unverified_import`. Le clic de vérification a fait trois GET publics et produit `verified/live_reverification` à `2026-11-30T21:07:16Z`. Les deux thèmes, le rafraîchissement local et le parcours vers la coordination ont gardé le bon contexte sans requête de plus. Les autres scénarios restent isolés. Huit captures ont été enregistrées hors Git ; aucune erreur console ni débordement aux largeurs vérifiées de 760 et 1 440 px.
 - Le passage de 486 à 485 venait de quatre anciens tests visuels remplacés par trois nouveaux, sans doublon ni problème de découverte. Une vérification utile du logo transparent et des contrôles a été rétablie. Les deux erreurs reproduites venaient d'assertions `None` après l'arrivée de la preuve : les tests séparent maintenant l'absence et une copie publique importée en attente. Les gardes interdisent réseau implicite, signature et écriture. Les premiers essais navigateur ont été ajustés pour l'attente initiale et la lecture des cellules de la grille rendue en canvas.
 - Résultats sûrs : 209 tests ciblés réussis ; suite générale de 486 tests, 485 réussis, zéro échec ou erreur, un saut volontaire du test d'écriture testnet. Le contrat conjointement ratifié, les commandes Windows et le repli hors ligne sont documentés. Aucun accès aux clés, aucune transaction blockchain supplémentaire, aucun changement de logique IA, de seuil, de données ou de fédération.
+
+## 2026-12-22 — FIRAS-F01 : replay historique sur données réelles NYC (ED ILI/pneumonie)
+
+### 1) Contexte et périmètre
+- Travail réalisé sur worktree isolé `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/finals-real-data`, branche locale `feature/finals-real-data`, base exacte `e7fc7a6bed806a4ad82cdd3bfc019e10a9bf8c91` (`master`).
+- Aucun autre worktree/branche n'a été modifié. Aucun push, aucun merge, aucune transaction blockchain, aucun wallet/contrat/déploiement.
+- Fichiers protégés inchangés (vérifiés par hash SHA-256) : `docs/evidence/hedera-testnet-proof.json` (`34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23`) et `docs/evidence/hedera-command-center-proof.json` (`391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01`). Aucune logique de détection, aucun modèle ML/fédéré, aucun dataset synthétique, aucun module dashboard/thème/branding existant modifié.
+
+### 2) Investigation API NYC (réelle, bornée)
+- Source officielle vérifiée : NYC Open Data / DOHMH, dataset `2nwg-uqyg` “Emergency Department Visits and Admissions for Influenza-like Illness and/or Pneumonia”.
+- Champs confirmés : `extract_date`, `date`, `mod_zcta`, `total_ed_visits`, `ili_pne_visits`, `ili_pne_admissions`.
+- Constats réels (requêtes API bornées) : observations de 2020-03-01 à 2022-12-03 ; dernière extraction observée `2022-12-05` ; le snapshot `2022-12-05` couvre 176 883 lignes / 1 008 dates / 178 ZCTA. Plusieurs extractions existent pour une même date d'observation (ex. 2022-12-01 présente dans 3 extractions). Révision observée : ZCTA 10029, 2022-12-01, `ili_pne_visits` passe de 29 à 30 dans l'extraction la plus récente.
+- Limite importante : `mod_zcta` = zone résidentielle, pas un hôpital, pas un individu.
+
+### 3) Préparation des données (reproductible, compacte)
+- Script : `scripts/prepare_nyc_ed_ili.py` (téléchargement borné optionnel `--download`, préparation déterministe hors ligne possible depuis le brut versionné).
+- Politique snapshot : un seul `extract_date` (`2022-12-05`) pour éviter le double comptage ; déduplication `(extract_date,date,mod_zcta)` ; échec si doublon conflictuel ; aucune imputation silencieuse des valeurs manquantes/supprimées à zéro.
+- Sélection : 2021-11-01 à 2022-01-31 (92 jours), 8 ZCTA à couverture complète (10029 Manhattan ; 10456/10457/10467 Bronx ; 11207/11212/11226 Brooklyn ; 11368 Queens). Justification : qualité/couverture complète, saison respiratoire hivernale, taille compacte, historique suffisant (fenêtre 21 jours). Aucune vérité terrain utilisée.
+- Artefacts : `data/real_world/nyc_ed_ili_pneumonia/nyc_ed_ili_raw.json`, `nyc_ed_ili_prepared.csv`, `manifest.json` (requête, compteurs, hashes SHA-256, provenance).
+- Résultat préparation réel : 736 lignes préparées, 92 dates, 8 ZCTA, 0 doublon supprimé, 0 doublon conflictuel. SHA-256 CSV préparé : `d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230`.
+
+### 4) Replay historique (méthode)
+- Module indépendant : `ai_service/historical_replay.py`. Réutilise sans modification `AnomalyDetector` (médiane/MAD, fenêtre 21 jours), `RegionalDetector` (>=2 zones le même jour), `AlertVerifier` (persistance 2 jours sur 3).
+- Adaptation justifiée : indicateur = taux ILI/pneumonie pour 100 visites ED (`ili_pne_visits / total_ed_visits * 100`) pour normaliser le volume ED ; identité conservée comme zone résidentielle ZCTA (pas hôpital) ; comptes bruts conservés ; dénominateur invalide exclu et signalé.
+- Fuite temporelle évitée par construction (baseline = jours précédents uniquement). Replay déterministe.
+
+### 5) Résultats réels du replay
+- 8 zones analysées, 736 observations chargées, 568 jours-zone analysés (8 x 71 après fenêtre de base).
+- 24 jours-zone anormaux, 6 jours de signal régional, 5 jours `REGIONAL_SIGNAL_REQUIRES_REVIEW`, 1 jour `REGIONAL_SIGNAL_UNCONFIRMED`, 5 jours `ISOLATED_ANOMALY`, 0 problème de qualité enregistré.
+- Signaux représentatifs calculés : 2021-12-18 (REVUE requise, 3 zones : ZCTA_10457, ZCTA_11207, ZCTA_11226), 2021-12-19 (REVUE requise, 6 zones : ZCTA_10029, ZCTA_10456, ZCTA_10457, ZCTA_10467, ZCTA_11212, ZCTA_11226), 2021-12-20 (REVUE requise, 2 zones : ZCTA_10467, ZCTA_11226).
+- Interprétation : signaux statistiques de surveillance à investiguer, **pas** des épidémies confirmées. Aucune métrique de performance inventée (pas de labels).
+
+### 6) Composant Streamlit standalone
+- Fichier : `demo/historical_replay.py` ; fonction exposée : `render_historical_replay(dataset_path: Optional[str] = None)`.
+- Affiche : source/provenance, période/couverture, sélecteurs date/zone, indicateurs calculés, graphique baseline vs observé, statut régional, signaux représentatifs, limites scientifiques et qualité des données.
+- Fonctionne hors ligne avec le dataset préparé local, sans credential, sans appel NYC API, sans écriture blockchain. Aucun changement de `demo/dashboard.py`.
+
+### 7) Tests et validation
+- Tests ciblés : `python -m unittest tests.test_historical_replay -v` → 18 tests, OK.
+- Régression complète (depuis le worktree, avec `.venv` du dépôt) : `PYTHONPATH="$PWD" MONITUS_RUN_REAL_HEDERA_TEST=0 MONITUS_ALLOW_HCS_WRITE=0 .../MONITUS/.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` → `Ran 504 tests in 32.008s`, `OK (skipped=1)`. Soit 503 réussis, 0 échec, 0 erreur, 1 skip intentionnel.
+- Les CSV synthétiques ont été temporairement réécrits en fin de ligne par la suite de tests dans le worktree ; ils ont été restaurés avant commit (aucune modification conservée).
+
+### 8) Erreurs / limites
+- Erreurs rencontrées pendant le développement des tests (corrigées) : mock `st.columns` ne gérait pas une liste (appel `st.columns([2,1])`), assertion d'isolation mal formulée (hash ne contient pas "nyc_ed_ili"), assertion `order` trop stricte. Les tests corrigés passent.
+- Limites : dataset historique statique (pas de temps réel) ; pas de labels de vérité terrain ; pas d'ajustement démographique ; le replay n'est pas une preuve blockchain. La preuve Hedera existante reste indépendante.
+
+Aucune erreur applicative non corrigée restante dans les tests finaux. Aucune donnée patient, aucun secret, aucune écriture blockchain.
