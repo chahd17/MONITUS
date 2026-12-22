@@ -46,7 +46,7 @@ class TestDashboardSmoke(unittest.TestCase):
                 content = f.read()
             self.assertIn('streamlit', content.lower())
             self.assertIn('MONITUS', content)
-            self.assertIn('SYNTHETIC', content)
+            self.assertIn('synthetic data · no patient data', content.lower())
         except Exception as e:
             self.fail(f"Dashboard module issue: {e}")
     

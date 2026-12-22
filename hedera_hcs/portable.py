@@ -44,6 +44,11 @@ from .query import EvidenceQuery
 
 PROOF_SCHEMA_VERSION = "monitus.hedera.testnet.proof.v1"
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# The Command Center v2 proof is checked first. The older standalone Sprint 02
+# proof remains available only as a separate historical fixture.
+COMMAND_CENTER_PROOF_PATH = (
+    PROJECT_ROOT / "docs" / "evidence" / "hedera-command-center-proof.json"
+)
 DEFAULT_PROOF_PATH = PROJECT_ROOT / "docs" / "evidence" / "hedera-testnet-proof.json"
 TX_PATTERN = re.compile(r"^\d+\.\d+\.\d+@\d{1,10}\.\d{1,9}$")
 MIRROR_TX_PATTERN = re.compile(r"^\d+\.\d+\.\d+-\d{1,10}-\d{1,9}$")
@@ -122,12 +127,40 @@ class LiveVerificationResult:
 
 
 def resolve_proof_path(path: str | Path | None = None) -> Path:
-    """Resolve a portable proof path without relying on the current directory."""
+    """Resolve a portable proof path without relying on the current directory.
+
+    Relative paths are anchored to the repository root so a caller's current
+    working directory cannot silently select a different proof artifact.
+    """
     if path is None:
-        return DEFAULT_PROOF_PATH
+        return DEFAULT_PROOF_PATH.resolve()
     if not isinstance(path, (str, Path)):
         raise PublicProofError("Proof path must be a string or pathlib.Path")
-    return Path(path)
+    candidate = Path(path)
+    if not candidate.is_absolute():
+        candidate = PROJECT_ROOT / candidate
+    return candidate.resolve()
+
+
+def candidate_proof_paths(path: str | Path | None = None) -> tuple[Path, ...]:
+    """Return deterministic proof sources in a fixed, auditable order.
+
+    An explicit ``path`` is authoritative and disables discovery. With no
+    explicit path, the Command Center v2 proof is checked before the historical
+    Sprint 02 proof. Each source is validated independently and must still
+    match the complete four-field query before any record is returned.
+    """
+    if path is not None:
+        return (resolve_proof_path(path),)
+    ordered = (COMMAND_CENTER_PROOF_PATH, DEFAULT_PROOF_PATH)
+    result: list[Path] = []
+    seen: set[Path] = set()
+    for candidate in ordered:
+        resolved = Path(candidate).resolve()
+        if resolved not in seen:
+            seen.add(resolved)
+            result.append(resolved)
+    return tuple(result)
 
 
 def _require_mapping(value: Any, name: str) -> Mapping[str, Any]:
@@ -289,10 +322,21 @@ def load_public_proof(
         "retrieved_bytes_match_local_envelope",
     ):
         raise PublicProofError("Captured message bytes do not match the local envelope")
-    for field in ("receipt_recovery", "fresh_process_reverification"):
-        section = _require_mapping(verification.get(field), field)
-        if section.get("status") != STATUS_VERIFIED:
-            raise PublicProofError(f"{field} status is not verified")
+    if "message_sequence_verification" in verification:
+        sequence_check = _require_mapping(
+            verification["message_sequence_verification"], "message_sequence_verification"
+        )
+        if (
+            sequence_check.get("status") != STATUS_VERIFIED
+            or type(sequence_check.get("sequence_number")) is not int
+            or sequence_check["sequence_number"] != sequence
+        ):
+            raise PublicProofError("Captured message sequence verification is inconsistent")
+    else:
+        for field in ("receipt_recovery", "fresh_process_reverification"):
+            section = _require_mapping(verification.get(field), field)
+            if section.get("status") != STATUS_VERIFIED:
+                raise PublicProofError(f"{field} status is not verified")
 
     urls_value = verification.get("verified_urls_checked_http_200")
     if not isinstance(urls_value, list) or not urls_value:
@@ -418,11 +462,17 @@ def reverify_public_proof(
             consensus_timestamp=None,
             provenance=PROVENANCE_LIVE_UNVERIFIED,
         )
-    if correlated.sequence_number != sequence:
+    expected_bytes = canonical_json_bytes(record.envelope)
+    if (
+        correlated.topic_id != topic_id
+        or correlated.consensus_timestamp != consensus
+        or correlated.sequence_number != sequence
+        or correlated.message_bytes != expected_bytes
+    ):
         return LiveVerificationResult(
             status=STATUS_MISMATCH,
             verified=False,
-            reason="Mirror timestamp correlation returned a different sequence number",
+            reason="Mirror timestamp correlation conflicts with the proof metadata or bytes",
             verified_at=None,
             topic_id=topic_id,
             sequence_number=sequence,
@@ -436,7 +486,7 @@ def reverify_public_proof(
         incident_id=record.incident_id,
         expected_payload_hash=record.payload_hash,
         incident=record.canonical_payload,
-        expected_envelope_bytes=canonical_json_bytes(record.envelope),
+        expected_envelope_bytes=expected_bytes,
         expected_consensus_timestamp=consensus,
     )
     if result.status == STATUS_VERIFIED:

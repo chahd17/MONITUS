@@ -1,0 +1,2 @@
+# Keep the historical replay dataset byte-identical to its manifest SHA-256 on all platforms.
+data/real_world/nyc_ed_ili_pneumonia/* text eol=lf

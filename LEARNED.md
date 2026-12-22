@@ -49,11 +49,8 @@ N/A
 
 ## Étape 15 : Détecteur challenger EWMA indépendant (Step 3.1) (2026-10-24)
 
-### 1) Date et numéro d'étape
-- Date : 2026-10-24
 - Étape n°15
 
-### 2) Ce que nous avons fait et quels fichiers ont changé
 - Création de `ai_service/ewma_detector.py` (bibliothèque standard Python uniquement).
 - Création de `tests/test_ewma_detector.py` (16 tests).
 - Exécution du CLI EWMA sur les 3 CSV synthétiques.
@@ -62,10 +59,8 @@ N/A
 - Mise à jour de `LEARNED.md` (ceci).
 - Aucun fichier existant de détection, dataset, API ou dashboard modifié.
 
-### 3) Pourquoi nous devions le faire
 Notre détecteur actuel utilise médiane + MAD. Pour éviter de dépendre d'une seule méthode, il faut une **deuxième méthode indépendante**. EWMA (Exponentially Weighted Moving Average = moyenne mobile à pondération exponentielle) est une méthode classique de surveillance qui donne plus de poids aux jours récents. Le but de cette étape n'est PAS de dire laquelle est meilleure (ce sera Step 3.2), mais de produire des résultats EWMA propres, séparés et reproductibles.
 
-### 4) Comment ça fonctionne, expliqué simplement
 - **Alpha (α)** : facteur de lissage, par défaut `0.2`. Chaque jour, la nouvelle moyenne attendue = `α × valeur_du_jour + (1-α) × ancienne_moyenne`. Avec α=0.2, le jour actuel compte pour 20 % et l'historique pour 80 %.
 - **Exemple concret** : si la moyenne attendue est 10 et qu'on observe 20, la moyenne devient `0.2×20 + 0.8×10 = 12`. Le lendemain, on observe 30 : on la compare d'abord à 12 (donc avant mise à jour), puis la moyenne devient `0.2×30 + 0.8×12 = 15.6`.
 - **Initialisation** : les 21 premiers jours servent uniquement à calculer la moyenne de départ. Aucune alerte n'est émise avant le 22e jour (21 jours d'historique + 1 jour à noter).
@@ -74,48 +69,36 @@ Notre détecteur actuel utilise médiane + MAD. Pour éviter de dépendre d'une 
 - **Variabilité nulle ou quasi nulle** : si l'échelle tombe sous `min_scale` (1.0 par défaut), on la bloque à 1.0. Cela évite une division par zéro et un score infini quand tous les comptages sont identiques. Le champ `scale_fallback_used` indique quand ce garde-fou est utilisé.
 - **Sens unique** : seules les hausses anormales sont signalées (`score > threshold`, défaut 3.0). Une forte baisse n'est pas une alerte. Le seuil est statistique et **non validé cliniquement**.
 
-### 5) Nouveaux concepts appris
 - **EWMA** : moyenne qui oublie progressivement le passé lointain et réagit plus vite aux changements récents.
 - **Détecteur challenger** : deuxième méthode indépendante pour comparer plus tard, sans mélanger les scores.
 - **Causalité** : utiliser uniquement le passé pour prédire le présent ; ne jamais regarder le futur.
 - **Échelle robuste** : estimer la variabilité à partir des écarts absolus, avec un plancher pour les séries plates.
 - **Un seul côté** : une surveillance épidémique s'intéresse aux augmentations, pas aux baisses.
 
-### 6) Erreurs rencontrées et causes réelles
 - **Erreur 1** : Dans ma première version, l'échelle était déjà convertie en équivalent écart-type puis reconvertie à chaque mise à jour avec `1.2533` (double conversion).
 - **Erreur 2** : Imports inutilisés et ligne de test sans effet.
 
-### 7) Comment nous les avons corrigées et pourquoi
 - L'échelle reste en unités écart absolu moyen et n'est convertie qu'au moment du score. Mise à jour avec la bonne unité.
 - Nettoyage des imports/lignes inutiles.
 
-### 8) Tests effectués, résultats réels, ce qui reste non vérifié
 - **CLI EWMA** (seuil 3.0, α=0.2) : normal 0/0/0 ; regional_outbreak Tunis 1 (17/03/2024), Sousse 1 (17/03/2024), Sfax 0 ; reporting_error Tunis 1 (28/02/2024).
 - **Tests EWMA** : 16/16 OK. **Tous les tests** : 67/67 OK.
 - **Limitation** : EWMA ne signale que le début de la hausse dans regional_outbreak car il s'adapte rapidement (comportement attendu). Comparaison avec médiane/MAD à venir Step 3.2.
 
-### 9) Ce qu'il reste à faire
 Step 3.2 : comparer les deux détecteurs sans les modifier. Ne pas installer de paquets, ne pas committer/pousser.
 
 ## Étape 16 : Comparaison rigoureuse Median/MAD vs EWMA (Step 3.2) (2026-10-24)
 
-### 1) Date et numéro d'étape
-- Date : 2026-10-24
 - Étape n°16
 
-### 2) Ce que nous avons fait et quels fichiers ont changé
 - Création de `ai_service/detector_benchmark.py` (bibliothèque standard uniquement).
 - Création de `tests/test_detector_benchmark.py` (12 tests).
 - Création de `reports/` et `reports/detector_benchmark.json`.
 - Exécution du benchmark CLI.
-- Exécution de tous les tests (anciens + nouveaux).
-- Mise à jour de `LEARNED.md` (ceci).
 - Aucun fichier de détection existant, données synthétiques, API ou dashboard modifié.
 
-### 3) Pourquoi nous devions le faire
 Comparer objectivement les deux détecteurs sans les trafiquer, avec une vérité terrain dérivée directement du générateur (scripts/generate_hospital_data.py), pas avec les prédictions d'un détecteur.
 
-### 4) Comment ça fonctionne, expliqué simplement
 **Vocabulaire débutant** :
 - **TP (vrai positif)** : alarme signalée ET c'est bien un jour étiqueté comme événement. Juste.
 - **FP (faux positif)** : alarme signalée MAIS ce n'est pas un événement étiqueté. Faux signal.
@@ -133,22 +116,18 @@ Comparer objectivement les deux détecteurs sans les trafiquer, avec une vérit�
 
 **Règles** : jours avec contexte historique valide uniquement (période d'échauffement exclue). Réutilisation des fonctions existantes, pas de modification/tuning des détecteurs.
 
-### 5) Nouveaux concepts appris
 - **Matrice de confusion** : voir clairement les erreurs
 - **Compromis précision/rappel** : il y a souvent un équilibre
 - **Vérité terrain indépendante** : doit venir de la source de construction
 - **Warm-up** : exclure pour une évaluation équitable
 - **Gérer dénominateur zéro** : mieux vaut dire N/A que donner un faux chiffre
 
-### 6) Erreurs rencontrées et causes réelles
 - Erreur de calcul de l'offset du spike → corrigé en reproduisant exactement le code du générateur.
 - Division par zéro potentielle → ajout de gestion explicite avec None/N/A.
 - Confusion "tout le dataset" vs "14 derniers jours" → corrigé en labelant uniquement les jours de l'événement.
 
-### 7) Comment nous les avons corrigées et pourquoi
 Relecture du générateur, reproduction déterministe, gestion explicite des cas indéfinis avec documentation.
 
-### 8) Tests effectués, résultats réels, ce qui reste non vérifié
 **Résultats réels** :
 - **normal** : tous TN, pas de faux positifs.
 - **regional_outbreak** (onset 2024-03-17, 14 jours, TUN/SOU) :
@@ -160,7 +139,6 @@ Relecture du générateur, reproduction déterministe, gestion explicite des cas
 
 **Limitations** : uniquement données synthétiques, pas de revendication clinique/réelle, warm-up exclu, détecteurs non optimisés, comparaison sensible aux paramètres/au type d'événement.
 
-### 9) Ce qu'il reste à faire
 Aucun changement aux détecteurs. Benchmark terminé. Respecter les règles.
 
 ## 29 novembre 2026 - Récupération sur nouvel ordinateur et environnement de développement
@@ -370,15 +348,12 @@ evidence = service.get_evidence_dict("SYN-INC-2026-11-29-REGIONAL-001")
 - Exécuter la démo B, puis la vérification C, et seulement alors rapporter `VERIFIED ON HEDERA TESTNET`.
 - Ne pas faire de push, PR, merge, modification du dashboard ni écriture blockchain sans autorisation supplémentaire.
 
----
 
 ## 2026-11-29 — Sprint HEDERA HCS 02 : exécution testnet réelle et preuve vérifiée
 
-### 1) Date et numéro d'étape
 - Date : 2026-11-29
 - Étape : Sprint HCS 02, après le Sprint 01 implémenté sans écriture réseau.
 
-### 2) Ce que nous avons fait et quels fichiers ont changé
 - Travail dans le worktree `feature/hedera-hcs`, branche vérifiée avant modification, sans toucher `master`, `main`, `feature/command-center`, `demo/dashboard.py` ni la PR #2.
 - Ajout de `hedera_hcs/normalize.py` pour mapper les évaluations MONITUS réelles sans inventer d'identité.
 - Renforcement de `hedera_hcs/service.py` : autorisation avant persistance, récupération par identifiant de transaction, priorité des enregistrements réels sur les simulations.
@@ -392,10 +367,8 @@ evidence = service.get_evidence_dict("SYN-INC-2026-11-29-REGIONAL-001")
 - Mise à jour de `.env.example`, `docs/HEDERA_HCS_INTEGRATION.md` et création de `docs/evidence/hedera-testnet-proof.json`.
 - Ajout de ce journal. Aucun secret, aucune clé privée et aucune donnée patient réelle n'a été écrite dans ces fichiers.
 
-### 3) Pourquoi nous devions le faire
 Le Sprint 01 prouvait seulement le fonctionnement hors ligne. Il fallait vérifier le SDK réel, préserver un état récupérable si une transaction devenait incertaine, exécuter une seule écriture testnet autorisée avec des données synthétiques, puis fournir une preuve publique indépendamment vérifiable sans exposer la clé ni inventer de résultat.
 
-### 4) Comment ça fonctionne, expliqué simplement
 - `normalize_assessment` copie seulement `date`, `status` et `supporting_hospitals` depuis une évaluation. Les champs `incident_id`, `scenario` et l'éventuel digest amont doivent être fournis par l'appelant. Les autres champs sont listés dans `unanchored_fields` : ils existent mais ne sont pas couverts par le hash HCS.
 - L'autorisation est vérifiée avant toute écriture dans le store. Sans `--allow-submit` ou `--allow-topic-create`, aucun client SDK n'est créé et aucun appel réseau n'est fait.
 - Dès que l'identifiant de transaction est connu, le service enregistre `submitted_bytes_sha256`, l'empreinte des octets exacts envoyés. Si l'exécution échoue après cette étape, l'état reste `submitted` avec la note « ne pas resubmettre automatiquement ».
@@ -411,14 +384,12 @@ Le Sprint 01 prouvait seulement le fonctionnement hors ligne. Il fallait vérifi
   preuve = service.get_evidence_dict("SYN-INC-2026-11-29-REGIONAL-001")
   ```
 
-### 5) Nouveaux concepts appris
 - Une clé privée hexadécimale de 32 octets peut être Ed25519 ou ECDSA. Le parseur générique du SDK a choisi Ed25519 alors que le compte était ECDSA. Il faut indiquer explicitement `HEDERA_PRIVATE_KEY_TYPE=ecdsa`.
 - Un reçu Hedera n'est pas une vérification indépendante : il donne le statut de la transaction, mais le Mirror Node doit prouver que les octets exacts sont dans le topic.
 - Le format d'identifiant de transaction change entre le SDK (`0.0.10621505@1795960683.205219030`) et le Mirror Node (`0.0.10621505-1795960683-205219030`).
 - `BUSY (12)` est un refus temporaire du service Hedera. Une requête Mirror Node en lecture seule peut confirmer le compte sans écriture.
 - HashScan peut retourner 404 pour une URL pourtant logique ; la preuve publique ne doit contenir que des URLs réellement vérifiées en HTTP 200.
 
-### 6) Erreurs rencontrées et causes réelles
 - **Erreur 1** : `CryptoGetAccountBalanceQuery` a échoué plusieurs fois avec `BUSY (12)`. Cause : service testnet occupé, pas un problème de signature. Correction : repli documenté sur l'API Mirror Node en lecture seule.
 - **Erreur 2** : première création de topic avec `INVALID_SIGNATURE (7)`, transaction `0.0.10621505@1795960472.208796501`. Cause réelle : clé ECDSA analysée comme Ed25519 par le parseur générique du SDK. Correction : `HEDERA_PRIVATE_KEY_TYPE=ecdsa` et appel à `from_string_ecdsa`.
 - **Erreur 3** : la vérification réelle échouait avec « Retrieved HCS bytes differ from the locally recorded submitted bytes ». Cause réelle : `persistence.py` écrivait le JSON avec `sort_keys=True`, ce qui changeait l'ordre des clés de l'envelope après rechargement. Correction : ne plus trier les clés.
@@ -426,7 +397,6 @@ Le Sprint 01 prouvait seulement le fonctionnement hors ligne. Il fallait vérifi
 - **Erreur 5** : la commande `submit` avec le store par défaut a échoué avec « Offline evidence cannot contain submission metadata ». Cause réelle : le store ignoré `data/hedera/evidence.json` contenait encore les preuves fictives du Sprint 01 avec un ancien digest. Correction : utiliser un store séparé `data/hedera/evidence-sprint02.json` et ne pas modifier l'ancien.
 - **Erreur 6** : la suite complète dans le `.venv` du worktree a échoué avec `ModuleNotFoundError: No module named 'pandas'`. Cause réelle : cet environnement ne contient volontairement que le SDK Hedera. Aucune dépendance non liée n'a été installée ; la suite a été relancée avec le `.venv` existant du projet, qui contient les dépendances du dashboard.
 
-### 7) Comment nous les avons corrigées et pourquoi
 - Ajout d'un repli Mirror Node pour la vérification de compte, sans écriture.
 - Ajout d'un type de clé explicite validé avant le chargement du SDK, avec test de non-régression.
 - Suppression du tri des clés dans le store, avec test de non-régression.
@@ -462,15 +432,11 @@ Le Sprint 01 prouvait seulement le fonctionnement hors ligne. Il fallait vérifi
 - Commiter puis pousser uniquement la branche `feature/hedera-hcs`, sans force-push, sans PR et sans fusion.
 - Ne jamais relancer `submit` sur le store Sprint 02 : la protection anti-doublon doit bloquer la même preuve. Pour toute vérification future, utiliser `verify` ou `recover` avec `--store data/hedera/evidence-sprint02.json`.
 
----
 
 ## 2026-11-29 — Sprint HEDERA HCS 03 : contrat de preuve exact et portabilité
 
-### 1) Date et numéro d'étape
-- Date : 2026-11-29
 - Étape : Sprint HCS 03, après la preuve testnet réelle du Sprint 02.
 
-### 2) Ce que nous avons fait et quels fichiers ont changé
 - Branche `feature/hedera-hcs` vérifiée avant modification ; `master`, `main`, `feature/command-center`, `demo/dashboard.py` et la PR #2 n'ont pas été modifiés.
 - Branche distante `origin/feature/command-center` inspectée en lecture seule au commit exact `832d02b3ddd5dd9fb53b89b81130a8cafe7738b1` ; aucun checkout de cette branche n'a été fait.
 - Ajout de `hedera_hcs/query.py` : requête typée à quatre champs (`assessment_date`, `scenario`, `incident_id`, `payload_hash`), sans repli faible.
@@ -482,10 +448,8 @@ Le Sprint 01 prouvait seulement le fonctionnement hors ligne. Il fallait vérifi
 - Ajout de `tests/test_hedera_sprint03.py` (32 tests), de `docs/HEDERA_EVIDENCE_CONTRACT_V1.md` (PROPOSED) et mise à jour de `docs/HEDERA_HCS_INTEGRATION.md`.
 - `docs/evidence/hedera-testnet-proof.json` n'a pas été modifié. Ajout de ce journal. Aucun secret ni donnée patient réelle n'a été écrit.
 
-### 3) Pourquoi nous devions le faire
 La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultable par un futur consommateur sans inventer d'identité, sans exposer de clé, sans dépendre du store local ignoré et sans attacher un ancien incident synthétique à une évaluation différente du Command Center.
 
-### 4) Comment ça fonctionne, expliqué simplement
 - Une date seule ne suffit pas : deux scénarios peuvent exister le même jour. La requête contient donc toujours la date, le scénario choisi explicitement, l'identifiant d'incident et le hash exact de la version canonique.
 - Quand l'évaluation ne possède pas d'identifiant, `derive_incident_id` mélange seulement les données anonymisées et ancrées : scénario, date, statut, hôpitaux triés et éventuel digest amont. Le résultat est stable après redémarrage ; ce n'est jamais un UUID aléatoire.
 - `monitus.incident.v1` et le hachage canonique n'ont pas changé. Une seule implémentation (`hedera_hcs.canonical`) calcule les octets et empreintes.
@@ -493,22 +457,17 @@ La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultabl
 - Les états persistés sont `pending`, `simulated`, `submitted`, `verified`, `mismatch` et `failed`. Les libellés `missing` et `unavailable` appartiennent seulement à l'interface et ne sont jamais enregistrés comme statut.
 - Un enregistrement réel prime sur une simulation plus récente ; toutes les versions restent consultables et un `mismatch` postérieur reste visible.
 - `get_matching_evidence` ne écrit rien, ne charge pas de credentials, ne fait pas de requête réseau et ne retombe jamais sur une correspondance plus faible. Si aucun store local n'est utilisable, la preuve publique validée sert uniquement en cas d'égalité exacte des quatre champs.
-- Exemple utile :
-  ```python
   from hedera_hcs import build_evidence_query, HCSEvidenceService
 
   query = build_evidence_query(assessment, scenario="regional_outbreak")
   record = HCSEvidenceService().get_matching_evidence(query)
-  ```
 
-### 5) Nouveaux concepts appris
 - Une requête par date est ambiguë : le scénario fait partie de l'identité logique, même quand l'évaluation du Command Center ne le porte pas.
 - Une preuve capturée et une re-vérification réseau en direct sont deux affirmations différentes. La preuve publique n'invente pas `verified_at` ; elle n'a qu'une date de capture.
 - Il faut séparer l'enregistrement interne complet de l'objet public exact consommé par un tableau de bord.
 - Un store local corrompu ou obsolète ne doit jamais être réparé silencieusement par une simple lecture.
 - `HashScan` n'a pas fourni d'URL vérifiée ; `explorer_url` reste donc `null`, seules les URLs Mirror Node vérifiées sont exposées.
 
-### 6) Erreurs rencontrées et causes réelles
 - **Erreur 1** : le validateur de preuve refusait initialement `writes_executed=false`. Cause réelle : test booléen inversé. Correction : refuser uniquement `true`.
 - **Erreur 2** : la validation d'URL refusait l'URL Mirror avec `?timestamp=...`. Cause réelle : interdiction trop large des paramètres de requête. Correction : conserver l'hôte HTTPS autorisé et interdire seulement credentials et fragments.
 - **Erreur 3** : la lecture manuelle a échoué à cause de l'ancien store ignoré `data/hedera/evidence.json`, non conforme au contrat actuel. Cause réelle : données de test anciennes, pas la preuve publique. Correction : attraper l'erreur du store en lecture seule, jamais l'écraser, puis utiliser la preuve validée uniquement sur correspondance exacte.
@@ -516,12 +475,10 @@ La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultabl
 - **Erreur 5** : suite complète intermédiaire dans le `.venv` du projet : `Ran 235 tests`, `FAILED (errors=1, skipped=1)`. Cause réelle : `mock.patch("hiero_sdk_python.Client", create=True)` essaie d'importer un module absent de cet environnement. Correction : patcher `sys.modules` avec `None` ; aucune dépendance installée.
 - **Erreur 6** : la suite complète a modifié les fins de ligne de trois CSV synthétiques. Cause réelle : écriture de fichiers par des tests existants. Correction : restauration via `git checkout --` et vérification que le contenu était identique.
 
-### 7) Comment nous les avons corrigées et pourquoi
 - Chaque correction a été ajoutée avec un test de non-régression dans `tests/test_hedera_sprint03.py`.
 - La preuve publique est validée avant toute utilisation : hash canonique, enveloppe, octets soumis/reçus, correspondance transaction/topic/timestamp et absence de champs secrets.
 - La lecture exacte ne modifie aucun état ; l'import dans un store reste une opération explicite et protégée contre le remplacement d'une preuve réelle.
 
-### 8) Résultats réels des commandes et tests exécutés
 - Module Sprint 03 avec le `.venv` du worktree : `Ran 41 tests`, `OK` — 41 réussis, 0 échec, 0 erreur, 0 ignoré.
 - Module Sprint 03 avec le `.venv` du projet : `Ran 41 tests`, `OK` — 41 réussis, 0 échec, 0 erreur, 0 ignoré.
 - Suite Hedera combinée avec le `.venv` du worktree : `Ran 106 tests`, `OK (skipped=1)` — 105 réussis, 0 échec, 0 erreur, 1 ignoré volontairement.
@@ -530,14 +487,12 @@ La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultabl
 - Preuve publique lue sans `.env` ni store ignoré : `verification_status=verified`, `explorer_url=null`, `verified_at=null`, URL Mirror de transaction exposée.
 - Évaluation réelle `2024-03-18` du scénario `regional_outbreak` : identifiant dérivé `INC-A0F33A2EA29DDEE2167FE988`, payload hash `4ec508725a452768c05a42a52a305141ac05c2e81f4a5a25bf04433edc90277a`, aucune correspondance avec la preuve historique.
 
-### 9) Incertitude et état réel
 - Aucune nouvelle écriture Hedera : aucun topic, message HCS, contrat, mainnet, previewnet, portefeuille ou déploiement.
 - Aucune PR créée ou fusionnée, aucun force-push, aucune modification du dashboard ni des branches protégées.
 - La ré-vérification Mirror en direct a été implémentée et testée avec des réponses simulées ; elle n'a pas été relancée contre le réseau pendant ce sprint.
 - Le contrat partagé reste **PROPOSED** : l'intégration de bout en bout n'est pas terminée tant que l'équipe Command Center n'a pas accepté les changements côté dashboard.
 - La preuve historique est un incident synthétique autonome de 2026. Elle n'est pas une preuve d'une évaluation réelle de 2024 et ne doit pas être réinterprétée.
 
-### 10) Ce qu'il reste à faire
 - Examiner le diff complet et scanner les secrets avant commit.
 - Commiter puis pousser uniquement `feature/hedera-hcs`, sans force-push ni PR.
 - Attendre l'accord technique conjoint avant tout changement `demo/dashboard.py` ou toute publication réelle sur HCS.
@@ -579,15 +534,11 @@ La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultabl
 - Les CSV modifiés par la suite complète ont été restaurés. Aucune erreur réseau, aucun secret, aucune donnée patient réelle, aucune écriture Hedera supplémentaire, aucune PR, fusion, force-push ou modification de branche protégée n'a été ajoutée.
 - Le contrat reste **PROPOSED** ; l'intégration de bout en bout n'est pas déclarée terminée.
 
----
 
 ## 2026-11-29 — Sprint HEDERA HCS 04 : couverture v2, identité stable et préparation de publication
 
-### 1) Date et numéro d'étape
-- Date : 2026-11-29
 - Étape : Sprint HCS 04, après le contrat exact du Sprint 03.
 
-### 2) Ce que nous avons fait et quels fichiers ont changé
 - Branche `feature/hedera-hcs` vérifiée avant modification ; elle était synchronisée avec `origin/feature/hedera-hcs` au commit `1b15cfe40f1691d9f2181f19b3ca230197f20fd7`.
 - Aucune modification de `master`, `main`, `feature/command-center`, `demo/dashboard.py`, de la PR #2 ni de `docs/evidence/hedera-testnet-proof.json`.
 - Réécriture de `hedera_hcs/canonical.py` : un seul point d'hachage canonique pour `monitus.incident.v1` (preuve historique inchangée) et `monitus.incident.v2` (évaluation complète à neuf champs).
@@ -597,10 +548,8 @@ La preuve Sprint 02 était réelle mais isolée. Il fallait la rendre consultabl
 - Ajout de `tests/test_hedera_sprint04.py` (33 tests) et mise à jour de `tests/test_hedera_sprint03.py`.
 - Mise à jour de `docs/HEDERA_EVIDENCE_CONTRACT_V1.md` et `docs/HEDERA_HCS_INTEGRATION.md`. Le contrat partagé reste **PROPOSED**.
 
-### 3) Pourquoi nous devions le faire
 Le Sprint 03 permettait une lecture exacte mais n'anchrait que trois champs de l'évaluation. Il fallait couvrir les neuf champs réels du Command Center, rendre l'identité stable quand le contenu change, distinguer clairement une preuve capturée d'une re-vérification live, et préparer une publication future sans jamais la déclencher sans autorisation séparée.
 
-### 4) Comment ça fonctionne, expliqué simplement
 - `canonical.py` choisit le schéma depuis `schema_version`. Une absence de version signifie v1 pour garder les octets historiques. Une version inconnue est refusée. Il n'y a pas de conversion v2 vers v1 pour une évaluation complète.
 - Le payload v2 contient : schéma, identifiant, date, scénario, statut, hôpitaux triés, nombre de sites, explication, dates de preuve, checks réussis/échoués, avertissements et `upstream_evidence_hash` explicite (`null` si absent). Les listes de checks gardent leur ordre ; les hôpitaux sont triés car c'est un ensemble.
 - L'identifiant stable vient seulement du contexte immuable : type d'évaluation, scénario explicite, date canonique et `assessment_id` optionnel. Le statut, les hôpitaux, l'explication et le digest amont sont exclus de l'identité mais sont bien ancrés dans le hash. Exemple : `INC-62910CA8065DE496CA113941` pour l'évaluation synthétique `2024-03-18` / `regional_outbreak`.
@@ -609,17 +558,14 @@ Le Sprint 03 permettait une lecture exacte mais n'anchrait que trois champs de l
 - Le fichier doré contient les valeurs attendues et reste `not_published`. La commande `prepare` recalcule tout et refuse toute différence. Elle ne crée pas de store, ne lit pas de clé et ne publie rien. Exemple :
   ```bash
   PYTHONPATH="$PWD" .venv/bin/python scripts/hedera_command_center_publication.py prepare
-  ```
 - La publication réelle nécessite une autorisation distincte et explicite. Un reçu `submitted` n'est pas une vérification indépendante.
 
-### 5) Nouveaux concepts appris
 - Une identité logique stable ne doit pas changer quand une preuve est corrigée ; sinon la même évaluation paraît être deux incidents différents.
 - Un `assessment_id` est un discriminateur fourni par la source. Le module ne doit jamais inventer d'UUID pour séparer deux évaluations du même jour.
 - `upstream_evidence_hash` peut être ancré sans faire partie de l'identité : c'est une donnée mutable capable de changer le hash sans changer l'incident logique.
 - La provenance évite de confondre « vérifié autrefois », « vérifié maintenant », « importé », « préparé hors ligne » et « échec temporaire ».
 - Un fichier doré avec empreintes attendues permet de détecter toute dérive du format canonique avant une publication autorisée.
 
-### 6) Erreurs rencontrées et causes réelles
 - **Erreur 1** : `NameError: name 'scenario' is not defined` dans la construction v2. Cause réelle : variable locale omise. Correction : utiliser explicitement le scénario validé.
 - **Erreur 2** : les anciennes évaluations minimales du Sprint 02 échouaient quand on exigeait les neuf champs. Cause réelle : application de v2 à un ancêtre incomplet. Correction : chemin v1 réservé aux évaluations incomplètes, jamais repli depuis une évaluation complète.
 - **Erreur 3** : `ImportError: cannot import name 'DEFAULT_PROOF_PATH' from 'hedera_hcs'`. Cause réelle : constante définie dans `hedera_hcs.portable`, pas exportée à la racine. Correction : importer depuis `hedera_hcs.portable`.
@@ -629,10 +575,8 @@ Le Sprint 03 permettait une lecture exacte mais n'anchrait que trois champs de l
 - **Erreur 7** : la suite complète dans le `.venv` du worktree a affiché 1 échec, `ModuleNotFoundError: No module named 'pandas'`. Cause réelle : cet environnement contient seulement le SDK Hedera. Correction : aucun paquet installé ; suite relancée avec le `.venv` du projet qui possède les dépendances du dashboard.
 - Aucune erreur réseau n'a été rencontrée pendant la re-vérification live autorisée en lecture seule.
 
-### 7) Comment nous les avons corrigées et pourquoi
 Chaque correction a été couverte par un test de non-régression dans `tests/test_hedera_sprint03.py` ou `tests/test_hedera_sprint04.py`. Les tests vérifient notamment l'ordre exact des champs v2, les hash attendus, l'absence de repli faible, les deux extensions publiques, les six provenances, le refus de publication sans autorisation et la détection d'une falsification du fichier doré.
 
-### 8) Résultats réels des commandes et tests exécutés
 - Avant implémentation : suite Hedera combinée `Ran 106 tests`, `OK (skipped=1)` ; suite complète `Ran 244 tests`, `OK (skipped=1)`.
 - Module Sprint 04 : `Ran 33 tests`, `OK` — 33 réussis, 0 échec, 0 erreur, 0 ignoré.
 - Suite Hedera combinée après changements : `Ran 139 tests`, `OK (skipped=1)` — 138 réussis, 0 échec, 0 erreur, 1 ignoré volontairement.
@@ -642,7 +586,6 @@ Chaque correction a été couverte par un test de non-régression dans `tests/te
 - Re-vérification live réelle de la preuve historique inchangée : `status="verified"`, `verified=true`, `verified_at="2026-11-29T17:00:41Z"`, topic `0.0.11662667`, séquence `1`, timestamp `1795960689.289430104`, provenance `live_reverification`.
 - Preuve historique conservée : payload SHA-256 `814052a9744f80e7ad848d613c476d6a505b24be55c1623dc2c2aff88c312611` et envelope SHA-256 `409ce8a5f1f3f130778aa89db998d4fd900d19c96cd7ba2b88384016aee46d23`.
 
-### 9) Incertitude et état réel
 - Aucune nouvelle écriture Hedera : aucun topic, message HCS, contrat, portefeuille, mainnet, previewnet ou déploiement. Aucune clé ni credential n'a été ajoutée aux fichiers suivis.
 - Aucune donnée patient réelle n'a été utilisée ; la fixture est entièrement synthétique et non identifiante.
 - Aucune PR créée ou fusionnée, aucune modification de branche protégée, aucun force-push et aucune modification du dashboard.
@@ -650,7 +593,6 @@ Chaque correction a été couverte par un test de non-régression dans `tests/te
 - Le contrat partagé reste **PROPOSED**. L'intégration de bout en bout n'est pas déclarée terminée.
 - Incertitude restante : la publication v2 réelle n'a pas été exécutée. Elle demande une autorisation explicite, des credentials configurés, une vérification Mirror séparée après publication et l'acceptation du contrat par l'équipe Command Center.
 
-### 10) Ce qu'il reste à faire
 - Examiner le diff complet, vérifier l'absence de secrets et de branches protégées modifiées.
 - Commiter puis pousser uniquement `feature/hedera-hcs`, sans force-push, PR ni fusion.
 - Attendre l'autorisation séparée avant d'exécuter la commande `publish --allow-testnet-publish`.
@@ -757,3 +699,687 @@ Center, puis vérifier sans écrire sur Hedera ni publier quoi que ce soit.
 - GitHub a affiché une suggestion de PR, mais aucune PR n'a été créée. Aucun
   force-push, aucun changement de `master`, de `feature/command-center`, de
   `feature/hedera-hcs` ni de la branche fédérée exclue.
+
+## Étape 17 : Step 3.4 micro-step 1 - Modèle LogReg NumPy compatible FedAvg (2026-10-27)
+
+- Date : 2026-10-27
+- Étape n°17
+
+- Création de `ai_service/fl_model.py` (modèle `BinaryLogisticRegression` en NumPy pur)
+- Création de `tests/test_fl_model.py` (15 tests focalisés)
+- Mise à jour de `LEARNED.md` (ceci)
+- Aucun fichier existant du Step 3.3 modifié (`ai_service/ml_detector.py`, artifacts, `reports/ml_evaluation.json`)
+- Aucun ajout de partitionnement/client/serveur/FedAvg/CLI
+
+Préparer un socle minimal et agrégable pour la simulation fédérée. Un objet `sklearn.LogisticRegression` déjà ajusté n'est pas directement moyennable de façon triviale ; il faut des paramètres explicites (`coef_`, `intercept_`) pour un FedAvg pondéré plus tard.
+
+- **Modèle linéaire explicite** : entrée 18 dimensions, vecteur de poids et biais distincts. Paramètres accessibles via `get_params()`/`set_params()` avec copies et vérification des formes.
+- **Sigmoïde stable** : clipping de `z` dans `[-500,500]` avant `exp` pour éviter débordements.
+- **Entropie croisée binaire stable** : clipping des probabilités avec epsilon avant log.
+- **Descente de gradient** : `fit(X,y)` met à jour les paramètres actuels par itérations documentées (`learning_rate`, `max_iter`). Support `class_weight='balanced'` (pondération par classe). Pour FedAvg, un client doit appeler `set_params(global_params)` avant chaque round local.
+- **Prédictions** : `predict_proba` / `predict` avec seuil configurable.
+- **Validations** : entrées vides, valeurs non-finies, labels invalides (seulement 0/1), dimensions incompatibles avec 18 features.
+
+- **Paramètres agrégables** : séparer modèle et paramètres numériques pour permettre une moyenne pondérée.
+- **Stabilité numérique** : clipping/logits extrêmes pour sigmoïde et BCE.
+- **Déterminisme** : initialisation avec `random_state` pour reproductibilité.
+
+
+
+**Tests focalisés `tests.test_fl_model`** : **15/15 OK** (`Ran 15 tests in 0.059s`)
+- Couverture : initialisation, stabilité sigmoïde, formes `predict_proba/predict` (1D/2D), apprentissage (baisse de loss), déterminisme, copies dans `get/set_params` + vérification formes, validations (vides/non-finis/labels/dimensions), stabilité numérique, BCE stable.
+
+**Suite complète** : **153/153 OK** (`Ran 153 tests in 3.479s`) - inclut les 15 nouveaux tests.
+
+**Ce qui reste non vérifié** : partitionnement par hôpital, clients/serveur, agrégation FedAvg pondérée, CLI, comparaison baseline vs fédéré, stratégie de transformation sans scaler global sur données privées.
+
+Micro-step 2 : partitionnement, clients, serveur, FedAvg pondéré selon le plan approuvé, avec avertissement explicite "Ordinary FedAvg provides no formal privacy guarantee, secure aggregation, or differential privacy".
+
+**Limites connues** :
+- Uniquement le modèle (pas de logique fédérée)
+- `fit()` démarre depuis les paramètres actuels (nécessite `set_params(global_params)` avant chaque round local pour FedAvg)
+- Pas de transformation fixe partagée encore définie (sera abordée séparément selon ajustements)
+- Confidentiel/simulation uniquement, aucune garantie formelle de confidentialité
+
+
+## Étape 18 : Step 3.4 micro-step 2 - Partitionnement par hôpital pour simulation fédérée (2026-10-27)
+
+- Étape n°18
+
+- Création de `ai_service/fl_utils.py` (partitionnement déterministe par hôpital)
+- Création de `tests/test_fl_partitioning.py` (12 tests focalisés)
+- Aucun fichier Step 3.3 modifié (ml_detector, models, rapport ml_evaluation)
+- Aucun client/serveur/agrégation/CLI/baseline centralisé implémenté
+
+Créer une couche de partitionnement testable pour simuler un apprentissage fédéré à travers trois hôpitaux fictifs (Tunis, Sousse, Sfax), sans mélanger les données brutes entre hôpitaux ni entre simulations.
+
+- **Isolation par hôpital** : chaque partition contient uniquement les données de son `hospital_id`. Pas de fusion de données brutes entre hôpitaux dans ce module.
+- **Réutilisation Step 3.3** : mêmes 18 features causales via `ai_service.ml_features.build_causal_features`, même fenêtre de 21 observations (réchauffement), mêmes sémantiques de labels.
+- **Séparation stricte par simulation** : split train/val/test par simulations entières avec graines/seeds disjoints. Historiques réinitialisés par simulation/hôpital, pas de fuite temporelle ou entre simulations.
+- **Provenance** : métadonnées `sim_id`, `sim_seed`, `hospital_id`, `date`, `scenario`, `split`, `is_reporting_error` pour auditabilité.
+- **Labels** : `reporting_error` traité comme négatif (0) comme dans Step 3.3.
+- **Pas de scaler global sur données privées** : aucun ajustement de scaler sur données agrégées hospitalières. Constantes fixes documentées (`FIXED_TRANSFORMATION_CONSTANTS`) sans ajustement sur test.
+- **Validation** : dimensions features (18), valeurs finies, alignement X/y/meta, identifiants manquants/dupliqués, partitions vides justifiées.
+
+- **Partitionnement fédéré simulé** : chaque client garde ses propres données localement.
+- **Auditabilité** : métadonnées de provenance essentielles pour détecter les fuites.
+- **Pas de pooling** : séparation claire entre "partitionnement local" et "benchmark centralisé" (ce dernier serait dans un contexte séparé si ajouté plus tard).
+
+
+
+**Tests focalisés `tests.test_fl_partitioning`** : **12/12 OK** (`Ran 12 tests in 2.057s`)
+- Isolation simulations, disjonction splits, isolation par hôpital, alignement features (18), provenance, labels reporting_error négatifs, déterminisme, alignement échantillons, warmup 21 obs, validation entrées.
+
+**Suite complète** : **165/165 OK** (`Ran 165 tests in 5.163s`) - 12 nouveaux tests ajoutés.
+
+**Comptes par partition (réels)** :
+- Train: HOSP_TUN 560 (56 pos/504 neg), HOSP_SOU 560 (56 pos/504 neg), HOSP_SFX 560 (0 pos/560 neg). Sims: 1001-1008
+- Val: HOSP_TUN 350 (14/336), HOSP_SOU 350 (14/336), HOSP_SFX 350 (0/350). Sims: 2001-2005
+- Test: HOSP_TUN 420 (28/392), HOSP_SOU 420 (28/392), HOSP_SFX 420 (0/420). Sims: 3001-3006
+
+**Ce qui reste non vérifié** : clients/serveur fédérés, agrégation FedAvg, CLI d'entraînement, baseline centralisé, normalisation partagée.
+
+Micro-step 3 (si approuvé) : clients/serveur, agrégation pondérée par nombre d'échantillons, sans échange de données brutes.
+
+- **Simulation uniquement** : aucun garantie formelle de confidentialité (pas de secure aggregation, pas de differential privacy)
+- Pas de scaler global ajusté sur données privées (transformation fixe documentée si nécessaire plus tard)
+- Pas d'accès central aux données brutes hospitalières dans ce module
+
+
+## Étape 19 : Step 3.4 micro-step 3 - Clients fédérés locaux (2026-10-27)
+
+- Étape n°19
+
+- Création de `ai_service/fl_client.py` (`LocalFederatedClient`)
+- Création de `tests/test_fl_client.py` (13 tests focalisés)
+- Aucun serveur d'agrégation, baseline centralisé, CLI, intégration dashboard/API
+- Aucun fichier Step 3.3 modifié
+
+Ajouter des clients locaux simulés, chacun lié à un hôpital et à sa partition isolée, capables de s'entraîner à partir de paramètres globaux sans exposer de données brutes.
+
+- **Propriétaire unique** : chaque client possède exactement une partition (`HOSP_TUN`, `HOSP_SOU`, `HOSP_SFX`).
+- **Round local** : `train_round(global_params)` appelle obligatoirement `set_params(global_params)` avant `fit()`, pour partir des mêmes paramètres globaux à chaque round.
+- **Entraînement local uniquement** : utilise uniquement ses propres `X_local`, `y_local` copiés. Aucune fusion de données.
+- **Mise à jour restreinte** : retourne `{hospital_id, coef (copie), intercept (copie), n_samples, num_samples}`. Aucun `X`, `y`, `meta`, historique de features.
+- **Copies & isolation** : paramètres retournés copiés, états mutables non partagés entre clients, accès inter-hôpitaux impossible.
+- **Pas de class_weight='balanced'** : tous clients utilisent `class_weight=None`. Sfax n'a que des négatifs (0 positifs) dans les partitions utilisées ; équilibrage indépendant serait incohérent.
+- **Client tout-négatif** : Sfax géré sans erreur, entraînement fini, paramètres restitués finis.
+- **Taux d'apprentissage/itérations identiques** : mêmes hyperparamètres pour tous les clients dans cette expérience initiale.
+
+- **Initialisation round** : séparation claire "recevoir paramètres globaux" vs "entraîner localement".
+- **Minimisation de fuite** : n'échanger que des paramètres agrégables, pas des échantillons.
+- **Gestion client dégénéré** : cas sans positifs doit rester numériquement stable.
+
+
+
+**Tests focalisés `tests.test_fl_client`** : **13/13 OK** (`Ran 13 tests in 0.755s`)
+- 3 identités hôpital distinctes, liaisons partitions correctes, initialisation depuis mêmes paramètres globaux, isolation entre états clients, pas de données brutes dans update, copies non-mutables, comptes corrects, Sfax tout-négatif OK, déterminisme, validations formes/inputs, pas d'accès inter-hôpitaux, mises à jour finies.
+
+**Suite complète** : **178/178 OK** (`Ran 178 tests in 6.863s`) - 13 nouveaux tests ajoutés.
+
+**Normalisation fixe** : `FIXED_TRANSFORMATION_CONSTANTS` dans `ai_service/fl_utils.py` documente des constantes prédéfinies (`mean/scale` None, `applied: False`). **Aucun** ajustement sur validation/test ni sur données privées agrégées. Aucun scaler global utilisé. Cela correspond aux exigences.
+
+**Ce qui reste non vérifié** : serveur FedAvg, agrégation pondérée, baseline centralisé, boucle complète d'entraînement fédéré.
+
+Micro-step 4 (si approuvé) : serveur d'agrégation FedAvg pondéré par nombre d'échantillons, sans échange de données brutes.
+
+- **Simulation uniquement** : **Ordinary FedAvg ne fournit aucune garantie formelle de confidentialité, secure aggregation ou differential privacy**. Échanger uniquement des paramètres peut encore fuiter de l'information.
+- Pas d'agrégation encore implémentée
+- Pas de transformation appliquée (constantes fixes non utilisées)
+- Pas d'équilibrage de classes (intentionnel pour Sfax sans positifs)
+
+
+## Étape 20 : Step 3.4 micro-step 4 - Serveur d'agrégation FedAvg (2026-10-27)
+
+- Étape n°20
+
+- Création de `ai_service/fl_server.py` (`FederatedAggregator`)
+- Création de `tests/test_fl_server.py` (13 tests focalisés)
+- Mise à jour de `ai_service/fl_client.py` : unification champ update vers `n_samples` uniquement (suppression `num_samples` redondant), tests clients mis à jour
+- Aucun multi-round orchestration, baseline centralisé, réseau/blockchain/secure aggregation/DP, dashboard/API
+
+Ajouter un agrégateur FedAvg déterministe acceptant uniquement des mises à jour locales (paramètres + compte), sans exposer de données brutes.
+
+- **Agrégation pondérée** : $coef_{global} = \sum_k \frac{n_k}{\sum_j n_j} coef_k$, $intercept_{global} = \sum_k \frac{n_k}{\sum_j n_j} intercept_k$
+- **Comptes inégaux** : gère correctement des hôpitaux avec différents nombres d'échantillons
+- **Entrées restreintes** : seuls `hospital_id`, `coef`, `intercept`, `n_samples` acceptés. Rejette `X`, `y`, `meta`, historiques, etc.
+- **Validations** : collections vides, IDs dupliqués, comptes négatifs/zéro totaux, NaN/Inf, formes/dimensions incompatibles, mises à jour malformées
+- **Sécurité des copies** : jamais de mutation des updates clients, retourne des tableaux copiés indépendants
+- **Auditabilité** : identités hôpitaux et comptes conservés, pas de données patients
+
+- **FedAvg pondéré** : poids = taille de partition locale
+- **Agrégation stricte** : interface minimale réduit surface de fuite
+- **Ordre indépendant** : agrégation commutative
+
+
+
+**Tests focalisés `tests.test_fl_server`** : **13/13 OK**
+- Agrégation pondérée basique, comptes inégaux, agrégation intercept, indépendance ordre, IDs dupliqués rejetés, collections vides, comptes invalides/zéro, NaN/Inf, dimensions incompatibles, rejet données brutes, pas de mutation, déterminisme, calcul manuel sur 3 hôpitaux
+
+**Tests clients mis à jour** : toujours OK avec champ unique `n_samples`
+
+**Suite complète** : **191/191 OK** (+13 nouveaux tests)
+
+**Ce qui reste non vérifié** : orchestration multi-rounds, baseline centralisé, intégration bout-en-bout
+
+Micro-step 5 (si approuvé) : orchestration multi-rounds (clients démarrent chaque round depuis globaux identiques, agrégation, itérations)
+
+- **Simulation uniquement** : **Ordinary FedAvg ne fournit aucune garantie formelle de confidentialité, secure aggregation ou differential privacy**. Les mises à jour de modèle peuvent encore fuir de l'information sur les données locales.
+- Agrégateur seul, pas d'orchestration
+- Pas de mécanismes de confidentialité supplémentaires
+
+
+## Étape 21 : Step 3.4 micro-step 5 - Orchestration multi-rounds FedAvg + baseline centralisé (2026-10-27)
+
+- Étape n°21
+
+- Création de `scripts/train_federated_sim.py` (orchestration multi-rounds + baseline centralisé)
+- Création de `tests/test_fl_training.py` (9 tests focalisés)
+- Correction serveur : `n_samples` doit être > 0 (chaque client), ajout test régression
+- Mise à jour `ai_service/fl_client.py` unification champ unique `n_samples`
+- Mise à jour tests clients/serveur
+- Aucun fichier Step 3.3/API/dashboard/modifié
+
+Orchestrer des rounds FedAvg avec réinitialisation globale identique à chaque round, et fournir un baseline centralisé dans un chemin explicitement séparé.
+
+- **FedAvg multi-rounds** : initialisation globale identique, chaque client reçoit mêmes paramètres globaux, s'entraîne localement, agrégation pondérée, nouveau global pour round suivant.
+- **Réinitialisation par round** : tous clients partent des mêmes paramètres globaux à chaque round (vérifié).
+- **Baseline centralisé** : utilise même `BinaryLogisticRegression` NumPy, mêmes features/conventions, données agrégées **uniquement** dans `run_centralized_baseline()` (chemin offline benchmark explicitement étiqueté). Jamais dans API serveur/client.
+- **Hyperparams/seuils** : sélection sur train/val uniquement, test non utilisé
+- **Pas de promesse d'amélioration** : comparaison uniquement, aucun revendication automatique
+- **Pas de garantie** : échanges de paramètres peuvent fuir de l'information
+
+- **Orchestration fédérée** : boucle serveur/clients avec agrégation
+- **Séparation claire** : pooling centralisé restreint au benchmark uniquement
+
+
+
+### 8) Tests effectués, résultats réels
+**Tests focalisés training** : 9/9 OK
+**Tests serveur/clients mis à jour** : OK
+**Suite complète** : **200/200 OK**
+
+Vérifié: propagation multi-rounds, reset global par round, déterminisme, isolation splits, baseline avec données équivalentes, configurations malformées, stabilité numérique, pas de transfert données brutes.
+
+Micro-step 6 (si approuvé) : évaluation finale sur test held-out uniquement, rapport comparatif sans ajuster hyperparams sur test.
+
+- **Simulation uniquement** - aucune garantie formelle confidentialité/secure aggregation/differential privacy
+- Orchestration basique
+- Pas de rapport test final dans ce micro-step
+- Baseline centralisé avec pooling uniquement dans chemin benchmark
+
+
+## Étape 22 : Step 3.4 micro-step 6 - Évaluation finale fédéré vs centralisé (2026-10-27)
+
+- Étape n°22
+
+- Création de `scripts/eval_federated.py` (évaluation finale held-out test)
+- Création de `reports/fl_simulation.json` (résultats réels reproductibles)
+- Tests existants: 200/200 OK, aucun test supprimé
+- Serveur corrigé: `n_samples > 0` par client (micro-step 4 fix), clients unifiés à `n_samples` unique
+
+Évaluer fédéré vs centralisé sur test held-out une seule fois, avec hyperparams choisis sur train/val uniquement.
+
+- **Orchestration**: 10 rounds FedAvg, 20 itérations locales, lr 0.01, même params globaux chaque round, agrégation pondérée
+- **Baseline centralisé**: même `BinaryLogisticRegression` NumPy, mêmes features 18, pooling **uniquement** dans chemin benchmark explicite
+- **Test once**: évaluation held-out test après configuration figée
+- **Métriques**: précision/rappel/F1/matrice confusion par global et par hôpital
+- **Analyse reporting_error**: pics isolés évalués séparément
+
+### 5) Résultats réels (held-out test)
+**Fédéré global**: TP=3, TN=1194, FP=10, FN=53, P=0.231, R=0.054, F1=0.087, acc=0.950, n=1260
+**Centralisé global**: TP=3, TN=1192, FP=12, FN=53, P=0.200, R=0.054, F1=0.085, acc=0.948, n=1260
+
+Apprentissage modeste (faible rappel) - comportement attendu avec modèle linéaire simple, peu de rounds/itérations. Fédéré légèrement meilleur que centralisé ici mais **aucune promesse** d'amélioration.
+
+### 6) Limites et avertissements
+- **Confidentialité**: ORDINARY FEDAVG HAS NO FORMAL PRIVACY GUARANTEE, NO SECURE AGGREGATION, NO DIFFERENTIAL PRIVACY
+- **Données**: simulation synthétique uniquement
+- **Déséquilibre**: BCE non pondéré, Sfax tout-négatif en entraînement local
+- **Normalisation**: aucune transformation appliquée (pas de scaler ajusté)
+- **Fenêtres corrélées**, petit nombre de simulations
+
+### 7) Vérification
+- Suite complète: 200/200 OK
+- CSV restaurés (uniquement fins de ligne)
+- Step 3.3 intact, API/dashboard inchangés
+
+
+## Étape 23 : Corrections post-review PR #2 (2026-10-27)
+
+- Étape n°23
+
+### 2) Ce que nous avons fait
+Corrections demandées par le reviewer indépendant sur feature/federated-simulation (a6a7f00).
+
+### 3) Défauts corrigés
+- **Client**: renforcement de la cohérence hospital_id/metadata, rejet split non-train, validation stricte shapes (X (n,18), y 1D)
+- **Serveur**: schéma exact (hospital_id, coef, intercept, n_samples), rejet clés inconnues (dont patient_records)
+- **Modèle**: rejet labels colonne (n,1), validation shapes stricte
+- **Tests**: ajout tests régression pour les cas ci-dessus, checks gradient finis, reset paramètres entre rounds
+- **Nettoyage**: espaces finaux supprimés dans fichiers FL/tests/scripts
+
+### 4) Intégrité évaluation
+- Hyperparams actuels fixés (non sélectionnés exhaustivement) - remarque documentée
+- Test held-out non réévalué/tuné
+- Résultats historiques conservés (recall 3/56, F1~0.087) - non prêts pour clinique/production
+- Pas de garantie confidentialité (FedAvg seul, pas secure aggregation/dp)
+
+### 5) Vérification
+- Tests focalisés FL + suite complète: 200/200 OK
+- git diff --check propre
+- Step 3.3/API/dashboard inchangés
+
+
+## Étape 24 : Corrections post-review PR #2 + sélection train/val + évaluation seeds vierges (2026-10-27)
+
+- Étape n°24
+
+### 2) Corrections défauts confirmés
+- Client: cohérence hospital_id/métadonnées, rejet split non-train, formes strictes (X 2D, y 1D), partition vide refusée (comportement cohérent avec serveur), copies uniquement.
+- Serveur: schéma exact (hospital_id, coef, intercept, n_samples), rejet clés inconnues (dont patient_records).
+- Modèle: rejet labels colonne (n,1), validation formes stricte.
+- Tests régression ajoutés et **collectés** (correction: les ajouts précédents étaient hors classe; maintenant dedans). Checks gradient fini, reset paramètres entre rounds, isolation/comptage/agrégation/déterminisme.
+- Espaces finaux nettoyés dans fichiers FL/tests/scripts.
+
+### 3) Intégrité évaluation (train/val uniquement, pas de test)
+- Investigation magnitudes train: feature `robust_zscore` (index 9) std ~6e6 (MAD≈0) → effondrement sans transformation.
+- Grid recherche sur train/validation uniquement (clip {None,10,5,3}, lr {0.01,0.1,0.5}, local_iter {20,100}, rounds {5,10,20}), sélection par F1 validation à seuil choisi sur validation. Config figée dans `reports/fl_frozen_config.json`, `selected_on_test: false`.
+- Transform fixe sans ajustement (winsorisation) appliqué explicitement orchestration; non utilisé pour scaler agrégé.
+
+### 4) Nouvelle évaluation held-out à seeds vierges
+- Seeds vierges choisis AVANT évaluation par règle fixe: train 4xxx/val 5xxx/test 6xxx, disjoints 1xxx/2xxx/3xxx; disjointes des seeds test v1 (3001-3006). Disparition post-review documentée.
+- `reports/fl_simulation_v1` conservé inchangé (historique). Nouveau `reports/fl_simulation_v2.json`.
+- Fédéré v2 (test fresh): TP=52, TN=1204, FP=0, FN=4, P=1.000, R=0.929, F1=0.963, n=1260
+- Centralisé v2 (test fresh): TP=53, TN=1198, FP=6, FN=3, P=0.898, R=0.946, F1=0.922, n=1260
+- Analyse reporting_error/pics isolés et faux positifs scénario normal enregistrés. Convergence/gradients/prob distributions/per-class métriques documentés.
+
+### 5) Limites et avertissements
+- Simulation uniquement, pas de validité clinique, pas de garantie confidentialité (FedAvg ordinaire, pas secure aggregation, pas DP).
+- Faible nombre de simulations, fenêtres chevauchantes/corrélées, modèle linéaire simple, Sfax tout-négatif, pas de pondération classes.
+- Amélioration v2 due majoritairement à correction échelle feature; résultats ne généralisent pas.
+
+### 6) Vérification
+- Tests: 227/227 OK (incluant tests schéma rapport/isolation/counts/déterminisme/guard)
+- git diff --check propre; CSV uniquement fins de ligne restaurés
+
+
+## Étape 25 : Corrections ciblées post-review PR #2 (2026-10-28)
+
+- Date : 2026-10-28
+- Étape n°25
+
+### 2) Corrections
+- **Client**: métadonnées obligatoires, non-null, exactement len(X), chaque entrée dict avec hospital_id correspondant et split=train, rejet None/[]/trop court/trop long/invalide/non cohérent.
+- **Isolation train/val**: `partition_hospital_data` supporte `splits` (interdiction explicite test), `scripts/diagnose_federated_trainval.py` utilise `splits=["train","val"]` uniquement. Test de régression anti-génération test.
+- **Scripts entraînement**: `run_federated_training`/`run_centralized_baseline` routent via `apply_fixed_feature_transform`, utilisent config gelée si disponible, `use_validation_for_selection` retiré/déprécié sans effet trompeur, chemins compatibles.
+- **Gradient**: vérification non-finie gradients/mises à jour, test un pas `fit()` vs différences finies (lr/signe/normalisation), cohérence perte.
+- **Tests significatifs**: remplacement `assertTrue(True)`, vérification params globaux entrants par round, comparaison client réutilisé/frais, valeurs features/labels vs extracteur Step 3.3, warmup 21 observations, fuites inter-histoires, isolation validation.
+
+### 3) Vérification
+- Tests complets: **239/239 OK**
+- `git diff --check`: **0**
+- v1 `reports/fl_simulation.json` inchangé, v2/config/frozen/diagnostics préservés
+
+
+## 30 novembre 2026 - CHAHD-05B : inclusion fédérée et préparation finale de la version
+
+Objectif : inclure l'implémentation fédérée comme module expérimental isolé dans une branche candidate distincte, préparer la documentation finale et vérifier l'intégrité sans toucher à la branche validée.
+
+### 1) Sécurité et bases
+- Après `fetch origin`, les bases restaient exactes : intégration `95458b267e1a41d9c882e683bc4e3e8c32030001`, master `4a4aca0f254f1a60b2251f97cf59afdcc2f725b8`, CHAHD `832d02b3ddd5dd9fb53b89b81130a8cafe7738b1`, FIRAS `3509703b9b4ea0d80d5fab1a022247ce93a71460`, fédéré `1087ac477b84626d15cbc98a771adbe15e05c443`.
+- Aucune branche n'avait avancé. Le chemin `C:\Users\Chahd\MONITUS-final-candidate` était libre.
+- Une nouvelle worktree et la branche `integration/monitus-final-candidate` ont été créées depuis le commit d'intégration validé. Les worktrees source et publication n'ont pas été modifiés.
+
+### 2) Fusion contrôlée
+- Fusion ordinaire `--no-ff` du commit fédéré épinglé dans la branche candidate.
+- Seul conflit : `LEARNED.md`. La résolution a conservé toutes les lignes non vides uniques des deux parents : 546 lignes uniques côté intégration, 328 côté fédéré, 766 dans le résultat, 0 ligne unique manquante.
+- Commit de fusion créé : `c9f3d24cf7ec6a78c1af1a255229b1dde7cf71c4`, avec les deux parents `95458b267e1a41d9c882e683bc4e3e8c32030001` et `1087ac477b84626d15cbc98a771adbe15e05c443`.
+- Aucun changement détecté dans les détecteurs, seuils, CSV synthétiques, modèles,adaptateur de preuve, canonicalisation, tableau de bord ni contrat Hedera par rapport au commit validé.
+
+### 3) Erreur de vérification corrigée
+- Les scripts fédérés n'implémentent pas `--help`. Une sonde `--help` les a donc exécutés et a réécrit quatre rapports suivis : `fl_frozen_config.json`, `fl_simulation.json`, `fl_simulation_v2.json` et `fl_trainval_diagnostics.json`.
+- Les quatre fichiers ont été restaurés depuis le commit de fusion avec `git restore --source=HEAD`. Le statut était propre avant la rédaction de la documentation. Aucune modification de rapport n'est incluse dans le commit final.
+
+### 4) Documentation préparée
+- `README.md` remplacé par un README complet et ancré dans les fichiers réels : logo `assets/branding/monitus_logo_transparent.png`, architecture, scénarios, workflow Hedera, module fédéré, démarrage PowerShell Python 3.12.10, commandes de test, limites et avertissements.
+- `docs/FEDERATED_SIMULATION.md` créé : trois hôpitaux synthétiques, 18 caractéristiques, fenêtre de 21 observations, régression logistique NumPy, FedAvg pondéré, isolations train/validation/test, commandes, chemins de rapports et métriques lues dans les rapports suivis.
+- `docs/DEMO_RUNBOOK.md` créé : installation, démarrage sans identifiants, échauffement Plotly, trois scénarios, enquête du 18 mars 2024, Evidence & Audit, coordination humaine, démonstration fédérée séparée, vérification Mirror future et repli hors ligne.
+- `docs/HEDERA_HCS_INTEGRATION.md` : les chemins absolus d'autres machines ont été remplacés par des commandes depuis la racine du dépôt. Les résultats historiques n'ont pas été changés.
+- Aucun LICENSE, COPYING ou NOTICE n'existe. Aucune licence n'a été inventée ; la décision reste à prendre par les propriétaires du projet.
+
+### 5) Validation réelle
+- Python du projet : 3.12.10. Toutes les commandes documentées et tous les chemins documentés ont été vérifiés depuis la candidate.
+- `prepare` Hedera en mode sec : `status=not_published`, `published=false`, `mode=dry_run`. Aucun réseau, identifiant ou écriture de store.
+- Porte de hachage canonique dans deux processus neufs : PID 18924 et 18324, tous les contrôles vrais. Incident `INC-62910CA8065DE496CA113941`, assessment `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`, `upstream_evidence_hash=null`, `not_published`.
+- Tests fédérés : 101 tests, `OK`, en 56,116 s.
+- Suite combinée : 436 tests découvertes, `OK (skipped=1)` en 71,167 s. Le skip est le test réel Hedera opt-in.
+- Ces résultats viennent de la branche candidate finale, pas d'une publication sur la branche intégrée.
+
+### 6) QA navigateur
+- Le port 8504 était occupé par un processus antérieur. La candidate a donc été lancée sur le port libre 8510 avec l'URL `http://127.0.0.1:8510/`.
+- Les cinq sections du tableau de bord ont été ouvertes et vérifiées. Les trois scénarios ont été sélectionnés dans l'interface. Aucune erreur console n'a été observée.
+- En Evidence & Audit, la date `2024-03-18` donne la requête exacte avec l'incident et le payload attendus, et le message indique explicitement qu'aucune preuve correspondante n'est publiée.
+- Une première attente automatisée sur un texte trop précis du scénario `Reporting error` n'a pas abouti ; une vérification directe a confirmé la sélection `Selected Reporting error` et les `Data-quality notes`.
+- Captures hors dépôt : `01-overview-regional-outbreak.png`, `02-evidence-audit-2024-03-18.png` et `03-response-coordination.png` dans `C:\Users\Chahd\AppData\Local\Temp\opencode\monitus-chahd05b-qa\screenshots`.
+
+### 7) Limites et décisions
+- Le module fédéré reste isolé et opt-in : aucun import depuis le tableau de bord, aucune training automatique, aucun paramètre fédéré dans l'évaluation canonique.
+- Aucune garantie formelle de confidentialité, secure aggregation ni differential privacy. Pas de déploiement réel ni de validation clinique.
+- La publication Hedera et la ratification du contrat restent des décisions séparées, coordonnées par FIRAS.
+- Aucune écriture Hedera, publication, clé, portefeuille, signature, fusion dans master, modification de la branche validée, PR GitHub ni historique réécrit n'a eu lieu pendant cette tâche.
+- Incertitude : les décisions de licence et d'attribution des actifs ne sont pas encore arrêtées ; le README ne revendique aucun propriétaire ni licence.
+
+## 30 novembre 2026 - CHAHD-06A : découverte de la preuve portable et préparation finale
+
+### 1) Portée et sûreté
+- Branche de départ : `integration/monitus-final-candidate` à `cf47d42cdb3f1bb13f0b2f7784c4d9bee8604b4c`, arbre de travail propre. Les branches protégées et les branches sources sont restées inchangées après `fetch origin`.
+- La branche FIRAS `handoff/firas-final-delivery` n'existe ni localement ni sur `origin` au moment de la vérification. Elle n'a pas été fusionnée.
+- La branche FIRAS gelée `3509703b9b4ea0d80d5fab1a022247ce93a71460` n'a pas été modifiée. Aucun exporteur FIRAS n'a été réécrit.
+
+### 2) Cause réelle du problème
+- `ensure_default_evidence_provider()` construit `ReadOnlyHederaEvidenceProvider()` sans `proof_path`. Le service partagé appelait alors `load_public_proof(self.proof_path)` avec `None`, ce qui sélectionnait uniquement `docs/evidence/hedera-testnet-proof.json`, la preuve historique v1 de Sprint 02.
+- Le fichier attendu `docs/evidence/hedera-command-center-proof.json` n'était donc jamais consulté.
+- Un second défaut a été découvert par les tests : le service partagé renvoie `PublicEvidenceRecord`, qui expose `to_dict()`, tandis que l'adaptateur ne gérait que `to_public_dict()` ou `dict(record)`. Une preuve réellement trouvée aurait donc été transformée en état `unavailable`.
+
+### 3) Correction minimale appliquée
+- `hedera_hcs/portable.py` : ajout de `COMMAND_CENTER_PROOF_PATH`, ancrage des chemins relatifs à la racine du dépôt, et fonction `candidate_proof_paths()` qui renvoie un ordre déterministe : preuve Command Center v2 puis preuve historique v1.
+- `hedera_hcs/service.py` : `get_matching_evidence()` essaie chaque source de manière indépendante et ne renvoie un enregistrement que si la requête exacte à quatre champs correspond.
+- `demo/evidence_adapter.py` : conversion compatible de `to_public_dict()`, puis `to_dict()`, puis `dict(record)`.
+- `tests/test_hedera_proof_discovery.py` : 18 tests synthétiques avec fichiers temporaires et mocks. Aucune fausse preuve n'a été écrite sous le nom réel `hedera-command-center-proof.json`.
+
+### 4) Frontière de confiance
+- Une preuve Command Center correctement structurée, même avec des hachages internes cohérents, reste `pending` avec `verification_provenance=unverified_import` tant qu'une vérification publique indépendante n'a pas été réalisée.
+- La preuve historique v1 conserve sa provenance `captured_historical` et reste isolée par sa requête exacte.
+- La présence du fichier à un chemin attendu ne suffit pas à le promouvoir en `verified`. Aucune logique de canonicalisation ni de publication n'a été modifiée.
+- Compatibilité attendue de l'exporteur FIRAS : écrire un document au format existant `monitus.hedera.testnet.proof.v1`, avec charge canonique v2 exacte, réseau `testnet`, métadonnées publiques complètes et aucun champ secret. La correction CHAHD ne fabrique pas ces métadonnées.
+
+### 5) Validation réelle
+- Nouveaux tests : 18 tests, `OK` en 0,415 s.
+- Suite complète : 454 tests découvertes, `OK (skipped=1)` en 120,380 s. Le skip est le test Hedera réel opt-in. Les chemins d'écriture blockchain ont été désactivés.
+- Porte canonique dans deux processus neufs : PID 2088 et 7312, tous les contrôles vrais. Incident `INC-62910CA8065DE496CA113941`, assessment `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`, `upstream_evidence_hash=null`, `not_published`.
+- QA navigateur sur le port libre 8512, URL `http://127.0.0.1:8512/` : cinq sections opérationnelles, trois scénarios sélectionnés, requête exacte du `2024-03-18` confirmée, bouton `Refresh evidence lookup` sans preuve sans échec d'application, zéro erreur console. Le premier serveur de QA a été arrêté par le délai de 120 s du shell ; un second serveur avec une durée plus longue a permis de refaire la vérification proprement.
+- Captures hors dépôt : `01-overview-regional-outbreak.png`, `02-evidence-audit-2024-03-18.png` et `03-response-coordination.png` dans `C:\Users\Chahd\AppData\Local\Temp\opencode\monitus-chahd06a-qa\screenshots`.
+
+### 6) Limites et décisions restantes
+- Aucune publication Hedera, écriture blockchain, transaction, topic, clé, portefeuille, signature, fusion dans master, PR, modification de branche protégée ni force-push n'a eu lieu.
+- Le dépôt reste public et sans `LICENSE`, `COPYING` ou `NOTICE`. Aucune licence ni attribution n'a été inventée.
+- La branche candidate reste locale tant que l'autorisation explicite des propriétaires de publier le code et les actifs n'est pas confirmée.
+- Incertitude : la future preuve FIRAS devra être publiée puis vérifiée de façon publique et indépendante avant tout affichage `verified` ; ce travail n'a pas été fait ici.
+
+## 30 novembre 2026 - CHAHD-07 : investigation explicable, comparaison des scénarios et parcours connecté
+
+### 1) Portée et sûreté
+- Branche de travail : `integration/monitus-final-candidate`, fichier modifié `demo/dashboard.py` et nouveau fichier `tests/test_demo_investigation.py`. Aucun autre fichier applicatif n'a été changé.
+- `hedera_hcs/portable.py`, `hedera_hcs/service.py`, `hedera_hcs/query.py`, `ai_service/*` et `demo/evidence_adapter.py` n'ont pas été modifiés.
+- Aucune écriture Hedera, transaction, clé, portefeuille, signature, publication, fusion master, PR ni force-push n'a eu lieu.
+
+### 2) Ce qui a été ajouté dans le tableau de bord
+- **Investigation explicable dans Incident Center** : `incident_investigation()` joint une évaluation réelle aux sorties déjà produites par les détecteurs. La table affiche, par hôpital, les cas observés, la médiane de référence, le MAD, le score robuste, le seuil `> 3.5`, le dépassement et le rôle « Contributing / Not contributing ». Exemple réel du `2024-03-18` : Tunis 35 cas, médiane 16,0, MAD 1,0, score 12,82 ; Sousse 33 cas, médiane 17,0, MAD 1,0, score 10,79 ; Sfax 16 cas, médiane 15,0, MAD 1,0, score 0,67 et non contributeur.
+- **Corroboration et persistance** : le panneau affiche `2 of 2 required site(s) · quorum met` et `2 regional-signal day(s) in the trailing 3-day window (from 2024-03-16): 2024-03-17, 2024-03-18`, avec la règle `≥ 2 · met`. Les contrôles répétés ne sont plus fusionnés : `no_duplicates × 2, persistence_check`.
+- **Comparaison des trois scénarios** : `scenario_comparison()` calcule les cartes depuis le pipeline réel, pas depuis des libellés codés en dur. Résultats observés : normal `0/0/0/0/0` (site-jours, jours régionaux, review, unconfirmed, isolated) ; erreur de reporting `1/0/0/0/1` avec exemple `2024-02-28 (Tunis)` ; épidémie régionale `19/9/8/1/1` avec exemple `2024-03-18 (Sousse, Tunis)`. Les unités sont explicitement séparées : un site-jour signalé n'est pas un jour régional.
+- **Contexte partagé** : `mu_selected_date` est commun à Incident Center, Evidence & Audit et Response Coordination. `default_inspection_date()` choisit la première date « review required », sinon une anomalie isolée, sinon un signal non confirmé. `resolve_selected_date()` ne garde une sélection que si elle existe encore. Au changement de scénario, `mu_last_scenario` remet la date à zéro pour éviter tout contexte périmé.
+- **Navigation connectée** : boutons `Continue to Evidence & Audit`, `Continue to Response Coordination`, puis `Back to Evidence & Audit`. La navigation passe par une file `mu_requested_section` / `mu_requested_date` appliquée avant la création des widgets, car Streamlit interdit d'écrire une clé de widget déjà créée.
+- **Identité canonique** : Evidence & Audit et Response Coordination utilisent `build_evidence_query()` sur l'évaluation sélectionnée. Aucun second algorithme d'identifiant, aucune date ni aucun identifiant d'incident codé en dur dans `demo/dashboard.py` (vérifié par recherche).
+
+### 3) Affichage honnête et résilience
+- Quand une valeur n'existe pas, la table affiche `n/a` au lieu d'inventer un score, une médiane ou un seuil.
+- Quand aucune preuve exacte n'existe, la section Evidence & Audit affiche « No exact provider record for this assessment » et maintient l'évaluation `not_published`.
+- Une panne du fournisseur produit un état `unavailable` explicite ; aucun horodatage, hash ou statut de vérification n'est fabriqué.
+- L'investigation et la coordination restent consultables même sans preuve. La coordination affiche toujours la date, le statut, les hôpitaux de soutien et l'identifiant d'incident sélectionnés.
+
+### 4) Documentation et expérience jury
+- `docs/DEMO_RUNBOOK.md` a été enrichi : séquence jury de 4 à 5 minutes avec tableau de chronométrage, commande de démarrage, choix d'un port libre vérifié, échauffement Plotly, navigation entre sections, sorties attendues du `2024-03-18`, chemin de preuve en ligne, repli hors ligne, dépannage, points de discussion et divulgations obligatoires.
+- Le runbook rappelle que la date `2024-03-18` est la valeur par défaut dérivée des évaluations, pas une fixture codée en dur.
+
+### 5) Validation réelle
+- Tests ciblés : `python -m unittest tests.test_demo_investigation -v` → 19 tests, `OK`.
+- Suite complète sécurisée avec `MONITUS_RUN_REAL_HEDERA_TEST=0` et `MONITUS_ALLOW_HCS_WRITE=0` : `Ran 473 tests in 56.719s`, `OK (skipped=1)`. Le skip est le test Hedera réel opt-in.
+- Porte canonique dans deux processus neufs : PID 11476 et 10840, tous les contrôles vrais. Assessment `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`, `upstream_evidence_hash=null`, `not_published`.
+- QA navigateur sur le port libre 8513, URL `http://127.0.0.1:8513/` : les cinq sections fonctionnent, les trois scénarios ont été sélectionnés, les explications hôpital par hôpital et la comparaison s'affichent, la navigation `2024-03-18` propage le même incident, le changement de scénario réinitialise bien la date, les états sans preuve et sans alerte restent lisibles, aucune erreur console, aucun débordement horizontal (`scrollWidth == clientWidth`).
+- Captures hors dépôt : deux captures PNG exportées dans `C:\Users\Chahd\.cache\opencode\browser-exports\...`, jamais dans le dépôt.
+
+### 6) Erreurs et incertitudes
+- Aucune erreur applicative rencontrée. Un script de QA navigateur a d'abord échoué avec `SyntaxError: Identifier 'o' has already been declared` parce qu'il redéclarait une constante dans le même contexte de page ; le script a été réécrit en fonction immédiatement invoquée et la QA a repris sans erreur. Ce problème concernait l'outil de QA, pas le tableau de bord.
+- Incertitude : la preuve FIRAS/genuine `docs/evidence/hedera-command-center-proof.json` reste absente ; aucun affichage `verified` ne peut donc être produit. Les problèmes d'exporteur FIRAS sont documentés pour FIRAS, non corrigés ici.
+- La branche candidate reste locale et non poussée tant que l'autorisation explicite de publication n'est pas confirmée. Le dépôt reste sans `LICENSE`, `COPYING` ou `NOTICE`.
+
+## 2026-11-30 — FIRAS-05B final : exporteur de preuve portable, démo jury read-only, publication GitHub
+
+### 1) Contexte et périmètre
+- Travail effectué sur la branche dédiée `handoff/firas-final-delivery`, créée depuis la base d'intégration publiée approuvée `95458b267e1a41d9c882e683bc4e3e8c32030001` (worktree durable `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/firas-final-delivery`).
+- Aucune publication HCS, aucun nouveau topic, aucun wallet, aucun contrat, aucun mainnet, aucune modification de `master`, `feature/hedera-hcs`, `feature/command-center`, `integration/monitus-release`, `integration/monitus-final-candidate`, du dashboard CHAHD, de la canonicalisation, des détecteurs ni des données de référence.
+- La preuve historique `docs/evidence/hedera-testnet-proof.json` est restée inchangée (SHA-256 `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23`).
+
+### 2) Implémentation
+- `hedera_hcs/proof_export.py` : ajout de `ProofExportError`, `build_portable_proof_document(...)` et `export_portable_proof(...)`. L'export sélectionne un enregistrement exact par `incident_id + payload_hash`, refuse les enregistrements non vérifiés/simulés/pending/submitted/mismatch/failed, vérifie l'identité, les hashs payload/envelope, le réseau/topic approuvés, les métadonnées Hedera complètes, puis exige une vérification Mirror Node read-only (`lookup_transaction`, corrélation timestamp/message, `verify`). L'export écrit un JSON sanitizé compatible `monitus.hedera.testnet.proof.v1` avec écriture atomique, refus d'écrasement d'une preuve vérifiée, et validation post-écriture via `load_public_proof`.
+- `scripts/hedera_export_proof.py` : CLI `export` read-only (aucune signature/crédential requise). Arguments principaux : `--store`, `--incident-id`, `--payload-hash`, `--assessment-date`, `--scenario`, `--output`, `--topic-id`, `--network`, `--allow-overwrite`.
+- `scripts/hedera_jury_demo.py` : démo jury read-only. Charge une preuve portable, recalcule hash payload/envelope, fait `reverify_public_proof`, récupère les bytes HCS par corrélation timestamp, compare les bytes, affiche métadonnées publiques, puis exécute un tamper contrôlé sur une copie en mémoire (un seul champ ancré). Aucune écriture blockchain, aucune modification du fichier de preuve.
+
+### 3) Compatibilité et limites
+- Le format exporté réutilise le loader portable existant (`hedera_hcs/portable.py`) sans le modifier. Un fichier externe chargé sans confiance capturée reste `pending/unverified_import` jusqu'à revérification live explicite ; l'export ne fabrique pas cette authentification dashboard.
+- `hedera_hcs/portable.py`, `hedera_hcs/service.py`, `demo/evidence_adapter.py` n'ont pas été modifiés pour éviter tout conflit avec CHAHD-06A. La découverte automatique du proof command-center reste un point d'intégration CHAHD/candidat.
+- Le RLock de `EvidenceStore` coordonne des threads dans un même processus Python ; ce n'est pas un verrou inter-processus/distribué. Un seul processus publisher désigné reste requis.
+
+### 4) Validation réelle
+- Reproduction des 4 valeurs de référence (assessment fixture) : snapshot `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, envelope `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`.
+- Démo jury historique live (read-only, Mirror Node) : `status=verified`, `verified=true`, `provenance=live_reverification`, tx `0.0.10621505@1795960683.205219030`, topic `0.0.11662667`, seq `1`, consensus `1795960689.289430104`, bytes récupérés égaux à l'envelope attendu. Tamper contrôlé : champ `signal_status` `REGIONAL_SIGNAL_REQUIRES_REVIEW` -> `NORMAL`, hash original `814052a9744f80e7ad848d613c476d6a505b24be55c1623dc2c2aff88c312611` (MATCH), hash modifié `d589d48af951f3e95a7f6871b7cf36a496eee5b5d2fd0b55abdca7fe01bbfd27` (MISMATCH), 0 transaction blockchain supplémentaire, preuve originale inchangée.
+- Tests ciblés export/jury : `11 tests, OK`.
+- Régression Hedera : `Ran 174 tests in 0.417s, OK (skipped=1)`.
+- Régression complète : `Ran 346 tests in 3.447s, OK (skipped=1)`.
+- Aucune erreur rencontrée lors des tests finaux. Erreurs corrigées pendant le développement des tests : mauvais appel de signature `canonical_incident` dans le helper de test, attribut `NormalizedAssessment.payload` inexistant (utiliser `canonical`), usage `EvidenceStore.append` inexistant (utiliser `upsert`), import `FORBIDDEN_SECRET_KEYS` inexistant (utiliser `SECRET_KEY_PATTERN`), construction de records invalides rejetée par `EvidenceRecord` (tests ajustés pour accepter le rejet modèle/export).
+
+### 5) Sécurité et publication
+- Scan avant commit : pas de secrets, pas de `.env`, pas de stores privés, pas de données patient, pas d'artéfact de preuve fabriqué. CSV synthétiques régénérés par les tests restaurés.
+- L'état de publication assessment-spécifique reste `NOT PUBLISHED — NO AUTHORIZATION`.
+
+## 2026-11-30 — CHAHD-08 : intégration finale et authentification de la preuve
+
+- Le merge `4b2e565` réunit exactement la base CHAHD `3d48bed` et le livrable FIRAS `d02ff22`. Le journal CHAHD a été conservé. Les accents de l'entrée FIRAS avaient été altérés pendant la résolution du conflit sous PowerShell ; l'entrée exacte a été reprise depuis les octets Git, sans supprimer d'entrée.
+- L'exporteur utilise le Mirror Node public de testnet par défaut. Il vérifie la transaction et les octets du message par horodatage et séquence. Le nouveau JSON décrit le contrôle réellement exécuté, sans déclarer une récupération de reçu ou un nouveau processus fictifs. Le chargeur accepte aussi le format historique. Un fichier de preuve valide existant est protégé et les tests d'export écrivent uniquement dans des répertoires temporaires.
+- Une preuve portable externe cohérente reste `pending/unverified_import` à l'ouverture. Le bouton **Verify with Hedera Mirror Node (read-only)** n'est proposé que pour la preuve v2 qui correspond exactement à la date, au scénario, à l'incident et au hachage affichés. Le résultat reste en mémoire pour la session et pour la même transaction, le même topic, la même séquence et le même horodatage. Le rafraîchissement de la recherche reste local. Un conflit confirmé remplace une réussite antérieure et un contrôle ultérieur non concluant ne masque pas ce conflit.
+- Avec `MONITUS_RUN_REAL_HEDERA_TEST=0` et `MONITUS_ALLOW_HCS_WRITE=0` : 129 tests ciblés réussis ; régression Hedera : 194 tests, 193 réussis et 1 ignoré ; régression complète : 486 tests, 485 réussis et 1 ignoré. Le test Streamlit avec réponses simulées a observé l'enchaînement attente → vérifiée → conflit, avec zéro appel supplémentaire lors des rafraîchissements.
+- Deux processus frais (8196 et 6184) ont confirmé les valeurs : évaluation `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac` ; incident `INC-62910CA8065DE496CA113941` ; payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617` ; enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`. Hachage amont `null`, état `not_published`.
+- Démo jury historique en lecture seule : vérification publique réussie à `19:43:19Z`, topic `0.0.11662667`, séquence `1`, octets exacts confirmés. Hachage original `814052a9744f80e7ad848d613c476d6a505b24be55c1623dc2c2aff88c312611` : `MATCH`. Modification de `signal_status` en `NORMAL` uniquement en mémoire : `d589d48af951f3e95a7f6871b7cf36a496eee5b5d2fd0b55abdca7fe01bbfd27`, `MISMATCH`. Zéro transaction supplémentaire. Preuve historique Windows inchangée : 4 588 octets, SHA-256 `74fbe7204331beb8968186f52e08a666e3ef76fa5183d0c1b05603eff896cabb`.
+- Navigateur local : cinq sections visibles, comparaison des trois scénarios, preuve absente indiquée honnêtement pour le 18 mars, contexte transmis à la coordination humaine simulée, aucune erreur de console et aucun débordement horizontal observé sur l'aperçu. La vérification de la preuve cible a été testée avec des réponses simulées ; aucun véritable fichier de preuve Command Center n'existe.
+- Pendant la reprise, le Python système n'avait pas `pandas` ; les vérifications ont repris avec l'environnement virtuel existant. Les premiers scripts temporaires ont aussi révélé une mauvaise méthode de conversion publique et une réponse simulée incomplète ; les contrôles finaux ont réussi.
+- Recommandation : ratification technique conjointe du contrat proposé, séparée d'une éventuelle autorisation HCS unique. La livraison GitHub concerne uniquement la branche candidate et ses fichiers versionnés. Aucun accès aux clés, aucune écriture blockchain, aucune modification des branches protégées, aucune PR et aucune attribution de licence.
+
+## 2026-11-30 — FIRAS-06 : publication HCS contrôlée, vérification indépendante, preuve portable et livraison GitHub
+
+### 1) Contexte et autorisation
+- Session exécutée sur `handoff/firas-final-proof` (worktree `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/firas-final-proof`) depuis le commit exact approuvé `067ac0be495856e34ca6265a4151c4aa99155955` (`integration/monitus-final-candidate`).
+- Ratification conjointe du contrat `docs/HEDERA_EVIDENCE_CONTRACT.md` et autorisation explicite reçues dans la conversation pour **au plus un** message HCS assessment-spécifique, avec paramètres exacts : testnet, opérateur `0.0.10621505`, topic existant `0.0.11662667`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, envelope `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`.
+- Aucune autre écriture blockchain autorisée. Aucun nouveau topic, wallet, contrat, mainnet, donnée patient, secret exposé, retry aveugle, ni modification de canonicalisation/détection/datasets/dashboard/branches protégées.
+
+### 2) Contrôles immédiats avant publication
+- HEAD/remote/clean confirmés sur `067ac0be495856e34ca6265a4151c4aa99155955`. Les 4 valeurs de référence reproduites (snapshot `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident/payload/envelope ci-dessus).
+- Dry-run guard : `mode=dry_run`, `published=false`, `status=not_published`, `guard=expected_hashes_match`.
+- SDK validé : `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/hedera-hcs/.venv/bin/python` (Python 3.13.7), `hiero-sdk-python 0.3.0`, parsing ECDSA OK, clé publique dérivée compatible avec compte/topic (`029d298e91d833266473f55c3be669ccbbc50cb4f37a5206b6fd67ea6546119fb9`).
+- Compte `0.0.10621505` existant (999.41120246 HBAR), topic `0.0.11662667` existant/non supprimé/submit key compatible. Aucun publisher actif détecté.
+- Inspection Mirror Node complète (HTTP 200, 1 page, seq `[1]` historique uniquement) : classification A, 0 match cible. Store durable cible absent avant publication ; aucun tentative locale non résolue.
+
+### 3) Publication contrôlée (une seule opération)
+- Commande exécutée une fois : `scripts/hedera_command_center_publication.py --store /home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/hedera-hcs/data/hedera/evidence-command-center.json publish --allow-testnet-publish`.
+- Résultat réel : tx `0.0.10621505@1796070315.251350641`, Mirror tx `0.0.10621505-1796070315-251350641`, topic `0.0.11662667`, seq `2`, consensus `1796070323.221649126`, résultat autoritatif `SUCCESS` / `CONSENSUSSUBMITMESSAGE`.
+- Submitted/retrieved envelope SHA-256 identiques : `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`. Payload vérifié : `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`.
+
+### 4) Vérification indépendante et preuve portable
+- Vérification read-only (`scripts/hedera_hcs_demo.py ... verify`) : `verification_status=verified`, `verification_provenance=live_reverification`, corrélation transaction/message confirmée, bytes récupérés égaux à l'envelope attendu.
+- Export après vérification : `docs/evidence/hedera-command-center-proof.json` (schema `monitus.hedera.testnet.proof.v1`), SHA-256 `391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01`. Aucun écrasement de preuve vérifiée. Revue sécurité : aucun secret, aucun chemin privé inutile, aucune donnée patient.
+- Re-vérification fresh-process sans credentials : `scripts/hedera_jury_demo.py --proof docs/evidence/hedera-command-center-proof.json` => `live_verification verified=true`, `provenance=live_reverification`, transaction lookup SUCCESS, bytes match.
+
+### 5) Démo tamper (copie jetable, 0 écriture blockchain)
+- Champ modifié : `explanation` (ajout suffixe `[SYNTHETIC JURY TAMPER DEMO - NOT PUBLISHED]` en mémoire uniquement).
+- Original/anchored hash : `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617` => `MATCH`.
+- Modified hash : `a4b1737adf001a8e83491a14b57747488df4ceab999a2608dbfec936dfdf151f` => `MISMATCH`.
+- Preuve originale inchangée, 0 transaction blockchain supplémentaire.
+
+### 6) Tests, préservation et livraison
+- Tests ciblés export/discovery : 31 OK. Régression Hedera : 194 tests, 193 réussis, 0 échec, 0 erreur, 1 skip intentionnel. Régression complète : 486 tests, 485 réussis, 0 échec, 0 erreur, 1 skip intentionnel.
+- Preuve historique préservée byte-for-byte : `docs/evidence/hedera-testnet-proof.json` SHA-256 `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23`.
+- Fichiers livrés sur `handoff/firas-final-proof` : preuve command-center, rapport factuel de publication, et mise à jour LEARNED. Aucune modification de code applicatif, canonicalisation, détection, datasets, dashboard, ou branches protégées.
+- Aucune erreur rencontrée pendant la publication contrôlée, la vérification indépendante, l'export, la démo tamper et les régressions finales.
+
+## 2026-11-30 — CHAHD-09 : identité visuelle claire et sombre
+
+- Travail isolé dans `C:\Users\Chahd\MONITUS-dual-theme`, branche `feature/monitus-dual-theme`, depuis `067ac0be495856e34ca6265a4151c4aa99155955`. La branche candidate de publication est restée à ce commit, localement et sur GitHub.
+- `demo/theme.py` définit les couleurs approuvées ; `demo/theme.css` applique les mêmes rôles aux composants et contrôles. Les graphiques Plotly utilisent ces couleurs sans modifier leurs données. Streamlit 1.49 garde les en-têtes de grille saphir communs ; les cellules suivent le thème via `Styler`. Le symbole officiel est inchangé, avec un mot-symbole d'affichage adapté au contraste.
+- Le sélecteur **Appearance** démarre en sombre et conserve le choix dans la session. Les tests ont vérifié la date, le scénario, l'hôpital, la requête de preuve et les cases de simulation lors d'un changement de thème ; aucune vérification Mirror Node n'a été lancée. En l'absence d'un résultat exact, l'écran indique la limite de la vue locale sans conclure sur la publication globale.
+- Tests ciblés : 57 réussis. Suite complète finale : 485 tests découverts, 484 réussis, 1 saut volontaire du test réel testnet ; aucun échec ni erreur. Les premières vérifications ont demandé de corriger l'import de `mock`, la sélection de l'hôpital dans le test et l'attente du redimensionnement de Plotly dans le navigateur. La double atténuation des légendes a été retirée pour améliorer le contraste.
+- Les deux processus frais `9272` et `11372` ont confirmé : évaluation `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`, hachage amont `null`.
+- QA Edge : cinq sections dans les deux thèmes, trois scénarios, navigation avec contexte partagé, aucun débordement à 1 440 ou 760 px et aucune erreur console lors du parcours. Dix PNG de 1 440 × 1 620 sont stockés hors Git. L'image de référence séparée n'était pas visible dans la session ; les palettes écrites et le symbole officiel ont servi de référence.
+- La preuve historique conserve son SHA-256 `74fbe7204331beb8968186f52e08a666e3ef76fa5183d0c1b05603eff896cabb`. Aucun fichier FIRAS, aucune donnée de référence et aucun code de détection, de preuve ou d'apprentissage fédéré n'ont été modifiés. Aucune écriture blockchain. Le dernier accord de poussée visait seulement la branche candidate ; cette livraison reste sur la branche de design locale.
+
+## 2026-11-30 — CHAHD-10 : livraison finale et gel
+
+- Base `067ac0b`. Les merges `9d3f3b0` (preuve FIRAS `09a83d2`) puis `6491559` (thèmes CHAHD `ace0091`) préservent les deux commits et les deux ajouts au journal, repris octet pour octet. Le propriétaire a autorisé la poussée du thème, du candidat validé et de `master` après validation ; le thème distant a été vérifié à `ace0091`.
+- La preuve de la séquence 2 a le SHA-256 `391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01` dans Git et dans le dossier candidat. Les trois versions de la preuve historique ont le même blob `1ff73f46dd98457ae027a95a3367da5e384f01ab` (4 486 octets LF, SHA-256 `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23`). Le checkout Windows a les mêmes octets plus les 102 CR du CRLF, soit 4 588 octets et `74fbe7204331beb8968186f52e08a666e3ef76fa5183d0c1b05603eff896cabb`. Aucun fichier de preuve n'a été réécrit.
+- Deux processus indépendants (`4208`, `3272`) ont confirmé les quatre valeurs immuables du 18 mars, les neuf champs, `HOSP_SOU` et `HOSP_TUN`, les deux occurrences de `no_duplicates` et le hachage amont `null`. Le statut du fichier de préparation ne décrit pas le registre public.
+- Vérification jury publique sans clé : transaction `0.0.10621505@1796070315.251350641`, topic `0.0.11662667`, séquence `2`, consensus `1796070323.221649126`, résultat `SUCCESS` et octets conformes. L'original donne `MATCH` ; l'ajout du marqueur à `explanation` seulement en mémoire donne `MISMATCH`, hash `a4b1737adf001a8e83491a14b57747488df4ceab999a2608dbfec936dfdf151f`.
+- Dans le navigateur, la preuve commence `pending/unverified_import`. Le clic de vérification a fait trois GET publics et produit `verified/live_reverification` à `2026-11-30T21:07:16Z`. Les deux thèmes, le rafraîchissement local et le parcours vers la coordination ont gardé le bon contexte sans requête de plus. Les autres scénarios restent isolés. Huit captures ont été enregistrées hors Git ; aucune erreur console ni débordement aux largeurs vérifiées de 760 et 1 440 px.
+- Le passage de 486 à 485 venait de quatre anciens tests visuels remplacés par trois nouveaux, sans doublon ni problème de découverte. Une vérification utile du logo transparent et des contrôles a été rétablie. Les deux erreurs reproduites venaient d'assertions `None` après l'arrivée de la preuve : les tests séparent maintenant l'absence et une copie publique importée en attente. Les gardes interdisent réseau implicite, signature et écriture. Les premiers essais navigateur ont été ajustés pour l'attente initiale et la lecture des cellules de la grille rendue en canvas.
+- Résultats sûrs : 209 tests ciblés réussis ; suite générale de 486 tests, 485 réussis, zéro échec ou erreur, un saut volontaire du test d'écriture testnet. Le contrat conjointement ratifié, les commandes Windows et le repli hors ligne sont documentés. Aucun accès aux clés, aucune transaction blockchain supplémentaire, aucun changement de logique IA, de seuil, de données ou de fédération.
+
+## 2026-12-22 — FIRAS-F01 : replay historique sur données réelles NYC (ED ILI/pneumonie)
+
+### 1) Contexte et périmètre
+- Travail réalisé sur worktree isolé `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/finals-real-data`, branche locale `feature/finals-real-data`, base exacte `e7fc7a6bed806a4ad82cdd3bfc019e10a9bf8c91` (`master`).
+- Aucun autre worktree/branche n'a été modifié. Aucun push, aucun merge, aucune transaction blockchain, aucun wallet/contrat/déploiement.
+- Fichiers protégés inchangés (vérifiés par hash SHA-256) : `docs/evidence/hedera-testnet-proof.json` (`34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23`) et `docs/evidence/hedera-command-center-proof.json` (`391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01`). Aucune logique de détection, aucun modèle ML/fédéré, aucun dataset synthétique, aucun module dashboard/thème/branding existant modifié.
+
+### 2) Investigation API NYC (réelle, bornée)
+- Source officielle vérifiée : NYC Open Data / DOHMH, dataset `2nwg-uqyg` “Emergency Department Visits and Admissions for Influenza-like Illness and/or Pneumonia”.
+- Champs confirmés : `extract_date`, `date`, `mod_zcta`, `total_ed_visits`, `ili_pne_visits`, `ili_pne_admissions`.
+- Constats réels (requêtes API bornées) : observations de 2020-03-01 à 2022-12-03 ; dernière extraction observée `2022-12-05` ; le snapshot `2022-12-05` couvre 176 883 lignes / 1 008 dates / 178 ZCTA. Plusieurs extractions existent pour une même date d'observation (ex. 2022-12-01 présente dans 3 extractions). Révision observée : ZCTA 10029, 2022-12-01, `ili_pne_visits` passe de 29 à 30 dans l'extraction la plus récente.
+- Limite importante : `mod_zcta` = zone résidentielle, pas un hôpital, pas un individu.
+
+### 3) Préparation des données (reproductible, compacte)
+- Script : `scripts/prepare_nyc_ed_ili.py` (téléchargement borné optionnel `--download`, préparation déterministe hors ligne possible depuis le brut versionné).
+- Politique snapshot : un seul `extract_date` (`2022-12-05`) pour éviter le double comptage ; déduplication `(extract_date,date,mod_zcta)` ; échec si doublon conflictuel ; aucune imputation silencieuse des valeurs manquantes/supprimées à zéro.
+- Sélection : 2021-11-01 à 2022-01-31 (92 jours), 8 ZCTA à couverture complète (10029 Manhattan ; 10456/10457/10467 Bronx ; 11207/11212/11226 Brooklyn ; 11368 Queens). Justification : qualité/couverture complète, saison respiratoire hivernale, taille compacte, historique suffisant (fenêtre 21 jours). Aucune vérité terrain utilisée.
+- Artefacts : `data/real_world/nyc_ed_ili_pneumonia/nyc_ed_ili_raw.json`, `nyc_ed_ili_prepared.csv`, `manifest.json` (requête, compteurs, hashes SHA-256, provenance).
+- Résultat préparation réel : 736 lignes préparées, 92 dates, 8 ZCTA, 0 doublon supprimé, 0 doublon conflictuel. SHA-256 CSV préparé : `d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230`.
+
+### 4) Replay historique (méthode)
+- Module indépendant : `ai_service/historical_replay.py`. Réutilise sans modification `AnomalyDetector` (médiane/MAD, fenêtre 21 jours), `RegionalDetector` (>=2 zones le même jour), `AlertVerifier` (persistance 2 jours sur 3).
+- Adaptation justifiée : indicateur = taux ILI/pneumonie pour 100 visites ED (`ili_pne_visits / total_ed_visits * 100`) pour normaliser le volume ED ; identité conservée comme zone résidentielle ZCTA (pas hôpital) ; comptes bruts conservés ; dénominateur invalide exclu et signalé.
+- Fuite temporelle évitée par construction (baseline = jours précédents uniquement). Replay déterministe.
+
+### 5) Résultats réels du replay
+- 8 zones analysées, 736 observations chargées, 568 jours-zone analysés (8 x 71 après fenêtre de base).
+- 24 jours-zone anormaux, 6 jours de signal régional, 5 jours `REGIONAL_SIGNAL_REQUIRES_REVIEW`, 1 jour `REGIONAL_SIGNAL_UNCONFIRMED`, 5 jours `ISOLATED_ANOMALY`, 0 problème de qualité enregistré.
+- Signaux représentatifs calculés : 2021-12-18 (REVUE requise, 3 zones : ZCTA_10457, ZCTA_11207, ZCTA_11226), 2021-12-19 (REVUE requise, 6 zones : ZCTA_10029, ZCTA_10456, ZCTA_10457, ZCTA_10467, ZCTA_11212, ZCTA_11226), 2021-12-20 (REVUE requise, 2 zones : ZCTA_10467, ZCTA_11226).
+- Interprétation : signaux statistiques de surveillance à investiguer, **pas** des épidémies confirmées. Aucune métrique de performance inventée (pas de labels).
+
+### 6) Composant Streamlit standalone
+- Fichier : `demo/historical_replay.py` ; fonction exposée : `render_historical_replay(dataset_path: Optional[str] = None)`.
+- Affiche : source/provenance, période/couverture, sélecteurs date/zone, indicateurs calculés, graphique baseline vs observé, statut régional, signaux représentatifs, limites scientifiques et qualité des données.
+- Fonctionne hors ligne avec le dataset préparé local, sans credential, sans appel NYC API, sans écriture blockchain. Aucun changement de `demo/dashboard.py`.
+
+### 7) Tests et validation
+- Tests ciblés : `python -m unittest tests.test_historical_replay -v` → 18 tests, OK.
+- Régression complète (depuis le worktree, avec `.venv` du dépôt) : `PYTHONPATH="$PWD" MONITUS_RUN_REAL_HEDERA_TEST=0 MONITUS_ALLOW_HCS_WRITE=0 .../MONITUS/.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` → `Ran 504 tests in 32.008s`, `OK (skipped=1)`. Soit 503 réussis, 0 échec, 0 erreur, 1 skip intentionnel.
+- Les CSV synthétiques ont été temporairement réécrits en fin de ligne par la suite de tests dans le worktree ; ils ont été restaurés avant commit (aucune modification conservée).
+
+### 8) Erreurs / limites
+- Erreurs rencontrées pendant le développement des tests (corrigées) : mock `st.columns` ne gérait pas une liste (appel `st.columns([2,1])`), assertion d'isolation mal formulée (hash ne contient pas "nyc_ed_ili"), assertion `order` trop stricte. Les tests corrigés passent.
+- Limites : dataset historique statique (pas de temps réel) ; pas de labels de vérité terrain ; pas d'ajustement démographique ; le replay n'est pas une preuve blockchain. La preuve Hedera existante reste indépendante.
+
+Aucune erreur applicative non corrigée restante dans les tests finaux. Aucune donnée patient, aucun secret, aucune écriture blockchain.
+
+## 2026-12-22 — FIRAS-F02 : correction méthodologique, robustesse et validation navigateur du replay historique
+
+### 1) Contexte et publication
+- Suite de FIRAS-F01 sur la même branche `feature/finals-real-data`, worktree isolé `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/finals-real-data`, base `886d406`.
+- Publication autorisée : commit F01 `886d406` poussé sur `origin/feature/finals-real-data` (`886d4066f0158e03879da2730ab06a0640d1c577`), sans force-push ni merge. Aucune modification de `master`, de `feature/finals-ux` ni des branches protégées.
+- Aucune nouvelle extraction NYC, aucun appel réseau externe pour les données, aucune transaction blockchain, aucun credential.
+
+### 2) Corrections méthodologiques
+- Terminologie harmonisée dans code, manifeste, rapport et UI : **replay historique rétrospectif sur snapshot fixe `2022-12-05`**, **zones géographiques résidentielles (`mod_zcta`), jamais des hôpitaux**, **visites ILI/pneumonie pour 100 visites ED (proportion normalisée, pas incidence populationnelle)**, **signaux statistiques nécessitant revue, pas épidémies confirmées**.
+- Séparation explicite : prévention de fuite par **date d'observation** (fenêtre de `window_size` observations précédentes uniquement) ≠ **disponibilité du snapshot d'extraction** (`2022-12-05` couvre rétrospectivement toute la période ; donc pas de prédiction temps réel as-of).
+- Méthode réelle des 8 ZCTA documentée sans invention rétrospective : top 20 par `sum(total_ed_visits)` sur le snapshot/période, puis choix manuel de 8 zones pour couverture de 4 arrondissements et 92/92 jours ; limites explicites (non aléatoire, non stratifié, biais de sélection, non représentatif de NYC, Staten Island absent).
+- Vérification du préservage des taux flottants exacts (aucun arrondi/troncature d'entier dans `ili_pne_rate_percent`/`respiratory_cases`/`observed_rate_percent` ; le champ `observed_cases` du moteur inchangé reste un affichage entier non utilisé pour l'indicateur). Identité `ZCTA_*` conservée.
+- Contrôle des jours calendaires consécutifs (`check_calendar_consecutiveness` : 0 écart), MAD nul (fallback documenté du moteur existant `MIN_SCALE_FALLBACK=1.0`), persistance calendaire (2/3) et dénominateur invalide (exclusion + signalement, pas d'imputation). Moteurs de détection originaux inchangés.
+
+### 3) Analyse de robustesse hors ligne
+- Nouvelle fonction `run_sensitivity_analysis` dans `ai_service/historical_replay.py` et artefacts `docs/HISTORICAL_REPLAY_SENSITIVITY.json` + section 10 du rapport.
+- Période commune équitable après la plus grande fenêtre (28) : `2021-11-29`..`2022-01-31`, 512 jours-zone par configuration ; corroboration >=2 et persistance 2/3 inchangés ; défaut 21/3.5 conservé.
+- Résultats réels : jours-zone anormaux de 11 (`w14_t4.0`) à 57 (`w28_t3.0`) ; jours revue requise de 0 à 12 ; défaut `w21_t3.5` = 24 anormaux, 6 signaux régionaux, 5 revue requise. Les 18/19/20 déc. 2021 restent en `REGIONAL_SIGNAL_REQUIRES_REVIEW` dans 6/9 configurations. Accord par paires (36 paires) : Jaccard anormaux 0.10–0.761905 (moy. 0.385897), accord exact global 0.902344–0.990234 (moy. 0.950738). Conclusion : fenêtre de décembre robuste sous le défaut et la plupart des variantes, mais comptages sensibles aux paramètres ; aucune vérité terrain ni métrique clinique.
+
+### 4) Composant Streamlit et vérification navigateur réelle
+- Amélioration uniquement de `demo/historical_replay.py` : terminologie, raw counts + proportion normalisée, garde explicite quand aucune observation valide n'est disponible (plus de `KeyError`/traceback sur dataset invalide), interface `render_historical_replay(dataset_path=None)` inchangée.
+- Lanceur temporaire hors dépôt (`/tmp/opencode/monitus-f02-browser/launcher.py`) + Chromium réel via Playwright (distinct des tests mockés).
+- Observations navigateur réelles : rendu par défaut (source `2nwg-uqyg`, snapshot `2022-12-05`, 8 zones, 568 jours-zone, 5 jours revue requise, wording résidentiel et « not population incidence »), sélection de `Manhattan (ZCTA 10029)` et `2021-12-19` → bandeau `REGIONAL_SIGNAL_REQUIRES_REVIEW` avec 6 zones, comptes bruts visibles, `scrollWidth == clientWidth`, 0 erreur console/page, 0 requête externe, 0 requête Hedera/credential.
+- Cas invalide (dénominateur 0) : message « No valid observations were available for historical replay (no imputation applied). » sans traceback. Cas fichier absent : message d'erreur + indication de régénération hors ligne, sans traceback ni requête externe.
+
+### 5) Tests et préservation
+- Tests ciblés : `python -m unittest tests.test_historical_replay -v` → **25 tests, OK**.
+- Régression complète unique : `PYTHONPATH="$PWD" MONITUS_RUN_REAL_HEDERA_TEST=0 MONITUS_ALLOW_HCS_WRITE=0 .../MONITUS/.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` → **511 tests, OK (skipped=1)** (510 réussis, 0 échec, 0 erreur, 1 skip intentionnel).
+- CSV synthétiques réécrits en fin de ligne par la suite de tests restaurés avant commit ; aucun changement conservé.
+- Preuves Hedera inchangées byte-for-byte : `docs/evidence/hedera-testnet-proof.json` `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23` ; `docs/evidence/hedera-command-center-proof.json` `391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01`.
+
+### 6) Erreurs corrigées et leçons
+- Erreur de test : `NameError: name 'date' is not defined` corrigé par import `date, timedelta`. Sélecteurs Playwright ajustés (options BaseWeb en `DIV[role=option]`, liste virtualisée avec défilement pour `2021-12-19`).
+- Défaut réel découvert dans le navigateur sur dataset invalide : `KeyError: 'date'` dû à une tentative de tracé sans observations ; corrigé par garde explicite et figure vide protégée, puis revérifié en Chromium.
+- Leçons : séparer strictement prévention de fuite par date d'observation et disponibilité du snapshot ; documenter la méthode réelle de sélection plutôt qu'une justification a posteriori ; valider les cas dégradés dans un vrai navigateur en plus des tests mockés.
+
+## 2026-12-21 — FINALS-CHAHD-01 : initialisation et audit avant la finale
+
+- Après `git fetch origin`, `origin/master` et `origin/integration/monitus-final-candidate` correspondent à `e7fc7a6bed806a4ad82cdd3bfc019e10a9bf8c91`. Le worktree isolé `C:\Users\Chahd\MONITUS-finals-ux` a été créé sur `feature/finals-ux`. Le journal modifié et le dossier vidéo non suivi du worktree d'origine sont restés en place et intacts. Aucun commit, fusion ou envoi distant.
+- L'environnement partagé `C:\Users\Chahd\MONITUS\.venv\Scripts\python.exe` (Python 3.12.10, Streamlit 1.49.1) a lancé `demo/dashboard.py` sur `http://127.0.0.1:8530`. Les cinq vues, les deux thèmes et les trois scénarios ont été vérifiés. Le parcours incident → preuve → coordination → preuve conserve le 18 mars 2024, avec deux sites et deux jours de signal dans la fenêtre de trois jours.
+- La séquence 2 de la preuve Hedera du 18 mars a été trouvée par correspondance exacte. Elle reste en attente avec la provenance `unverified_import`. Le bouton Mirror Node n'a pas été activé. Les requêtes observées dans le navigateur sont locales et les tests ont confirmé l'absence de réseau et d'écriture implicites côté fournisseur.
+- Suite `unittest discover -s tests -v` : 486 tests en 77,969 s, 485 réussis, aucun échec ni erreur, un test réel testnet volontairement ignoré. Le premier lancement a été arrêté à la limite de 120 s de l'outil sans bilan. La relance a utilisé une limite plus longue et un seul fil par bibliothèque numérique. Les tests ont tourné sur une copie temporaire, car le test de reproductibilité régénère ses CSV. Aucune dépendance installée, aucune donnée ni preuve du dépôt modifiée.
+- L'audit recommande de commencer par le cadre de navigation et la vue d'ensemble, puis de clarifier l'investigation et la preuve avant la répétition jury. L'ancienne branche a servi de référence visuelle en lecture seule. Aucun changement d'interface ou fichier de FIRAS modifié. Le contrôle d'accessibilité complet, les mesures de performance isolées et la vérification publique à une date ultérieure restent à faire.
+
+## 2026-12-22 — FINALS-CHAHD-02 : navigation et surveillance hospitalière
+
+- Le cadre commun affiche le scénario, la période évaluée et la mention des données synthétiques. La vue d'ensemble distingue les hôpitaux, les jours avec anomalie par site, les jours de signal régional et les dates à revoir. Le bouton ouvre la date exacte de l'évaluation prioritaire calculée. La vue réseau sépare les cas par jour du score sans unité ; le seuil de deux sites est visible sur le graphique régional. L'encodage du logo local est réutilisé entre les rendus.
+- Les trois scénarios conservent leurs résultats. Pour le scénario régional : 3 sites, 19 jours avec anomalie par site, 9 jours de signal régional et 8 dates à revoir. La priorité du 26 mars s'ouvre dans le centre d'incidents. Le parcours du 18 mars conserve la date ; la preuve reste en attente. Les quatre champs de la requête exacte, les hachages de l'enveloppe et la preuve historique correspondent aux références locales, sans consultation du réseau Hedera.
+- Contrôles Chrome en 1 440 × 900, 912 × 670 et 390 × 844 : aucune coupure de libellé vérifié, aucun débordement horizontal, aucune erreur console ni requête externe observée. L'action est visible au premier écran à 912 px ; le clavier peut l'activer et l'indicateur de focus reste visible. Quatre captures ont été enregistrées hors Git. La validation visuelle humaine reste à faire.
+- Mesures locales Chrome à 912 × 670, avant → après : premier rendu 12,999 → 12,695 s ; changement de scénario 0,682 → 0,799 s ; navigation 0,497 → 0,611 s ; sélection d'hôpital 0,574 → 0,603 s. Les actions à chaud sont des médianes de trois essais, avec une variabilité visible ; aucun ralentissement important et reproductible n'a été établi.
+- 97 tests ciblés réussis. Les premiers contrôles visuels ont révélé un libellé de graphique coupé et un bouton trop peu contrasté en mode sombre ; les deux sont corrigés. La première suite complète a relevé un test de démarrage qui exigeait `SYNTHETIC` en majuscules. Le test vérifie désormais la mention complète sur les données synthétiques et l'absence de données patient, quelle que soit la casse.
+- Suite complète après correction : 487 tests en 74,973 s, 486 réussis, aucun échec ni erreur, et un test réel testnet volontairement ignoré. La suite a utilisé une copie temporaire pour protéger les CSV suivis. Les moteurs, les modèles, les données, l'adaptateur Hedera et les fichiers de preuve sont inchangés. Le tableau de bord est accessible sur `http://127.0.0.1:8533`.
+
+## 2026-12-22 — FINALS-CHAHD-03 : interface de surveillance et d'investigation
+
+- Les cinq vues ont été remaniées : navigation par icônes et libellés, thèmes bleu nuit et clinique clair, indicateurs distincts, cartes de sélection des sites, vues séparées pour les cas et les scores, étapes d'investigation et de consultation. Les liens entre sites indiquent uniquement des dates de signal partagées. Le parcours reste une simulation sur données synthétiques.
+- Le parcours jury retrouve la preuve portable par la requête exacte, sans accès au Mirror Node. Il ouvre le 18 mars 2024, tandis que l'action prioritaire de la vue d'ensemble ouvre le 26 mars. Les contrôles d'authentification demeurent inchangés. La séquence 2 reste en attente sans action de vérification explicite. Les quatre valeurs de la requête et les hachages des preuves v2 et v1 ont été reproduits localement.
+- Les résultats de référence restent identiques : 3 sites dans chaque scénario ; 0, 1 et 19 jours avec anomalie par site pour normal, erreur de déclaration et signal régional. Le dernier scénario garde 9 jours de signal régional et 8 dates à revoir. 103 tests ciblés réussis.
+- Mesures Chrome à 912 × 670 : premier rendu 6,731 s ; médianes à chaud sur trois essais de 0,956 s (scénario), 0,590 s (navigation) et 0,462 s (site). Un premier essai de la refonte a donné 13,671 s au démarrage et 0,813 s pour le site ; la suppression de l'affichage redondant des sites et la variation entre essais limitent la comparaison. Le premier contrôle à 912 px plaçait le bouton sous le premier écran ; le bandeau et le résumé ont été compactés.
+- Suite complète sur copie temporaire : 488 tests en 70,566 s, 487 réussis, aucun échec ni erreur, et un test réel testnet volontairement ignoré. Après cette suite, seules les règles CSS des cartes de sélection des sites ont été ajustées pour utiliser toute la largeur sur grand écran.
+- Après le dernier ajustement, 10 tests du thème ont réussi. Chrome a vérifié les cinq vues dans les deux thèmes à 1 440 × 900, le parcours au clavier à 912 × 670 et les cinq vues à 390 × 844, sans débordement ni erreur console ou requête externe observée. Les dix captures sont hors Git ; le tableau de bord reste lancé sur `http://127.0.0.1:8535`. La validation visuelle humaine et la vérification publique en direct restent à faire.
+
+## 2026-12-22 — FINALS-CHAHD-04 : refonte des cinq espaces MONITUS
+
+- Depuis `ca97eca37e2c5596ad2de98fcb229b84520bb3f5` sur `feature/finals-ux`, `demo/dashboard.py`, `demo/theme.py` et `demo/theme.css` réorganisent les cinq vues en panneaux : priorité et synthèse, analyse par hôpital, décision et scores, identité et preuve HCS, puis coordination simulée. Le logo local et la palette MONITUS sont conservés. Les mini-graphiques de la vue d'ensemble additionnent les sorties de détection par périodes de sept jours. Un seul graphique hospitalier est rendu à la fois.
+- Les totaux vérifiés (sites, jours avec anomalie par site, jours de signal régional, dates à revoir) sont `(3, 0, 0, 0)` pour le scénario normal, `(3, 1, 0, 0)` pour l'erreur de déclaration et `(3, 19, 9, 8)` pour le signal régional. La priorité calculée du 26 mars 2024 reste distincte de l'évaluation publiée du 18 mars. La preuve locale de séquence 2 reste `pending/unverified_import` ; aucun appel Mirror Node et aucune écriture HCS. Les moteurs, les seuils, les modèles, les données, la fédération et les fichiers de FIRAS restent inchangés.
+- Valeurs recalculées hors ligne pour le 18 mars : évaluation compacte `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`. Les deux fichiers de preuve correspondent à la base. Le SHA-256 de la preuve historique est `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23` dans Git et `74fbe7204331beb8968186f52e08a666e3ef76fa5183d0c1b05603eff896cabb` sur Windows avec les fins de ligne CRLF.
+- Chrome a vérifié les cinq vues et les deux thèmes à 1 440 × 900, 912 × 670 et 390 × 844, les six étapes du jury, la copie du hachage et les deux actions de coordination simulées. À 912 px, le bas du bouton d'investigation est à 478 px ; sept tabulations puis Entrée l'ouvrent avec un focus visible. Aucun débordement, libellé de graphique coupé, erreur console ou requête externe dans le parcours vérifié. Les dix PNG de 1 440 px de large sont dans `C:\Users\Chahd\AppData\Local\Temp\opencode\monitus-final-ui`. Le tableau de bord reste lancé sur `http://127.0.0.1:8537` ; la validation visuelle finale revient à CHAHD.
+- Tests avec les deux options Hedera à `0` : 104 tests ciblés réussis en 5,658 s ; suite complète sur copie temporaire : 489 tests en 77,385 s, 488 réussis, un test réel testnet volontairement ignoré, aucun échec. Le délai `AppTest` est passé à 15 s après un dépassement des 3 s. Le navigateur a aussi révélé des marges Streamlit négatives sous certains panneaux ; la règle CSS corrige le dépassement. Le premier contrôle d'empreinte de l'évaluation comparait les octets du fichier au JSON compact ; le contrôle final distingue les deux.
+- Mesures Chrome à 912 × 670, base → refonte : premier rendu médian `8,747 → 6,956 s` sur trois nouveaux serveurs par version ; médianes sur neuf actions à chaud par version : scénario `0,655 → 0,694 s`, navigation `0,508 → 0,512 s`, hôpital `0,556 → 0,546 s`. Le démarrage a varié de `6,307 à 16,884 s` sur la base et de `6,560 à 8,664 s` sur la refonte.
+
+## 2026-12-22 ? FINALS-CHAHD-05 : int?gration du rejeu historique de FIRAS
+
+- Branche locale `release/finals-replay` cr??e depuis `feature/finals-ux` (`c69bcdf960a96acde8fb9041990a96afcea17f7f`), puis fusion `--no-ff` du commit valid? de FIRAS `cc5af014ea922115f7292bc2ed07e194011d2f8` (fusion `194432b0430ca0d52c33fb0f741e6374a186de12`). Le conflit limit? ? `LEARNED.md` a ?t? r?solu en conservant la base `e7fc7a6`, puis les ajouts CHAHD `FINALS-CHAHD-01..04` et FIRAS `FIRAS-F01/F02` int?gralement. Tous les fichiers de FIRAS autres que `LEARNED.md` sont identiques ? `cc5af01`.
+- `.gitattributes` impose les fins de ligne LF au jeu de donn?es `data/real_world/nyc_ed_ili_pneumonia/*` : sur Windows avec `core.autocrlf=true`, le checkout en CRLF changeait le SHA-256 du CSV pr?par? et faisait ?chouer le test d'int?grit? de FIRAS. Le blob Git et le manifeste donnent `d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230` pour le CSV pr?par? et `872c7b01f89bdd2e1b9d08a514fe02971779fcb44c9bf434e36763fd7bfb8b2e` pour le JSON brut. Aucun fichier poss?d? par FIRAS ni aucun blob de donn?es n'a ?t? modifi?.
+- Point d'entr?e minimal dans `demo/dashboard.py` : bouton lat?ral ? Historical public aggregate replay ? qui appelle exactement `render_historical_replay()` import? depuis `demo.historical_replay`, avec l?gende ? Historical public aggregate data (NYC DOHMH) ? Residential geographical areas (mod_zcta), not hospitals ? Separate from synthetic scenarios and Hedera evidence ? et bouton de retour. La navigation jury ram?ne aussi au tableau de bord synth?tique. Les cinq espaces, les sc?narios synth?tiques, les th?mes, les preuves Hedera, les seuils et les mod?les restent inchang?s. Un test d'int?gration ajout? ? `tests/test_command_center.py` v?rifie l'identit? de la fonction, l'affichage, l'absence de v?rification Hedera implicite et le retour.
+- Avec `MONITUS_RUN_REAL_HEDERA_TEST=0` et `MONITUS_ALLOW_HCS_WRITE=0` : 38 tests cibl?s du centre de commande et 25 tests du rejeu r?ussis ; suite compl?te sur copie temporaire en 116,158 s : 515 tests d?couverts, 514 r?ussis, 1 ignor? volontairement, aucun ?chec. Valeurs canoniques du 18 mars reproduites dans deux processus neufs : ?valuation `417925330aced3810ee5c7772e954dabd3da02b90138a506436e6160f35c50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`. La preuve locale reste `pending/unverified_import`, s?quence 2.
+- Chrome (hors Git, 11 captures dans `C:\Users\Chahd\AppData\Local\Temp\opencode\monitus-final-ui-replay`) : cinq vues et deux th?mes ? 1440, 912 et 390 px, parcours jury en six ?tapes, isolement exact de la preuve, z?ro erreur console et z?ro requ?te externe ; entr?e du rejeu en th?me clair affichant 8 zones r?sidentielles, 568 journ?es-zone analys?es, les mentions ? pas des h?pitaux ? et ? non v?rifi? sur blockchain ?, puis retour aux totaux synth?tiques `(3, 19, 9, 8)` inchang?s. Le rejeu porte sur 736 lignes pr?par?es et n'est ni une pr?diction en temps r?el ni une preuve HCS. Certains textes d'explication de FIRAS emploient encore le mot ? hospitals ? pour d?signer des zones ; les libell?s d'interface pr?cisent qu'il s'agit de zones r?sidentielles (mod_zcta), et ses fichiers n'ont pas ?t? modifi?s.
+- La branche `release/finals-replay` reste locale ; seule `feature/finals-ux` a ?t? pouss?e (`c69bcdf960a96acde8fb9041990a96afcea17f7f`). La fusion finale vers `master` ou `integration/monitus-release` attend une autorisation explicite. Incertitude : la v?rification publique en direct sur Hedera et la validation visuelle humaine finale restent ? faire.
+
+## 2026-12-22 ? FINALS-CHAHD-06 : validation finale et pr?paration de publication
+
+- V?rification d?p?t (lecture seule) : arbre de travail propre sur `release/finals-replay` au HEAD local `8a8436077aeaa978048e0da89a1dfae7a118e23e`. SHAs distants confirm?s : `feature/finals-ux=c69bcdf960a96acde8fb9041990a96afcea17f7f`, `feature/finals-real-data=cc5af014ea922115f7292bc2ed07e194011d2f8`, `master=e7fc7a6bed806a4ad82cdd3bfc019e10a9bf8c91`, `integration/monitus-final-candidate=e7fc7a6bed806a4ad82cdd3bfc019e10a9bf8c91`, `integration/monitus-release=95458b267e1a41d9c882e683bc4e3e8c32030001`. Les branches prot?g?es sont inchang?es. L'ascendance contient bien `c69bcdf` (CHAHD) et `cc5af01` (FIRAS). Aucun rebase/squash/force-push.
+- Audit terminologique du rejeu historique (NYC `mod_zcta` = zones r?sidentielles, pas des h?pitaux) : les libell?s visibles du rejeu indiquent ? residential geographical areas, never hospitals / not a hospital ? (`demo/historical_replay.py` lignes 192, 221, 274, 375) et l'interface affiche ? Supporting residential areas ?. Restent des r?f?rences techniques/compatibilit? non visibles ou h?rit?es : `demo/historical_replay.py:138` (`supporting_hospitals` dans les donn?es du graphique), `ai_service/historical_replay.py:119/168/177/254/272/403` (champ/API `hospital_id`/`min_supporting_hospitals`/`detect_anomalies_for_hospital` requis par les moteurs existants ; commentaire explicite ligne 119), `docs/HISTORICAL_REPLAY_REPORT.md:119` (? capacit? hospitali?re ? comme facteur non ajust?), manifeste/script/tests portent des mentions ? not hospitals/never hospitals ?. Point de vigilance : les explications g?n?r?es par les moteurs partag?s (`ai_service/alert_verifier.py`, `ai_service/regional_detector.py`, ex. ? involving 2 hospitals ?) sont correctes pour les sc?narios synth?tiques mais trompeuses si affich?es dans le contexte du rejeu ; aucun fichier FIRAS modifi?, aucune correction appliqu?e.
+- Validation navigateur locale (Chrome, hors Git, `C:\Users\Chahd\AppData\Local\Temp\opencode\monitus-final-ui-release`) sur `http://127.0.0.1:8540` : 5 espaces + 2 th?mes ? 1440/912/390 px, parcours jury en 6 ?tapes, clavier/focus, isolement exact de la preuve, rafra?chissement sans v?rification implicite, 0 erreur console, 0 requ?te externe. Rejeu historique en th?me clair : 8 zones, 568 journ?es-zone analys?es, mentions zones r?sidentielles / pas h?pitaux / non v?rifi? blockchain visibles ; retour au sc?nario synth?tique inchang? `(3, 19, 9, 8)`.
+- V?rification Hedera publique en lecture seule (aucune ?criture, aucun HBAR, aucune information sensible expos?e) via `hedera_hcs.portable.reverify_public_proof` sur `docs/evidence/hedera-command-center-proof.json` : `status=verified`, `verified=True`, `provenance=live_reverification`, `verified_at=2026-12-22T17:59:53Z`, r?seau testnet, topic `0.0.11662667`, s?quence `2`, consensus `1796070323.221649126`, tx `0.0.10621505@1796070315.251350641`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`. URLs Mirror Node publiques v?rifi?es dans la preuve : transaction, message par s?quence et message par timestamp (`https://testnet.mirrornode.hedera.com/api/v1/...`). Aucune nouvelle soumission.
+- Aucune correction de code appliqu?e pendant cette validation (audit seulement) ; tests non relanc?s apr?s l'audit. R?sultats d?j? v?rifi?s sur ce HEAD avant publication : cibl?s 38 + 25 OK ; suite compl?te copie temporaire 515 d?couverts, 514 r?ussis, 1 ignor?, 0 ?chec. `release/finals-replay` publi? sur origin apr?s v?rification d'int?grit?/absence de secrets : SHA distant `8a8436077aeaa978048e0da89a1dfae7a118e23e`. Application laiss?e active sur `http://127.0.0.1:8540` pour revue visuelle. Blocants : validation visuelle humaine finale ; d?cision sur le libell? ? hospitals ? produit par les moteurs partag?s dans le contexte rejeu (correction possible c?t? affichage/adaptateur sans toucher dataset/algorithmes/seuils/FIRAS, mais ? autoriser).
+
+## 2026-12-22 ? FINALS-CHAHD-07 : correction terminologique finale du rejeu
+
+- Correction minimale et cibl?e dans `demo/historical_replay.py` (seul fichier modifi? hors journal) : ajout de `_replay_explanation()` qui remplace uniquement le vocabulaire g?n?r? par les moteurs partag?s dans les explications affich?es du rejeu (? hospital/hospitals/Individual-hospital ? ? ? residential area/residential areas/Individual-area ?). Les deux points d'affichage concern?s (`st.info` et expander des signaux repr?sentatifs, incluant la zone autour de l'ancienne ligne 342) passent par ce formateur. Aucun remplacement global.
+- Contraintes respect?es : noms de champs/API internes inchang?s (`hospital_id`, `supporting_hospitals`, `min_supporting_hospitals`, `detect_anomalies_for_hospital`), aucun changement de donn?es/manifeste/provenance/algorithmes/seuils/sensibilit?/r?sultats scientifiques/Hedera. Les avertissements existants du rejeu restent explicites (zones r?sidentielles, pas h?pitaux, pas incidence population, pas blockchain). Le texte ? capacit? hospitali?re ? de `docs/HISTORICAL_REPLAY_REPORT.md` reste inchang? (confirm? scientifiquement l?gitime par FIRAS). Les explications des sc?narios synth?tiques h?pitaux restent inchang?es.
+- R?gression cibl?e ajout?e : `tests/test_historical_replay_display.py` (3 tests) v?rifie le mapping des formulations moteur, la non-alt?ration hors explications moteur, et la conservation des explications ? hospitals ? c?t? moteurs synth?tiques (`AlertVerifier`/`RegionalDetector`).
+- Validation (MONITUS_RUN_REAL_HEDERA_TEST=0, MONITUS_ALLOW_HCS_WRITE=0) : `test_historical_replay_display.py` 3 OK ; `test_historical_replay.py` 25/25 OK ; `test_command_center.py` 38/38 OK. Suite compl?te sur copie temporaire de l'arbre de travail : **518 tests, 517 r?ussis, 1 ignor?** (test r?el Hedera d?sactiv? intentionnellement), 0 ?chec (95,485 s). Valeurs canoniques du 18 mars inchang?es (snapshot `417925...50ac`, incident `INC-62910CA8065DE496CA113941`, payload `5ec620d017e42d3f39e7b2e64740ec8dd8b15480b723f4a1d848710476a66617`, enveloppe `69901a966aceb8746703c51bff47b67671206ef3371db03742fe1b80f757e2bf`).
+- Audit scientifique FIRAS-F03 re?u/accept? : ? APPROVED WITH MINOR CORRECTIONS ? ; seul correctif requis = libell? visible du rejeu. Aucune ?criture Hedera.

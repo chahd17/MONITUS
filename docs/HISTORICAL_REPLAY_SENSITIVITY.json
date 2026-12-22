@@ -1,0 +1,1600 @@
+{
+  "analysis_type": "Offline descriptive sensitivity analysis; not outbreak ground truth",
+  "common_evaluation_period": {
+    "start": "2021-11-29",
+    "end": "2022-01-31",
+    "dates": 64
+  },
+  "areas": [
+    "ZCTA_10029",
+    "ZCTA_10456",
+    "ZCTA_10457",
+    "ZCTA_10467",
+    "ZCTA_11207",
+    "ZCTA_11212",
+    "ZCTA_11226",
+    "ZCTA_11368"
+  ],
+  "calendar_consecutiveness": {
+    "consecutive": true,
+    "gap_count": 0,
+    "gaps": []
+  },
+  "unchanged_settings": {
+    "min_supporting_areas": 2,
+    "persistence_days": 2,
+    "persistence_window": 3
+  },
+  "default_configuration": {
+    "window_size": 21,
+    "threshold": 3.5
+  },
+  "configurations": [
+    {
+      "window_size": 14,
+      "threshold": 3.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 21,
+      "anomaly_proportion": 0.041016,
+      "regional_signal_days": 7,
+      "review_required_days": 5,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21",
+        "2021-12-22"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-13",
+          "10456"
+        ],
+        [
+          "2021-12-14",
+          "10457"
+        ],
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "11368"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11212"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-31",
+          "10457"
+        ],
+        [
+          "2021-12-31",
+          "11212"
+        ]
+      ]
+    },
+    {
+      "window_size": 14,
+      "threshold": 3.5,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 16,
+      "anomaly_proportion": 0.03125,
+      "regional_signal_days": 4,
+      "review_required_days": 2,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_UNCONFIRMED",
+          "supporting_areas": 2,
+          "review_required": false,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "ISOLATED_ANOMALY",
+          "supporting_areas": 1,
+          "review_required": false,
+          "regional_signal": false
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": false,
+      "review_dates": [
+        "2021-12-20",
+        "2021-12-22"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-14",
+          "10457"
+        ],
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "11368"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-31",
+          "10457"
+        ],
+        [
+          "2021-12-31",
+          "11212"
+        ]
+      ]
+    },
+    {
+      "window_size": 14,
+      "threshold": 4.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 11,
+      "anomaly_proportion": 0.021484,
+      "regional_signal_days": 2,
+      "review_required_days": 0,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "ISOLATED_ANOMALY",
+          "supporting_areas": 1,
+          "review_required": false,
+          "regional_signal": false
+        },
+        "2021-12-19": {
+          "status": null,
+          "supporting_areas": 0,
+          "review_required": false,
+          "regional_signal": false
+        },
+        "2021-12-20": {
+          "status": "ISOLATED_ANOMALY",
+          "supporting_areas": 1,
+          "review_required": false,
+          "regional_signal": false
+        }
+      },
+      "all_three_representative_days_review_required": false,
+      "review_dates": [],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-31",
+          "10457"
+        ],
+        [
+          "2021-12-31",
+          "11212"
+        ]
+      ]
+    },
+    {
+      "window_size": 21,
+      "threshold": 3.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 38,
+      "anomaly_proportion": 0.074219,
+      "regional_signal_days": 9,
+      "review_required_days": 8,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 4,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 6,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 4,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21",
+        "2021-12-22",
+        "2021-12-23",
+        "2021-12-24",
+        "2021-12-25"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-05",
+          "10456"
+        ],
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-12",
+          "10029"
+        ],
+        [
+          "2021-12-14",
+          "10457"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11207"
+        ],
+        [
+          "2021-12-18",
+          "11212"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10029"
+        ],
+        [
+          "2021-12-19",
+          "10456"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-19",
+          "11212"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "10029"
+        ],
+        [
+          "2021-12-20",
+          "10456"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11212"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "10029"
+        ],
+        [
+          "2021-12-22",
+          "10456"
+        ],
+        [
+          "2021-12-22",
+          "10457"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "10467"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "11207"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ],
+        [
+          "2021-12-25",
+          "10457"
+        ],
+        [
+          "2021-12-25",
+          "11226"
+        ],
+        [
+          "2021-12-31",
+          "10457"
+        ]
+      ]
+    },
+    {
+      "window_size": 21,
+      "threshold": 3.5,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 24,
+      "anomaly_proportion": 0.046875,
+      "regional_signal_days": 6,
+      "review_required_days": 5,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 3,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 6,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21",
+        "2021-12-22"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-05",
+          "10456"
+        ],
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11207"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10029"
+        ],
+        [
+          "2021-12-19",
+          "10456"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-19",
+          "11212"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ]
+      ]
+    },
+    {
+      "window_size": 21,
+      "threshold": 4.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 18,
+      "anomaly_proportion": 0.035156,
+      "regional_signal_days": 5,
+      "review_required_days": 4,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 4,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "11226"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10456"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ]
+      ]
+    },
+    {
+      "window_size": 28,
+      "threshold": 3.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 57,
+      "anomaly_proportion": 0.111328,
+      "regional_signal_days": 13,
+      "review_required_days": 12,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 4,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 6,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 3,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-17",
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21",
+        "2021-12-22",
+        "2021-12-23",
+        "2021-12-24",
+        "2021-12-25",
+        "2021-12-26",
+        "2021-12-27",
+        "2021-12-28"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-05",
+          "10456"
+        ],
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-12",
+          "10029"
+        ],
+        [
+          "2021-12-14",
+          "10457"
+        ],
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10029"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11207"
+        ],
+        [
+          "2021-12-18",
+          "11212"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10029"
+        ],
+        [
+          "2021-12-19",
+          "10456"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-19",
+          "11212"
+        ],
+        [
+          "2021-12-19",
+          "11226"
+        ],
+        [
+          "2021-12-20",
+          "10029"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "11226"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11207"
+        ],
+        [
+          "2021-12-21",
+          "11212"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "10029"
+        ],
+        [
+          "2021-12-22",
+          "10456"
+        ],
+        [
+          "2021-12-22",
+          "10457"
+        ],
+        [
+          "2021-12-22",
+          "11207"
+        ],
+        [
+          "2021-12-22",
+          "11212"
+        ],
+        [
+          "2021-12-22",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "10457"
+        ],
+        [
+          "2021-12-23",
+          "10467"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "10029"
+        ],
+        [
+          "2021-12-24",
+          "10457"
+        ],
+        [
+          "2021-12-24",
+          "11207"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ],
+        [
+          "2021-12-25",
+          "10029"
+        ],
+        [
+          "2021-12-25",
+          "10456"
+        ],
+        [
+          "2021-12-25",
+          "10457"
+        ],
+        [
+          "2021-12-25",
+          "10467"
+        ],
+        [
+          "2021-12-25",
+          "11207"
+        ],
+        [
+          "2021-12-25",
+          "11226"
+        ],
+        [
+          "2021-12-26",
+          "10467"
+        ],
+        [
+          "2021-12-26",
+          "11207"
+        ],
+        [
+          "2021-12-26",
+          "11226"
+        ],
+        [
+          "2021-12-27",
+          "10467"
+        ],
+        [
+          "2021-12-27",
+          "11226"
+        ],
+        [
+          "2021-12-28",
+          "10029"
+        ],
+        [
+          "2021-12-28",
+          "11226"
+        ],
+        [
+          "2021-12-28",
+          "11368"
+        ],
+        [
+          "2021-12-31",
+          "10457"
+        ]
+      ]
+    },
+    {
+      "window_size": 28,
+      "threshold": 3.5,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 41,
+      "anomaly_proportion": 0.080078,
+      "regional_signal_days": 13,
+      "review_required_days": 12,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 3,
+          "review_required": true,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "REGIONAL_SIGNAL_REQUIRES_REVIEW",
+          "supporting_areas": 2,
+          "review_required": true,
+          "regional_signal": true
+        }
+      },
+      "all_three_representative_days_review_required": true,
+      "review_dates": [
+        "2021-12-17",
+        "2021-12-18",
+        "2021-12-19",
+        "2021-12-20",
+        "2021-12-21",
+        "2021-12-22",
+        "2021-12-23",
+        "2021-12-24",
+        "2021-12-25",
+        "2021-12-26",
+        "2021-12-27",
+        "2021-12-28"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-05",
+          "10456"
+        ],
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-12",
+          "10029"
+        ],
+        [
+          "2021-12-14",
+          "10457"
+        ],
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-17",
+          "10029"
+        ],
+        [
+          "2021-12-17",
+          "10467"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-18",
+          "11226"
+        ],
+        [
+          "2021-12-19",
+          "10456"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "10029"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11207"
+        ],
+        [
+          "2021-12-21",
+          "11212"
+        ],
+        [
+          "2021-12-21",
+          "11226"
+        ],
+        [
+          "2021-12-22",
+          "10456"
+        ],
+        [
+          "2021-12-22",
+          "10457"
+        ],
+        [
+          "2021-12-22",
+          "11368"
+        ],
+        [
+          "2021-12-23",
+          "10467"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "10457"
+        ],
+        [
+          "2021-12-24",
+          "11207"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ],
+        [
+          "2021-12-25",
+          "10456"
+        ],
+        [
+          "2021-12-25",
+          "10457"
+        ],
+        [
+          "2021-12-25",
+          "10467"
+        ],
+        [
+          "2021-12-25",
+          "11207"
+        ],
+        [
+          "2021-12-25",
+          "11226"
+        ],
+        [
+          "2021-12-26",
+          "10467"
+        ],
+        [
+          "2021-12-26",
+          "11226"
+        ],
+        [
+          "2021-12-27",
+          "10467"
+        ],
+        [
+          "2021-12-27",
+          "11226"
+        ],
+        [
+          "2021-12-28",
+          "10029"
+        ],
+        [
+          "2021-12-28",
+          "11226"
+        ]
+      ]
+    },
+    {
+      "window_size": 28,
+      "threshold": 4.0,
+      "eligible_area_days": 512,
+      "anomaly_area_days": 22,
+      "anomaly_proportion": 0.042969,
+      "regional_signal_days": 6,
+      "review_required_days": 3,
+      "representative_dec_18_20": {
+        "2021-12-18": {
+          "status": "ISOLATED_ANOMALY",
+          "supporting_areas": 1,
+          "review_required": false,
+          "regional_signal": false
+        },
+        "2021-12-19": {
+          "status": "REGIONAL_SIGNAL_UNCONFIRMED",
+          "supporting_areas": 2,
+          "review_required": false,
+          "regional_signal": true
+        },
+        "2021-12-20": {
+          "status": "ISOLATED_ANOMALY",
+          "supporting_areas": 1,
+          "review_required": false,
+          "regional_signal": false
+        }
+      },
+      "all_three_representative_days_review_required": false,
+      "review_dates": [
+        "2021-12-21",
+        "2021-12-25",
+        "2021-12-26"
+      ],
+      "anomaly_area_day_keys": [
+        [
+          "2021-12-09",
+          "10029"
+        ],
+        [
+          "2021-12-15",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10029"
+        ],
+        [
+          "2021-12-16",
+          "10467"
+        ],
+        [
+          "2021-12-18",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10457"
+        ],
+        [
+          "2021-12-19",
+          "10467"
+        ],
+        [
+          "2021-12-20",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "10029"
+        ],
+        [
+          "2021-12-21",
+          "10457"
+        ],
+        [
+          "2021-12-21",
+          "10467"
+        ],
+        [
+          "2021-12-21",
+          "11212"
+        ],
+        [
+          "2021-12-22",
+          "10457"
+        ],
+        [
+          "2021-12-23",
+          "11226"
+        ],
+        [
+          "2021-12-24",
+          "11207"
+        ],
+        [
+          "2021-12-24",
+          "11226"
+        ],
+        [
+          "2021-12-25",
+          "10456"
+        ],
+        [
+          "2021-12-25",
+          "10457"
+        ],
+        [
+          "2021-12-25",
+          "10467"
+        ],
+        [
+          "2021-12-25",
+          "11226"
+        ],
+        [
+          "2021-12-26",
+          "10467"
+        ],
+        [
+          "2021-12-26",
+          "11226"
+        ]
+      ]
+    }
+  ],
+  "pairwise_agreement": [
+    {
+      "a": "w14_t3.0",
+      "b": "w14_t3.5",
+      "jaccard_anomaly_area_days": 0.761905,
+      "agreement_all_area_days": 0.990234
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w14_t4.0",
+      "jaccard_anomaly_area_days": 0.52381,
+      "agreement_all_area_days": 0.980469
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w21_t3.0",
+      "jaccard_anomaly_area_days": 0.404762,
+      "agreement_all_area_days": 0.951172
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w21_t3.5",
+      "jaccard_anomaly_area_days": 0.451613,
+      "agreement_all_area_days": 0.966797
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w21_t4.0",
+      "jaccard_anomaly_area_days": 0.444444,
+      "agreement_all_area_days": 0.970703
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.278689,
+      "agreement_all_area_days": 0.914062
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.265306,
+      "agreement_all_area_days": 0.929688
+    },
+    {
+      "a": "w14_t3.0",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.228571,
+      "agreement_all_area_days": 0.947266
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w14_t4.0",
+      "jaccard_anomaly_area_days": 0.6875,
+      "agreement_all_area_days": 0.990234
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w21_t3.0",
+      "jaccard_anomaly_area_days": 0.317073,
+      "agreement_all_area_days": 0.945312
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w21_t3.5",
+      "jaccard_anomaly_area_days": 0.37931,
+      "agreement_all_area_days": 0.964844
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w21_t4.0",
+      "jaccard_anomaly_area_days": 0.36,
+      "agreement_all_area_days": 0.96875
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.216667,
+      "agreement_all_area_days": 0.908203
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.1875,
+      "agreement_all_area_days": 0.923828
+    },
+    {
+      "a": "w14_t3.5",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.151515,
+      "agreement_all_area_days": 0.945312
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w21_t3.0",
+      "jaccard_anomaly_area_days": 0.225,
+      "agreement_all_area_days": 0.939453
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w21_t3.5",
+      "jaccard_anomaly_area_days": 0.296296,
+      "agreement_all_area_days": 0.962891
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w21_t4.0",
+      "jaccard_anomaly_area_days": 0.26087,
+      "agreement_all_area_days": 0.966797
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.152542,
+      "agreement_all_area_days": 0.902344
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.130435,
+      "agreement_all_area_days": 0.921875
+    },
+    {
+      "a": "w14_t4.0",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.1,
+      "agreement_all_area_days": 0.947266
+    },
+    {
+      "a": "w21_t3.0",
+      "b": "w21_t3.5",
+      "jaccard_anomaly_area_days": 0.631579,
+      "agreement_all_area_days": 0.972656
+    },
+    {
+      "a": "w21_t3.0",
+      "b": "w21_t4.0",
+      "jaccard_anomaly_area_days": 0.473684,
+      "agreement_all_area_days": 0.960938
+    },
+    {
+      "a": "w21_t3.0",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.610169,
+      "agreement_all_area_days": 0.955078
+    },
+    {
+      "a": "w21_t3.0",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.519231,
+      "agreement_all_area_days": 0.951172
+    },
+    {
+      "a": "w21_t3.0",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.363636,
+      "agreement_all_area_days": 0.945312
+    },
+    {
+      "a": "w21_t3.5",
+      "b": "w21_t4.0",
+      "jaccard_anomaly_area_days": 0.75,
+      "agreement_all_area_days": 0.988281
+    },
+    {
+      "a": "w21_t3.5",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.396552,
+      "agreement_all_area_days": 0.931641
+    },
+    {
+      "a": "w21_t3.5",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.354167,
+      "agreement_all_area_days": 0.939453
+    },
+    {
+      "a": "w21_t3.5",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.314286,
+      "agreement_all_area_days": 0.953125
+    },
+    {
+      "a": "w21_t4.0",
+      "b": "w28_t3.0",
+      "jaccard_anomaly_area_days": 0.293103,
+      "agreement_all_area_days": 0.919922
+    },
+    {
+      "a": "w21_t4.0",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.340909,
+      "agreement_all_area_days": 0.943359
+    },
+    {
+      "a": "w21_t4.0",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.37931,
+      "agreement_all_area_days": 0.964844
+    },
+    {
+      "a": "w28_t3.0",
+      "b": "w28_t3.5",
+      "jaccard_anomaly_area_days": 0.719298,
+      "agreement_all_area_days": 0.96875
+    },
+    {
+      "a": "w28_t3.0",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.385965,
+      "agreement_all_area_days": 0.931641
+    },
+    {
+      "a": "w28_t3.5",
+      "b": "w28_t4.0",
+      "jaccard_anomaly_area_days": 0.536585,
+      "agreement_all_area_days": 0.962891
+    }
+  ]
+}
