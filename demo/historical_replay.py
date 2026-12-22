@@ -156,6 +156,21 @@ def _regional_figure(assessments: List[Dict], selected_date: Optional[str]) -> g
     return fig
 
 
+def _replay_explanation(text: str) -> str:
+    """Map shared-engine wording to historical replay geographical terminology."""
+    if not text:
+        return text
+    replacements = (
+        ("Individual-hospital", "Individual-area"),
+        ("hospitals", "residential areas"),
+        ("hospital", "residential area"),
+    )
+    result = str(text)
+    for old, new in replacements:
+        result = result.replace(old, new)
+    return result
+
+
 def _render_source_and_limitations(manifest: Optional[Dict], summary: Dict) -> None:
     with st.expander("Data source, provenance, and scientific limitations", expanded=False):
         if manifest:
@@ -303,7 +318,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
         status = assessment.get("status", "NORMAL")
         st.info(
             f"**{selected_date} — {STATUS_LABELS.get(status, status)}**. "
-            f"Supporting residential areas: {assessment.get('num_supporting_sites', 0)}. {assessment.get('explanation', '')}"
+            f"Supporting residential areas: {assessment.get('num_supporting_sites', 0)}. {_replay_explanation(assessment.get('explanation', ''))}"
         )
 
     # Charts
@@ -339,7 +354,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
         for sig in rep:
             title = f"{sig['date']} — {STATUS_LABELS.get(sig['status'], sig['status'])} ({sig['num_supporting_areas']} residential area(s))"
             with st.expander(title, expanded=(sig["date"] == selected_date)):
-                st.write(sig.get("explanation", ""))
+                st.write(_replay_explanation(sig.get("explanation", "")))
                 st.write(f"Evidence dates: {', '.join(sig.get('evidence_dates', [])) or 'n/a'}")
                 st.write(f"Checks passed: {', '.join(sig.get('checks_passed', [])) or 'none'}; Checks failed: {', '.join(sig.get('checks_failed', [])) or 'none'}")
                 details = sig.get("area_details", [])
