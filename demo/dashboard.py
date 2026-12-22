@@ -10,14 +10,11 @@ synthetic scenario data by those engines; nothing is estimated or invented.
 Launch:
     .venv\\Scripts\\python.exe -m streamlit run demo\\dashboard.py
 
-The visual system is configured in ``.streamlit/config.toml`` so Streamlit
-native widgets use the same dark neon plum/violet/magenta tokens as the custom
-HTML cards and charts.
+The branded light and dark palettes are shared by the page shell and charts.
 """
 
 from __future__ import annotations
 
-import base64
 import html
 import sys
 from collections import Counter
@@ -37,7 +34,9 @@ if str(PROJECT_ROOT) not in sys.path:
 from ai_service.anomaly_detector import AnomalyDetector
 from ai_service.regional_detector import RegionalDetector
 from ai_service.alert_verifier import AlertVerifier
-from demo.theme import DEFAULT_THEME, GREEN, HEDERA, THEMES, stylesheet
+from demo.theme import (
+    DEFAULT_THEME, GREEN, HEDERA, THEMES, local_image_data_uri, stylesheet,
+)
 from hedera_hcs.query import EvidenceQuery, build_evidence_query
 from demo.evidence_adapter import (
     EXPECTED_NETWORK,
@@ -79,7 +78,7 @@ SCENARIOS = {
     ),
     "reporting_error": (
         "Reporting error",
-        "One-day synthetic spike at a single site; treated as a data-quality event.",
+        "Simulated one-day reporting spike at a single site.",
     ),
 }
 
@@ -415,19 +414,26 @@ def hospital_network_status(
         for hid, rows in individual.items()
     }
     review_support = Counter()
+    regional_support = set()
     for item in assessments:
         if item["status"] == "REGIONAL_SIGNAL_REQUIRES_REVIEW":
             review_support.update(item.get("supporting_hospitals", []))
+        elif item["status"] == "REGIONAL_SIGNAL_UNCONFIRMED":
+            regional_support.update(item.get("supporting_hospitals", []))
     result = {}
     for hid in HOSPITALS:
         if hid not in individual:
             continue
-        if review_support[hid]:
-            tone, label = "critical", "Review signal"
+        if not individual[hid]:
+            tone, label = "neutral", "No evaluated days"
+        elif review_support[hid]:
+            tone, label = "critical", "Supports review-required signal"
+        elif hid in regional_support:
+            tone, label = "warning", "Supports unconfirmed regional signal"
         elif flags[hid]:
-            tone, label = "info", "Local anomaly"
+            tone, label = "info", "Local anomaly only"
         else:
-            tone, label = "ok", "Stable"
+            tone, label = "ok", "No local anomaly flagged"
         result[hid] = {
             "tone": tone,
             "label": label,
@@ -694,13 +700,13 @@ def chart_layout(height: int = 340, mode: str = DEFAULT_THEME) -> Dict:
     return {
         "template": "none",
         "height": height,
-        "margin": {"l": 12, "r": 16, "t": 40, "b": 65},
+        "margin": {"l": 12, "r": 28, "t": 40, "b": 65},
         "paper_bgcolor": colors["surface"],
         "plot_bgcolor": colors["surface"],
         "font": {
             "color": colors["text"],
             "size": 12,
-            "family": "Arial, sans-serif",
+            "family": "Segoe UI, Arial, sans-serif",
         },
         "hoverlabel": {
             "bgcolor": colors["surface"],
@@ -709,7 +715,8 @@ def chart_layout(height: int = 340, mode: str = DEFAULT_THEME) -> Dict:
         },
         "legend": {
             "orientation": "h",
-            "y": -0.18,
+            "y": -0.27,
+            "yanchor": "top",
             "x": 0,
             "bgcolor": colors["surface"],
             "font": {"size": 11, "color": colors["text"]},
@@ -749,9 +756,9 @@ def timeseries_figure(
             x=frame["date"],
             y=frame["observed_cases"],
             mode="lines",
-            name="Observed cases",
+            name="Observed",
             line={"color": colors["observed"], "width": 3},
-            hovertemplate="%{x|%d %b %Y}<br>Cases: %{y}<extra></extra>",
+            hovertemplate="%{x|%d %b %Y}<br>Observed cases: %{y}<extra></extra>",
         )
     )
 
@@ -761,7 +768,7 @@ def timeseries_figure(
                 x=frame["date"],
                 y=frame["baseline_median"],
                 mode="lines",
-                name="Rolling median",
+                name=f"{WINDOW_SIZE}-day median",
                 line={"color": colors["baseline"], "width": 2, "dash": "dot"},
                 hovertemplate="%{x|%d %b %Y}<br>Median: %{y:.1f}<extra></extra>",
             )
@@ -774,7 +781,7 @@ def timeseries_figure(
                 x=flagged["date"],
                 y=flagged["observed_cases"],
                 mode="markers",
-                name="Flagged anomaly",
+                name="Flagged",
                 marker={
                     "color": HEDERA,
                     "size": 11,
@@ -784,19 +791,18 @@ def timeseries_figure(
                 customdata=flagged["anomaly_score"],
                 hovertemplate=(
                     "%{x|%d %b %Y}<br>Cases: %{y}<br>"
-                    "Robust score: %{customdata:.2f}<extra></extra>"
+                    "Robust score (unitless): %{customdata:.2f}<extra></extra>"
                 ),
             )
         )
 
     fig.update_layout(
-        **chart_layout(360, mode),
+        **chart_layout(340, mode),
         hovermode="x unified",
         title={
-            "text": f"{city} · {hospital_id} — synthetic daily signals",
-            "x": 0,
-            "xanchor": "left",
-            "y": 0.96,
+            "text": f"{city} · {hospital_id}",
+            "x": 0.04,
+            "y": 0.97,
             "font": {"size": 13, "color": colors["heading"]},
         },
     )
@@ -806,14 +812,15 @@ def timeseries_figure(
         linecolor=colors["grid"],
         tickfont={"color": colors["text"], "size": 11},
         tickformat="%d %b",
-        nticks=8,
+        nticks=6,
+        title_text="Observation date",
     )
     fig.update_yaxes(
         automargin=True,
         gridcolor=colors["grid"],
         zeroline=False,
         tickfont={"color": colors["text"], "size": 11},
-        title_text="Respiratory cases",
+        title_text="Respiratory cases / day",
         title_font={"size": 11, "color": colors["muted"]},
     )
     return fig
@@ -858,11 +865,15 @@ def signal_progression_figure(reports: List[Dict], *, mode: str = DEFAULT_THEME)
             ),
         )
     )
+    fig.add_hline(
+        y=MIN_SUPPORTING_HOSPITALS,
+        line={"color": colors["baseline"], "dash": "dash", "width": 1.5},
+    )
     fig.update_layout(
-        **chart_layout(240, mode),
+        **chart_layout(245, mode),
         title={
-            "text": "Daily cross-hospital corroboration",
-            "x": 0,
+            "text": "Same-day corroboration",
+            "x": 0.04,
             "xanchor": "left",
             "y": 0.96,
             "font": {"size": 13, "color": colors["heading"]},
@@ -875,14 +886,16 @@ def signal_progression_figure(reports: List[Dict], *, mode: str = DEFAULT_THEME)
         showgrid=False,
         tickfont={"color": colors["text"], "size": 10},
         tickformat="%d %b",
-        nticks=6,
+        nticks=5,
+        title_text="Assessment date",
     )
     fig.update_yaxes(
         automargin=True,
         gridcolor=colors["grid"],
         tickfont={"color": colors["text"], "size": 10},
         dtick=1,
-        title_text="Sites",
+        range=[0, max(MIN_SUPPORTING_HOSPITALS, max(frame["Supporting sites"])) + 0.5],
+        title_text="Flagged hospitals",
         title_font={"size": 10, "color": colors["muted"]},
     )
     return fig
@@ -953,15 +966,17 @@ def network_figure(
             continue
         info = status[hid]
         node_color, symbol = {
-            "critical": (colors["observed"], "diamond"),
+            "critical": (colors["critical"], "diamond"),
+            "warning": (colors["warning"], "triangle-up"),
             "info": (HEDERA, "square"),
             "ok": (GREEN, "circle"),
+            "neutral": (colors["muted"], "circle-open"),
         }[info["tone"]]
         node_colors.append(node_color)
         symbols.append(symbol)
         labels.append(HOSPITALS[hid])
         custom.append(
-            f"{info['flags']} flagged days · {info['review_days']} review days"
+            f"{info['label']}<br>{info['flags']} flagged days · {info['review_days']} review dates"
         )
         xs.append(x)
         ys.append(y)
@@ -988,8 +1003,8 @@ def network_figure(
     fig.update_layout(
         **chart_layout(240, mode),
         title={
-            "text": "Hospital network · real hospital IDs",
-            "x": 0,
+            "text": "Shared flagged dates",
+            "x": 0.04,
             "xanchor": "left",
             "y": 0.96,
             "font": {"size": 13, "color": colors["heading"]},
@@ -1092,22 +1107,13 @@ def normalize_evidence(
 # Presentation helpers.
 # ---------------------------------------------------------------------------
 
-def local_image_data_uri(path: Path) -> Optional[str]:
-    """Embed a local branding asset without any external URL."""
-    if not path.is_file():
-        return None
-    suffix = path.suffix.lower().lstrip(".") or "png"
-    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
-    return f"data:image/{suffix};base64,{encoded}"
-
-
-def render_grid(frame: pd.DataFrame, mode: str) -> None:
+def render_grid(frame: pd.DataFrame, mode: str, *, column_config: Optional[Dict] = None) -> None:
     """Color the cell canvas through the public Styler API; keep grid tools."""
     colors = THEMES[mode]
     styled = frame.style.set_properties(
         **{"background-color": colors["surface"], "color": colors["text"]}
     )
-    st.dataframe(styled, hide_index=True, width="stretch")
+    st.dataframe(styled, hide_index=True, width="stretch", column_config=column_config)
 
 
 def card(label: str, value: object, detail: str, tone: str = "") -> str:
@@ -1190,241 +1196,208 @@ def render_sidebar() -> Tuple[str, str]:
         '<div class="mu-brand-sub">Command Center</div></div></div>',
         unsafe_allow_html=True,
     )
-    st.sidebar.radio(
-        "Appearance", tuple(THEMES), index=tuple(THEMES).index(DEFAULT_THEME),
-        format_func={"Dark": "☾ Dark", "Light": "☀︎ Light"}.__getitem__,
-        horizontal=True, key="mu_theme",
-    )
-    st.sidebar.markdown("---")
-    section = st.sidebar.radio(
-        "WORKSPACE", SECTIONS, key="mu_section"
-    )
-    st.sidebar.markdown("---")
     scenario = st.sidebar.selectbox(
-        "SCENARIO",
+        "Scenario",
         list(SCENARIOS),
         format_func=lambda key: SCENARIOS[key][0],
         key="mu_scenario",
     )
-    st.sidebar.markdown(
-        '<div class="mu-side-note">'
-        "SYNTHETIC DEMO · NO PATIENT DATA<br>"
-        f"Rolling window {WINDOW_SIZE} days · score &gt; {ANOMALY_THRESHOLD}<br>"
-        f"Corroboration ≥ {MIN_SUPPORTING_HOSPITALS} sites · "
-        f"{PERSISTENCE_DAYS}/{PERSISTENCE_WINDOW}-day persistence"
-        "</div>",
-        unsafe_allow_html=True,
+    st.sidebar.caption(SCENARIOS[scenario][1])
+    section = st.sidebar.radio("Workspace", SECTIONS, key="mu_section")
+    st.sidebar.radio(
+        "Appearance", tuple(THEMES), index=tuple(THEMES).index(DEFAULT_THEME),
+        horizontal=True, key="mu_theme",
     )
-    st.sidebar.caption("Prototype · Not a clinical decision system")
+    st.sidebar.caption("Synthetic demo · No patient data")
     return section, scenario
 
 
-def render_header(scenario: str, summary: Dict) -> None:
-    """One compact operational strip, reused by every section."""
-    title, _ = SCENARIOS[scenario]
-    mark = local_image_data_uri(LOGO_SYMBOL)
-    mark_html = f'<img src="{mark}" alt="MONITUS symbol">' if mark else "M"
+def render_header(section: str, scenario: str, summary: Dict) -> None:
+    """Keep a single page title and visible data context across sections."""
+    period = ""
+    if summary["first_date"] and summary["last_date"]:
+        start = date.fromisoformat(summary["first_date"])
+        end = date.fromisoformat(summary["last_date"])
+        period = f'<span>Evaluated: {start:%d %b %Y} – {end:%d %b %Y}</span>'
     st.markdown(
-        '<div class="mu-topbar">'
-        '<div class="mu-topbar-brand">'
-        f'<span class="mu-topbar-mark">{mark_html}</span>'
-        '<span class="mu-topbar-name">MONITUS</span>'
-        '<span class="mu-topbar-title">Command Center</span>'
-        "</div>"
-        '<div class="mu-topbar-meta">'
-        '<span class="mu-badge">Synthetic input</span>'
-        f'<span class="mu-badge">{html.escape(title)}</span>'
-        f'<span class="mu-badge">{summary["evaluated_days"]} days / site</span>'
-        '<span class="mu-badge">Hedera read-only</span>'
-        "</div></div>",
+        '<header class="mu-page-header">'
+        '<p>MONITUS / Respiratory surveillance</p>'
+        f"<h1>{html.escape(section)}</h1>"
+        '<div class="mu-page-context">'
+        f'<strong>{html.escape(SCENARIOS[scenario][0])}</strong>'
+        '<span>Synthetic data · No patient data</span>'
+        f"{period}</div></header>",
+        unsafe_allow_html=True,
+    )
+
+
+def render_metrics(metrics: List[Tuple[str, object, str]]) -> None:
+    items = "".join(
+        '<div class="mu-stat">'
+        f"<dt>{html.escape(label)}</dt><dd>{html.escape(str(value))}</dd>"
+        f'<dd class="mu-stat-detail">{html.escape(detail)}</dd></div>'
+        for label, value, detail in metrics
+    )
+    st.markdown(f'<dl class="mu-stats">{items}</dl>', unsafe_allow_html=True)
+
+
+def render_priority_assessment(data: Dict, priority: Optional[Dict]) -> None:
+    if priority is None:
+        st.markdown(
+            '<div class="mu-priority ok"><h2>No active signal</h2>'
+            "<p>No local anomalies or regional signals were flagged in this scenario.</p></div>",
+            unsafe_allow_html=True,
+        )
+        return
+
+    assessment_date = priority["date"]
+    investigation = incident_investigation(data, assessment_date)
+    label, tone = human_status(priority["status"])
+    names = ", ".join(investigation["supporting_names"]) or "None"
+    quorum = "Met" if investigation["quorum_met"] else "Not met"
+    persistence = "Met" if investigation["persistence_met"] else "Not met"
+    next_step = {
+        "REGIONAL_SIGNAL_REQUIRES_REVIEW": "Human review required. No outbreak is confirmed.",
+        "REGIONAL_SIGNAL_UNCONFIRMED": "Review the contributing sites; persistence is insufficient.",
+        "ISOLATED_ANOMALY": "Review the local observation. The cause is undetermined.",
+    }[priority["status"]]
+    with st.container(key="mu_priority"):
+        st.markdown(
+            f'<div class="mu-priority {tone}">'
+            f'<p class="mu-eyebrow">Priority assessment · <time datetime="{html.escape(assessment_date)}">'
+            f"{date.fromisoformat(assessment_date):%d %b %Y}</time></p>"
+            f"<h2>{html.escape(label)} <span>· {html.escape(names)}</span></h2>"
+            f'<p><strong>Same-day corroboration: {quorum.lower()}</strong> · '
+            f'{priority["num_supporting_sites"]} of {investigation["quorum_required"]} required sites</p>'
+            f'<p><strong>Persistence: {persistence.lower()}</strong> · '
+            f'{len(investigation["persistence_dates"])} of {investigation["persistence_required"]} '
+            f'required regional-signal days in {investigation["persistence_window"]} calendar days</p>'
+            f"<p>{html.escape(next_step)}</p></div>",
+            unsafe_allow_html=True,
+        )
+        if st.button("Open incident investigation", key="overview_to_incident", type="primary"):
+            request_navigation("Incident Center", assessment_date)
+
+
+def render_site_status(status: Dict[str, Dict[str, object]], selected: str = "") -> None:
+    rows = "".join(
+        '<li>'
+        f'<strong>{HOSPITALS[hid]}{" · Selected" if hid == selected else ""}</strong>'
+        f'<span class="mu-status {info["tone"]}">{html.escape(str(info["label"]))}</span>'
+        f'<span>{info["flags"]} flagged days · {info["review_days"]} review dates supported</span>'
+        "</li>"
+        for hid, info in status.items()
+    )
+    if rows:
+        st.markdown(f'<ul class="mu-summary-list">{rows}</ul>', unsafe_allow_html=True)
+
+
+def render_scenario_comparison(data: Dict) -> None:
+    def load_comparison_scenario(scenario: str) -> Dict:
+        return data if scenario == data["scenario"] else load_scenario(scenario)
+
+    comparison_rows = ""
+    for row in scenario_comparison(load_comparison_scenario):
+        label = html.escape(row["label"])
+        if row["scenario"] == data["scenario"]:
+            label += ' <span class="mu-current">· Selected</span>'
+        if row["available"]:
+            detail = (
+                f'{row["flagged_site_days"]} anomalous hospital-days · '
+                f'{row["regional_signal_days"]} regional-signal days · '
+                f'{row["review_required"]} review-required dates · '
+                f'{row["unconfirmed"]} unconfirmed · {row["isolated"]} isolated'
+            )
+        else:
+            detail = "Scenario data unavailable."
+        if row["representative_date"]:
+            names = ", ".join(HOSPITALS.get(hid, hid) for hid in row["representative_hospitals"])
+            detail += f' · Example: {row["representative_date"]} ({names})'
+        comparison_rows += (
+            f'<li><strong>{label}</strong><span>{html.escape(row["headline"])}</span>'
+            f"<span>{html.escape(detail)}</span></li>"
+        )
+    st.markdown(
+        '<h2 class="mu-section">Scenario comparison</h2>'
+        f'<ul class="mu-summary-list mu-comparison">{comparison_rows}</ul>',
         unsafe_allow_html=True,
     )
 
 
 def render_overview(data: Dict, summary: Dict, mode: str = DEFAULT_THEME) -> None:
-    """KPIs, computed network intelligence and the priority investigation."""
+    """Lead with the surveillance result and a path to the matching incident."""
+    render_metrics([
+        ("Monitored hospitals", summary["sites"], "Synthetic sites"),
+        ("Anomalous hospital-days", summary["total_flags"], "One flag per site and day"),
+        ("Regional signal days", summary["regional_days"], f"≥ {MIN_SUPPORTING_HOSPITALS} sites on the same day"),
+        ("Dates requiring review", summary["review_required"], "Corroborated and persistent"),
+    ])
+    render_priority_assessment(data, summary["priority"])
     st.markdown(
-        '<div class="mu-note"><strong>Guided demonstration.</strong> '
-        "MONITUS monitors synthetic, aggregated respiratory counts from three "
-        "hospital sites: Tunis, Sousse and Sfax. Every scenario runs the same "
-        "pipeline: per-site robust anomaly detection, same-date cross-hospital "
-        "corroboration, then deterministic persistence verification. Use "
-        "<em>Incident Center</em> to see why a signal requires human review and "
-        "<em>Evidence &amp; Audit</em> for the exact Hedera query. No alert "
-        "triggers an automatic response.</div>",
+        '<h2 class="mu-section">Cross-hospital signals</h2>',
         unsafe_allow_html=True,
     )
-    st.markdown(
-        '<div class="mu-section">Operational snapshot · '
-        f'{summary["first_date"] or "n/a"} to {summary["last_date"] or "n/a"}</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="mu-grid">'
-        + card(
-            "Regional signal days",
-            summary["regional_days"],
-            f"≥ {MIN_SUPPORTING_HOSPITALS} sites on the same date",
-            "critical" if summary["regional_days"] else "ok",
-        )
-        + card(
-            "Review required",
-            summary["review_required"],
-            "Persistent multi-site signals",
-            "critical" if summary["review_required"] else "ok",
-        )
-        + card(
-            "Sites monitoring",
-            summary["sites"],
-            f"{summary['total_flags']} flagged site-days",
-        )
-        + card(
-            "Data-quality notes",
-            summary["warnings"],
-            "From deterministic verification",
-            "warning" if summary["warnings"] else "ok",
-        )
-        + "</div>",
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        '<div class="mu-section">False-alarm comparison · actual pipeline output</div>',
-        unsafe_allow_html=True,
-    )
-    comparison_cards = ""
-    for row in scenario_comparison(load_scenario):
-        if row["review_required"]:
-            tone = "critical"
-        elif row["unconfirmed"] or row["isolated"]:
-            tone = "warning"
-        else:
-            tone = "ok"
-        detail = (
-            f'{row["flagged_site_days"]} flagged site-days · '
-            f'{row["regional_signal_days"]} regional-signal days · '
-            f'{row["review_required"]} review · '
-            f'{row["unconfirmed"]} unconfirmed · {row["isolated"]} isolated'
-        )
-        if row["representative_date"]:
-            names = (
-                ", ".join(
-                    HOSPITALS.get(hid, hid)
-                    for hid in row["representative_hospitals"]
-                )
-                or "none"
+    reports = data.get("regional_reports", [])
+    individual = data.get("individual", {})
+    assessments = data.get("assessments", [])
+    with st.container(key="mu_network_charts"):
+        left, right = st.columns([1.15, 1])
+        with left:
+            st.plotly_chart(
+                signal_progression_figure(reports, mode=mode),
+                width="stretch", theme=None, config={"displayModeBar": False},
             )
-            detail += (
-                f' · e.g. {row["representative_date"]} ({names})'
+            st.caption(
+                f"A regional signal needs {MIN_SUPPORTING_HOSPITALS} flagged hospitals on the same day "
+                "(dashed line). Bars show dates with at least one flag."
             )
-        comparison_cards += card(
-            row["label"], row["headline"], detail, tone
-        )
-    st.markdown(
-        f'<div class="mu-grid">{comparison_cards}</div>',
-        unsafe_allow_html=True,
-    )
-    st.caption(
-        "Counting units: flagged site-days are hospital-level anomaly flags; "
-        "regional-signal days are calendar dates with at least two flagged "
-        "hospitals; review, unconfirmed and isolated counts are verifier "
-        "assessment dates. No threshold or dataset was changed."
-    )
-
-    st.markdown(
-        '<div class="mu-section">Cross-hospital intelligence</div>',
-        unsafe_allow_html=True,
-    )
-    left, right = st.columns([1.05, 1.0])
-    with left:
-        st.plotly_chart(
-            signal_progression_figure(data.get("regional_reports", []), mode=mode),
-            width="stretch",
-            theme=None,
-            config={"displayModeBar": False},
-        )
-    with right:
-        st.plotly_chart(
-            network_figure(data.get("individual", {}), data.get("assessments", []), mode=mode),
-            width="stretch",
-            theme=None,
-            config={"displayModeBar": False},
-        )
-
-    st.markdown(
-        '<div class="mu-section">Hospital posture</div>', unsafe_allow_html=True
-    )
-    status = hospital_network_status(
-        data.get("individual", {}), data.get("assessments", [])
-    )
-    posture = ""
-    for hid, city in HOSPITALS.items():
-        if hid not in status:
-            continue
-        info = status[hid]
-        posture += card(
-            city,
-            info["label"],
-            f"{info['flags']} flagged days · {info['review_days']} review days",
-            str(info["tone"]),
-        )
-    st.markdown(f'<div class="mu-grid">{posture}</div>', unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="mu-section">Priority investigation</div>',
-        unsafe_allow_html=True,
-    )
-    left, right = st.columns([1.35, 1.0])
-    with left:
-        priority = summary["priority"]
-        if priority is None:
-            st.markdown(
-                '<div class="mu-note"><strong>No active signal.</strong> '
-                "This scenario has no regional or isolated anomaly requiring "
-                "investigation. Nothing is confirmed.</div>",
-                unsafe_allow_html=True,
+        with right:
+            st.plotly_chart(
+                network_figure(individual, assessments, mode=mode),
+                width="stretch", theme=None, config={"displayModeBar": False},
             )
-        else:
-            label, tone = human_status(priority["status"])
-            st.markdown(
-                f'<div class="mu-card {tone}">'
-                f'<div class="mu-label">{priority["date"]} · {label}</div>'
-                '<div class="mu-body">'
-                f'{html.escape(priority["explanation"])}</div></div>',
-                unsafe_allow_html=True,
-            )
-    with right:
-        st.markdown(
-            '<div class="mu-card"><div class="mu-label">Evidence readiness</div>'
-            '<div class="mu-body" style="font-size:12.5px;">'
-            f'{html.escape(evidence_readiness_label())}<br>'
-            f'{summary["unconfirmed"]} unconfirmed · {summary["isolated"]} isolated<br>'
-            "Synthetic findings are not verified blockchain records."
-            "</div></div>",
-            unsafe_allow_html=True,
-        )
+            st.caption("Links count shared flagged dates. They do not indicate physical connections, transmission or patient movement.")
+    st.markdown('<h2 class="mu-section">Hospital status in this scenario</h2>', unsafe_allow_html=True)
+    render_site_status(hospital_network_status(individual, assessments))
+    render_scenario_comparison(data)
+    if summary["warnings"]:
+        st.caption(f'{summary["warnings"]} data-quality notes are available on the relevant incident assessments.')
+    st.caption(f"{evidence_readiness_label()}. Integrity checks are separate from surveillance assessment.")
 
 
 def render_hospital_network(data: Dict, mode: str = DEFAULT_THEME) -> None:
-    """Selectable site with a legible Plotly time series and anomaly table."""
+    """Compare synthetic sites and inspect one hospital's daily observations."""
     individual: Dict[str, List[Dict]] = data.get("individual", {})
-    st.markdown('<div class="mu-section">Hospital network</div>', unsafe_allow_html=True)
-    if not individual:
+    hospital_options = [hid for hid in HOSPITALS if hid in individual]
+    if not hospital_options:
         st.warning("No hospital observations are available for this scenario.")
         return
 
-    selector, toggle = st.columns([1.6, 1.0])
-    with selector:
-        hospital_id = st.selectbox(
-            "Select hospital",
-            [hid for hid in HOSPITALS if hid in individual],
-            format_func=lambda hid: f"{HOSPITALS.get(hid, hid)} · {hid}",
-        )
-    with toggle:
-        show_baseline = st.checkbox("Show rolling median", value=True)
+    with st.container(key="mu_hospital_controls"):
+        selector, toggle = st.columns([1.2, 1], vertical_alignment="bottom")
+        with selector:
+            hospital_id = st.selectbox(
+                "Select hospital", hospital_options,
+                format_func=lambda hid: f"{HOSPITALS[hid]} · {hid}",
+            )
+        with toggle:
+            show_baseline = st.checkbox("Show rolling median", value=True)
 
-    city = HOSPITALS.get(hospital_id, hospital_id)
+    city = HOSPITALS[hospital_id]
     frame = hospital_frame(individual, hospital_id)
+    status = hospital_network_status(individual, data.get("assessments", []))
+    site = status[hospital_id]
+    st.markdown(
+        f'<p class="mu-site-context"><strong>{city}:</strong> '
+        f'<span class="mu-status {site["tone"]}">{site["label"]}</span>'
+        f' · {site["review_days"]} review-required dates supported</p>',
+        unsafe_allow_html=True,
+    )
+    render_metrics([
+        ("Evaluated days", len(frame), "Days with enough history"),
+        ("Flagged days", site["flags"], "Local anomalies"),
+        ("Highest robust score", _format_number(frame["anomaly_score"].max()), "Dimensionless score"),
+    ])
     st.plotly_chart(
         timeseries_figure(frame, hospital_id, city, show_baseline, mode=mode),
         width="stretch",
@@ -1432,35 +1405,39 @@ def render_hospital_network(data: Dict, mode: str = DEFAULT_THEME) -> None:
         config={"displayModeBar": False},
     )
     st.caption(
-        f"Detection reference: rolling median over {WINDOW_SIZE} days · "
-        f"score above {ANOMALY_THRESHOLD} is flagged · diamonds are flagged observations."
+        f"Reference: median of the previous {WINDOW_SIZE} days. Diamonds mark observations "
+        f"with a robust score above {ANOMALY_THRESHOLD}. The score is dimensionless; "
+        "the chart axis shows respiratory cases per day."
     )
 
-    flagged = frame[frame["anomaly_flag"] == True]  # noqa: E712
-    metrics = st.columns(3)
-    metrics[0].metric("Evaluated days", len(frame))
-    metrics[1].metric("Flagged days", len(flagged))
-    metrics[2].metric(
-        "Highest robust score",
-        f"{frame['anomaly_score'].max():.2f}" if not frame.empty else "n/a",
-    )
-
+    flagged = frame[frame["anomaly_flag"]] if not frame.empty else frame
     st.markdown(
-        '<div class="mu-section">Flagged observations · local detail</div>',
+        '<h2 class="mu-section">Flagged observations</h2>',
         unsafe_allow_html=True,
     )
-    if flagged.empty:
+    if frame.empty:
+        st.info("No observations were evaluated at this site.")
+    elif flagged.empty:
         st.info("No individual anomaly was flagged at this site in this scenario.")
     else:
         table = pd.DataFrame(
             {
                 "Date": flagged["date"].dt.strftime("%Y-%m-%d"),
-                "Cases": flagged["observed_cases"].astype(int),
-                "Median": flagged["baseline_median"],
-                "Score": flagged["anomaly_score"].map(lambda value: f"{value:.2f}"),
+                "Observed cases": flagged["observed_cases"].astype(int),
+                "Reference median (cases)": flagged["baseline_median"],
+                "Robust score (unitless)": flagged["anomaly_score"],
             }
         )
-        render_grid(table, mode)
+        render_grid(
+            table,
+            mode,
+            column_config={
+                "Reference median (cases)": st.column_config.NumberColumn(format="%.1f"),
+                "Robust score (unitless)": st.column_config.NumberColumn(format="%.2f"),
+            },
+        )
+    st.markdown('<h2 class="mu-section">All monitored sites</h2>', unsafe_allow_html=True)
+    render_site_status(status, hospital_id)
 
 
 def _format_number(value: object, digits: int = 2) -> str:
@@ -1486,7 +1463,6 @@ def _format_check_groups(groups: List[Tuple[str, int]]) -> str:
 def render_incident_center(data: Dict, scenario: str, mode: str = DEFAULT_THEME) -> None:
     """Flagged-date table plus an explainable investigation from real output."""
     assessments: List[Dict] = data.get("assessments", [])
-    st.markdown('<div class="mu-section">Incident center</div>', unsafe_allow_html=True)
     table = flagged_frame(assessments)
     if table.empty:
         st.info(
@@ -1694,8 +1670,6 @@ def render_incident_center(data: Dict, scenario: str, mode: str = DEFAULT_THEME)
 
 def render_evidence_audit(data: Dict, scenario: str) -> None:
     """Render exact-query provider evidence with explicit, honest states."""
-    st.markdown('<div class="mu-section">Evidence &amp; audit</div>', unsafe_allow_html=True)
-
     assessments = [
         item
         for item in data.get("assessments", [])
@@ -1810,10 +1784,6 @@ def render_evidence_audit(data: Dict, scenario: str) -> None:
 
 def render_response_coordination(data: Dict, scenario: str) -> None:
     """Human workflow explanation with explicitly simulated controls."""
-    st.markdown(
-        '<div class="mu-section">Response coordination</div>', unsafe_allow_html=True
-    )
-
     assessments = [
         item
         for item in data.get("assessments", [])
@@ -1898,7 +1868,7 @@ def main() -> None:
         page_title="MONITUS | Command Center",
         page_icon=page_icon,
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     apply_pending_navigation()
     ensure_default_evidence_provider(st.session_state)
@@ -1912,7 +1882,7 @@ def main() -> None:
         st.session_state["mu_selected_date"] = None
     data = load_scenario(scenario)
     summary = summarize(data)
-    render_header(scenario, summary)
+    render_header(section, scenario, summary)
 
     if not data.get("available"):
         st.warning(

@@ -1,6 +1,9 @@
-"""Approved MONITUS palette and shared roles for CSS, native grids and Plotly."""
+"""Approved MONITUS palette, shared styles and local branding."""
 
+import base64
+from functools import lru_cache
 from pathlib import Path
+from stat import S_ISREG
 
 DEEP = "#0B1A30"
 SAPPHIRE = "#004C87"
@@ -54,6 +57,22 @@ THEMES = {
 SHARED_CSS = Path(__file__).with_name("theme.css").read_text(encoding="utf-8")
 
 
+@lru_cache(maxsize=8)
+def _image_data_uri(path: Path, _modified_ns: int) -> str:
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:image/{path.suffix.lstrip('.').lower()};base64,{encoded}"
+
+
+def local_image_data_uri(path: Path) -> str | None:
+    """Reuse local asset encoding across reruns and pick up updated files."""
+    try:
+        info = path.stat()
+        return _image_data_uri(path, info.st_mtime_ns) if S_ISREG(info.st_mode) else None
+    except FileNotFoundError:
+        return None
+
+
+@lru_cache(maxsize=len(THEMES))
 def stylesheet(mode: str) -> str:
     """Expose the same theme roles to all DOM surfaces, including popovers."""
     colors = {

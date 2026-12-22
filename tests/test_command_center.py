@@ -31,6 +31,7 @@ from demo.dashboard import (
     LOGO_ORIGINAL,
     LOGO_SYMBOL,
     LOGO_TRANSPARENT,
+    MIN_SUPPORTING_HOSPITALS,
     STATUS_META,
     compute_scenario,
     ensure_default_evidence_provider,
@@ -364,7 +365,7 @@ class TestPremiumVisualSystem(unittest.TestCase):
 
     def test_shared_styles_keep_transparent_branding_and_keyboard_controls(self):
         css = theme.SHARED_CSS
-        self.assertIn(".mu-topbar-mark, .mu-brand-mark", css)
+        self.assertIn(".mu-brand-mark", css)
         self.assertIn("background: transparent", css)
         self.assertIn('[data-testid="stAppDeployButton"] { display: none; }', css)
         self.assertIn('[data-testid="stWidgetLabel"] p', css)
@@ -481,6 +482,33 @@ class TestCrossHospitalOverview(unittest.TestCase):
         figure = signal_progression_figure(reports)
         self.assertEqual(len(figure.data), 1)
         self.assertEqual(len(figure.data[0].x), len(reports))
+        self.assertEqual(figure.layout.shapes[0].y0, MIN_SUPPORTING_HOSPITALS)
+        self.assertEqual(figure.layout.shapes[0].y1, MIN_SUPPORTING_HOSPITALS)
+        self.assertEqual(figure.layout.yaxis.title.text, "Flagged hospitals")
+
+    def test_overview_opens_the_priority_date_for_the_current_scenario(self):
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"))
+        app.query_params["scenario"] = "normal"
+        with mock.patch("demo.evidence_adapter.reverify_public_proof") as verify:
+            app.run()
+            self.assertFalse(app.button)
+            self.assertTrue(any("No active signal" in block.value for block in app.markdown))
+            for scenario, explanation in (
+                ("reporting_error", "Same-day corroboration: not met"),
+                ("regional_outbreak", "Human review required. No outbreak is confirmed."),
+            ):
+                with self.subTest(scenario=scenario):
+                    priority = summarize(compute_scenario(scenario))["priority"]
+                    app.selectbox(key="mu_scenario").set_value(scenario).run()
+                    panel = next(block.value for block in app.markdown if "Priority assessment" in block.value)
+                    self.assertIn(priority["date"], panel)
+                    self.assertIn(explanation, panel)
+                    app.button(key="overview_to_incident").click().run()
+                    self.assertEqual(app.radio(key="mu_section").value, "Incident Center")
+                    self.assertEqual(app.selectbox(key="mu_selected_date").value, priority["date"])
+                    app.radio(key="mu_section").set_value("Overview").run()
+            self.assertFalse(app.exception)
+            verify.assert_not_called()
 
     def test_network_figure_connects_only_shared_flagged_dates(self):
         individual = compute_scenario("regional_outbreak")["individual"]
