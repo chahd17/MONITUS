@@ -1,0 +1,96 @@
+{
+  "dataset": {
+    "id": "2nwg-uqyg",
+    "name": "Emergency Department Visits and Admissions for Influenza-like Illness and/or Pneumonia",
+    "agency": "NYC Department of Health and Mental Hygiene (DOHMH)",
+    "api_url": "https://data.cityofnewyork.us/resource/2nwg-uqyg.json",
+    "metadata_url": "https://data.cityofnewyork.us/api/views/2nwg-uqyg.json",
+    "notes": "Residential mod_zcta areas, not hospitals and not individuals. Historical data; no real patient data."
+  },
+  "selection": {
+    "extract_date": "2022-12-05T00:00:00.000",
+    "date_start": "2021-11-01",
+    "date_end": "2022-01-31",
+    "selected_mod_zctas": [
+      "10029",
+      "10456",
+      "10457",
+      "10467",
+      "11207",
+      "11212",
+      "11226",
+      "11368"
+    ],
+    "borough_by_mod_zcta": {
+      "10029": "Manhattan",
+      "10456": "Bronx",
+      "10457": "Bronx",
+      "10467": "Bronx",
+      "11207": "Brooklyn",
+      "11212": "Brooklyn",
+      "11226": "Brooklyn",
+      "11368": "Queens"
+    },
+    "snapshot_policy": "Retrospective historical replay using fixed extraction snapshot 2022-12-05 (latest available when prepared); deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
+    "area_selection_method": "Actual F01 method: top-20 ZCTAs by sum(total_ed_visits) in the fixed snapshot and 2021-11-01..2022-01-31 window were queried; eight ZCTAs were manually chosen from that list for borough breadth (Bronx/Brooklyn/Manhattan/Queens) and complete 92/92 day coverage. Not random, not population-stratified.",
+    "area_selection_limitations": "Selection bias and non-representativeness: high-volume urban ZCTAs are overrepresented; no Staten Island; no statistical weighting to NYC population or all 178 ZCTAs.",
+    "terminology": {
+      "analysis_type": "Retrospective historical replay on fixed 2022-12-05 extraction snapshot",
+      "geographical_unit": "Residential geographical areas (mod_zcta), never hospitals",
+      "indicator": "ILI/pneumonia visits per 100 emergency department visits (normalized visit proportion, not population incidence)",
+      "signal_meaning": "Statistical signals requiring review, not confirmed outbreaks"
+    },
+    "as_of_note": "Observation-date baselines prevent future-observation leakage. Extraction-snapshot availability (2022-12-05) is separate and does not establish historically available real-time predictions."
+  },
+  "query": {
+    "$select": "extract_date,date,mod_zcta,total_ed_visits,ili_pne_visits,ili_pne_admissions",
+    "$where": "extract_date='2022-12-05T00:00:00.000' AND date>='2021-11-01T00:00:00.000' AND date<='2022-01-31T00:00:00.000' AND mod_zcta in('10029','10456','10457','10467','11207','11212','11226','11368')",
+    "$order": "date ASC, mod_zcta ASC",
+    "$limit": "5000"
+  },
+  "source_mode": "existing_raw_file",
+  "preparation": {
+    "raw_rows": 736,
+    "prepared_rows": 736,
+    "duplicate_rows_dropped": 0,
+    "conflicting_duplicates_count": 0,
+    "invalid_rows": 0
+  },
+  "summary": {
+    "rows": 736,
+    "distinct_dates": 92,
+    "distinct_zctas": 8,
+    "date_min": "2021-11-01",
+    "date_max": "2022-01-31",
+    "zctas": [
+      "10029",
+      "10456",
+      "10457",
+      "10467",
+      "11207",
+      "11212",
+      "11226",
+      "11368"
+    ],
+    "rows_per_zcta": {
+      "10029": 92,
+      "10456": 92,
+      "10457": 92,
+      "10467": 92,
+      "11207": 92,
+      "11212": 92,
+      "11226": 92,
+      "11368": 92
+    },
+    "missing_cells": [],
+    "total_ed_visits_sum": 124988,
+    "ili_pne_visits_sum": 12564,
+    "ili_pne_admissions_sum": 2053
+  },
+  "integrity": {
+    "raw_sha256": "872c7b01f89bdd2e1b9d08a514fe02971779fcb44c9bf434e36763fd7bfb8b2e",
+    "prepared_csv_sha256": "d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230",
+    "manifest_sha256": "34fed036230326e1aa0c7bc7033fc1acf652f42e5e9386037a3369c42004b630"
+  },
+  "prepared_at_utc": "2026-12-22T13:19:45+00:00"
+}
