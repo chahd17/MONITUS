@@ -81,27 +81,30 @@ def _build_area_frame(rows: List[Dict]) -> pd.DataFrame:
 def _timeseries_figure(area_label: str, rows: List[Dict], selected_date: Optional[str]) -> go.Figure:
     df = pd.DataFrame(rows)
     fig = go.Figure()
+    if df.empty:
+        fig.update_layout(title=f"{area_label} — no valid observations", height=420)
+        return fig
     fig.add_trace(go.Scatter(
         x=df["date"], y=df["observed_rate_percent"], mode="lines+markers",
-        name="Observed ILI/pne rate (%)", line=dict(color="#2E6FD8", width=2), marker=dict(size=4),
+        name="Observed ILI/pne per 100 ED visits", line=dict(color="#2E6FD8", width=2), marker=dict(size=4),
     ))
     fig.add_trace(go.Scatter(
         x=df["date"], y=df["baseline_median"], mode="lines",
-        name="Baseline median (previous 21 days)", line=dict(color="#7A7A7A", width=2, dash="dash"),
+        name="Baseline median (previous 21 observations)", line=dict(color="#7A7A7A", width=2, dash="dash"),
     ))
     # Highlight anomalies
     anom = df[df["anomaly_flag"] == True]  # noqa: E712
     if not anom.empty:
         fig.add_trace(go.Scatter(
             x=anom["date"], y=anom["observed_rate_percent"], mode="markers",
-            name="Anomaly flagged (score > 3.5)", marker=dict(color="#D64545", size=9, symbol="diamond"),
+            name="Statistical signal requiring review (score > 3.5)", marker=dict(color="#D64545", size=9, symbol="diamond"),
         ))
     if selected_date and selected_date in set(df["date"]):
         fig.add_vline(x=selected_date, line_width=2, line_dash="dot", line_color="#444444")
     fig.update_layout(
         title=f"{area_label} — ILI/pneumonia ED visit rate",
         xaxis_title="Date",
-        yaxis_title="ILI/pne visits per 100 ED visits (%)",
+        yaxis_title="ILI/pne visits per 100 ED visits (normalized visit proportion)",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         height=420,
         margin=dict(l=40, r=20, t=60, b=40),
@@ -133,7 +136,7 @@ def _regional_figure(assessments: List[Dict], selected_date: Optional[str]) -> g
             name=STATUS_LABELS.get(status, status),
             marker=dict(color=colors.get(status, "#888"), size=10, symbol="square"),
             customdata=sub[["num_supporting_sites", "supporting_hospitals"]].values,
-            hovertemplate="Date: %{x}<br>Status: " + STATUS_LABELS.get(status, status) + "<br>Supporting areas: %{customdata[0]}<extra></extra>",
+            hovertemplate="Date: %{x}<br>Status: " + STATUS_LABELS.get(status, status) + "<br>Supporting residential areas: %{customdata[0]}<extra></extra>",
         ))
     if selected_date and selected_date in set(df["date"]):
         fig.add_vline(x=selected_date, line_width=2, line_dash="dot", line_color="#444444")
@@ -185,13 +188,14 @@ def _render_source_and_limitations(manifest: Optional[Dict], summary: Dict) -> N
         st.markdown(
             """
 **Scientific limitations (important)**
-- `mod_zcta` identifies residential geographical areas, **not hospitals** and not individuals.
-- Observations are emergency department visit counts (ILI/pneumonia and total ED visits), not confirmed diagnoses, not case confirmations, and not patient-level data.
-- A flagged anomaly is a **statistical surveillance signal requiring investigation**, not a confirmed outbreak.
-- The replay uses a rate (ILI/pneumonia visits per 100 ED visits) to normalize for ED volume; it does not adjust for age, testing policy, hospital capacity, or population changes.
-- The selected period is historical and the dataset is static (historical extract). Results are a retrospective replay on a selected extraction snapshot, not a real-time prediction system.
+- Retrospective historical replay using the **fixed 2022-12-05 extraction snapshot**, not historically available real-time prediction.
+- `mod_zcta` identifies **residential geographical areas, never hospitals** and not individuals.
+- Indicator = **ILI/pneumonia visits per 100 emergency department visits** (normalized visit proportion, **not population incidence**).
+- A flagged anomaly is a **statistical signal requiring review**, not a confirmed outbreak and not clinical validation.
+- Eight-area selection (high-volume ZCTAs with complete coverage in the window; 10029, 10456, 10457, 10467, 11207, 11212, 11226, 11368) is **not representative of NYC** and may be affected by selection bias.
+- Observation-date baseline prevents future-observation leakage; extraction-snapshot availability is separate and does not prove as-of real-time availability.
 - No sensitivity/specificity/accuracy/F1 is claimed because there are no ground-truth outbreak labels in this dataset.
-- Existing MONITUS ML/federated models are not retrained on this data; this replay reuses the statistical detection/corroboration/verification logic through an independent adapter.
+- Existing MONITUS ML/federated models are not retrained; this replay reuses the unchanged statistical detection/corroboration/verification logic through an independent adapter.
 - Historical replay outputs are **not** blockchain-verified and are not linked to synthetic Hedera proofs.
 """
         )
@@ -213,8 +217,10 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     """
     st.subheader("Historical Replay — Real Public Health Data (NYC)")
     st.caption(
-        "Retrospective replay on genuine NYC DOHMH emergency-department surveillance observations. "
-        "Residential ZCTA areas (not hospitals). Signals are not confirmed outbreaks. No blockchain writes."
+        "Retrospective historical replay using fixed 2022-12-05 extraction snapshot on genuine NYC DOHMH "
+        "emergency-department surveillance observations. Residential geographical areas (never hospitals). "
+        "ILI/pneumonia visits per 100 ED visits (not population incidence). Statistical signals requiring review, "
+        "not confirmed outbreaks. No blockchain writes."
     )
 
     path = dataset_path or str(DEFAULT_DATASET_PATH)
@@ -231,6 +237,14 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     individual = replay["individual_results"]
     assessments = replay["assessments"]
 
+    # Guard against datasets with no usable observations (e.g. invalid denominators).
+    if summary.get("areas_analyzed", 0) == 0 or summary.get("total_area_days_analyzed", 0) == 0:
+        st.error("No valid observations were available for historical replay (no imputation applied).")
+        if summary.get("data_quality_issue_count", 0) > 0:
+            st.dataframe(pd.DataFrame(summary.get("data_quality_issues", [])), use_container_width=True)
+        _render_source_and_limitations(manifest, summary)
+        return
+
     # Overview metrics
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Areas analyzed", summary["areas_analyzed"])
@@ -243,8 +257,9 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     ds = (manifest or {}).get("dataset", {})
     st.markdown(
         f"**Source:** {ds.get('name', 'NYC DOHMH dataset')} (`{ds.get('id', '2nwg-uqyg')}`) — "
-        f"extract snapshot `{sel.get('extract_date', 'n/a')}`, period `{sel.get('date_start', 'n/a')}` to `{sel.get('date_end', 'n/a')}`. "
-        f"**Metric:** ILI/pneumonia ED visits per 100 total ED visits (rate %)."
+        f"extract snapshot `{sel.get('extract_date', 'n/a')}`. "
+        f"**Observed dates:** {sel.get('date_start', 'n/a')} to {sel.get('date_end', 'n/a')} | "
+        f"**Indicator:** ILI/pneumonia visits per 100 ED visits (normalized visit proportion, not population incidence). "
     )
 
     # Selection controls
@@ -256,7 +271,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     left, right = st.columns([2, 1])
     with left:
         selected_area = st.selectbox(
-            "Residential area (mod_zcta)",
+            "Residential geographical area (mod_zcta; not a hospital)",
             options=area_ids,
             format_func=lambda aid: labels.get(aid, aid),
             index=area_ids.index(default_area) if default_area in area_ids else 0,
@@ -288,7 +303,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
         status = assessment.get("status", "NORMAL")
         st.info(
             f"**{selected_date} — {STATUS_LABELS.get(status, status)}**. "
-            f"Supporting areas: {assessment.get('num_supporting_sites', 0)}. {assessment.get('explanation', '')}"
+            f"Supporting residential areas: {assessment.get('num_supporting_sites', 0)}. {assessment.get('explanation', '')}"
         )
 
     # Charts
@@ -303,8 +318,8 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     selected_row = next((r for r in area_rows if r["date"] == selected_date), None)
     if selected_row:
         d1, d2, d3, d4, d5 = st.columns(5)
-        d1.metric("Observed rate (%)", f"{selected_row.get('observed_rate_percent', 0):.2f}")
-        d2.metric("Baseline median (%)", f"{selected_row.get('baseline_median', 0):.2f}")
+        d1.metric("Observed ILI/pne per 100 ED", f"{selected_row.get('observed_rate_percent', 0):.2f}")
+        d2.metric("Baseline median per 100 ED", f"{selected_row.get('baseline_median', 0):.2f}")
         d3.metric("MAD", f"{selected_row.get('mad', 0):.2f}")
         d4.metric("Anomaly score", f"{selected_row.get('anomaly_score', 0):.2f}")
         d5.metric("Flagged", "Yes" if selected_row.get("anomaly_flag") else "No")
@@ -312,7 +327,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
             f"Raw counts (genuine): ILI/pne visits = {selected_row.get('observed_cases_raw_ili_pne')}, "
             f"total ED visits = {selected_row.get('total_ed_visits')}, "
             f"ILI/pne admissions = {selected_row.get('ili_pne_admissions')}. "
-            f"Rate = ILI/pne visits / total ED visits * 100."
+            f"Normalized proportion = ILI/pne visits / total ED visits * 100 (not population incidence)."
         )
 
     # Explainable representative signals
@@ -322,7 +337,7 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
         st.write("No anomaly signals were detected for the selected period/areas with the current parameters.")
     else:
         for sig in rep:
-            title = f"{sig['date']} — {STATUS_LABELS.get(sig['status'], sig['status'])} ({sig['num_supporting_areas']} area(s))"
+            title = f"{sig['date']} — {STATUS_LABELS.get(sig['status'], sig['status'])} ({sig['num_supporting_areas']} residential area(s))"
             with st.expander(title, expanded=(sig["date"] == selected_date)):
                 st.write(sig.get("explanation", ""))
                 st.write(f"Evidence dates: {', '.join(sig.get('evidence_dates', [])) or 'n/a'}")
@@ -355,9 +370,10 @@ def render_historical_replay(dataset_path: Optional[str] = None) -> None:
     _render_source_and_limitations(manifest, summary)
 
     st.caption(
-        "Methods reused: AnomalyDetector (median/MAD, 21-day trailing window), RegionalDetector (>=2 areas same day), "
-        "AlertVerifier (persistence 2 of 3 days). Adaptation: rate per 100 ED visits as the monitored indicator; "
-        "ZCTA residential areas used as geographical units (not hospitals). No ML/Federated retraining. No blockchain linkage."
+        "Methods reused without modification: AnomalyDetector (median/MAD, 21 previous observations), "
+        "RegionalDetector (>=2 residential areas same date), AlertVerifier (persistence 2 of 3 calendar days). "
+        "Adaptation: ILI/pneumonia visits per 100 ED visits; residential ZCTA areas (never hospitals). "
+        "No ML/Federated retraining. No blockchain linkage."
     )
 
 

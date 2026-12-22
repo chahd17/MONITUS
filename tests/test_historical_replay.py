@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+from datetime import date, timedelta
 import json
 import os
 import tempfile
@@ -17,8 +18,10 @@ from ai_service.historical_replay import (
     DEFAULT_DATASET_PATH,
     DEFAULT_MANIFEST_PATH,
     ReplayConfig,
+    check_calendar_consecutiveness,
     load_and_run,
     load_manifest,
+    run_sensitivity_analysis,
     load_prepared_rows,
     prepare_area_observations,
     run_replay,
@@ -282,6 +285,35 @@ class TestHistoricalReplay(unittest.TestCase):
             # Should run fully offline using the prepared local dataset.
             hr.render_historical_replay()
 
+    def test_render_component_handles_no_valid_observations(self):
+        import demo.historical_replay as hr
+        with tempfile.TemporaryDirectory() as td:
+            bad = Path(td) / "invalid.csv"
+            bad.write_text(
+                "extract_date,date,mod_zcta,borough,total_ed_visits,ili_pne_visits,ili_pne_admissions\n"
+                "2022-12-05,2021-11-01,10029,Manhattan,0,0,0\n",
+                encoding="utf-8",
+            )
+            class _Ctx:
+                def __enter__(self): return self
+                def __exit__(self, *a): return False
+            errors = []
+            charts = []
+            with mock.patch.object(hr.st, "subheader"), \
+                 mock.patch.object(hr.st, "caption"), \
+                 mock.patch.object(hr.st, "markdown"), \
+                 mock.patch.object(hr.st, "info"), \
+                 mock.patch.object(hr.st, "warning"), \
+                 mock.patch.object(hr.st, "success"), \
+                 mock.patch.object(hr.st, "error", side_effect=lambda msg: errors.append(msg)), \
+                 mock.patch.object(hr.st, "write"), \
+                 mock.patch.object(hr.st, "dataframe"), \
+                 mock.patch.object(hr.st, "plotly_chart", side_effect=lambda *a, **k: charts.append(1)), \
+                 mock.patch.object(hr.st, "expander", return_value=_Ctx()):
+                hr.render_historical_replay(dataset_path=str(bad))
+            self.assertTrue(any("No valid observations" in e for e in errors))
+            self.assertEqual(charts, [])
+
     def test_existing_synthetic_pipeline_unaffected_smoke(self):
         # Guard: existing synthetic detector still works on synthetic data.
         from ai_service.anomaly_detector import AnomalyDetector
@@ -291,6 +323,99 @@ class TestHistoricalReplay(unittest.TestCase):
             res = det.analyze_file(csv_path)
             self.assertIsInstance(res, dict)
             self.assertGreater(len(res), 0)
+
+
+class TestMethodologyAndRobustness(unittest.TestCase):
+    def test_exact_floating_rate_preserved_without_integer_truncation(self):
+        rows = load_prepared_rows(DEFAULT_DATASET_PATH)
+        obs_by_area, issues = prepare_area_observations(rows)
+        self.assertEqual(issues, [])
+        # Verify multiple non-integer rates are preserved exactly.
+        non_integer = 0
+        for area_obs in obs_by_area.values():
+            for o in area_obs:
+                exact = (o["ili_pne_visits"] / o["total_ed_visits"]) * 100.0
+                self.assertEqual(o["ili_pne_rate_percent"], exact)
+                self.assertEqual(o["respiratory_cases"], exact)
+                self.assertIn("ZCTA", o["city"])
+                self.assertNotIn("HOSP_", o["hospital_id"])
+                if abs(exact - round(exact)) > 1e-9:
+                    non_integer += 1
+        self.assertGreater(non_integer, 100)
+
+    def test_replay_exposes_methodology_and_exact_rate(self):
+        res = load_and_run()
+        method = res["replay"]["methodology"]
+        self.assertIn("2022-12-05", method["analysis_type"])
+        self.assertIn("Residential geographical areas", method["geographical_unit"])
+        self.assertIn("not population incidence", method["indicator"])
+        self.assertIn("not confirmed outbreaks", method["signal_meaning"])
+        row = res["replay"]["individual_results"]["ZCTA_10029"][0]
+        self.assertEqual(row["observed_rate_percent"], (row["observed_cases_raw_ili_pne"] / row["total_ed_visits"]) * 100.0)
+
+    def test_manifest_documents_actual_selection_and_limitations(self):
+        m = load_manifest(DEFAULT_MANIFEST_PATH)
+        sel = m["selection"]
+        self.assertIn("top-20", sel["area_selection_method"])
+        self.assertIn("Not random", sel["area_selection_method"])
+        self.assertIn("Selection bias", sel["area_selection_limitations"])
+        self.assertEqual(sel["terminology"]["geographical_unit"], "Residential geographical areas (mod_zcta), never hospitals")
+        self.assertIn("does not establish historically available real-time predictions", sel["as_of_note"])
+        # Canonical self-hash of manifest content (excluding itself)
+        content = dict(m)
+        content["integrity"] = dict(m["integrity"])
+        content["integrity"].pop("manifest_sha256", None)
+        canon = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
+        self.assertEqual(m["integrity"]["manifest_sha256"], hashlib.sha256(canon.encode("utf-8")).hexdigest())
+
+    def test_zero_mad_fallback_and_consecutive_days(self):
+        # 25 stable days followed by a spike; zero MAD in baseline triggers engine fallback.
+        base_date = date.fromisoformat("2021-11-01")
+        rows = []
+        for i in range(26):
+            d = (base_date + timedelta(days=i)).isoformat()
+            ili = 10 if i < 25 else 90
+            rows.append({"extract_date": "2022-12-05", "date": d, "mod_zcta": "10029", "borough": "Manhattan", "total_ed_visits": "100", "ili_pne_visits": str(ili), "ili_pne_admissions": "1"})
+        obs, issues = prepare_area_observations(rows)
+        self.assertEqual(issues, [])
+        cal = check_calendar_consecutiveness(obs)
+        self.assertTrue(cal["consecutive"])
+        replay = run_replay(obs, config=ReplayConfig(window_size=21, threshold=3.5))
+        results = replay["individual_results"]["ZCTA_10029"]
+        self.assertTrue(any(r["mad_fallback_used"] for r in results))
+        self.assertTrue(any(r["anomaly_flag"] for r in results))
+
+    def test_non_consecutive_calendar_days_are_detected(self):
+        rows = [
+            {"extract_date": "2022-12-05", "date": "2021-11-01", "mod_zcta": "10029", "borough": "Manhattan", "total_ed_visits": "100", "ili_pne_visits": "10", "ili_pne_admissions": "1"},
+            {"extract_date": "2022-12-05", "date": "2021-11-03", "mod_zcta": "10029", "borough": "Manhattan", "total_ed_visits": "100", "ili_pne_visits": "10", "ili_pne_admissions": "1"},
+        ]
+        obs, _ = prepare_area_observations(rows)
+        cal = check_calendar_consecutiveness(obs)
+        self.assertFalse(cal["consecutive"])
+        self.assertEqual(cal["gap_count"], 1)
+        self.assertEqual(cal["gaps"][0]["missing_calendar_days"], 1)
+
+    def test_sensitivity_analysis_is_bounded_and_deterministic(self):
+        s1 = run_sensitivity_analysis()
+        s2 = run_sensitivity_analysis()
+        self.assertEqual(s1, s2)
+        self.assertEqual(len(s1["configurations"]), 9)
+        self.assertEqual(len(s1["pairwise_agreement"]), 36)
+        self.assertEqual(s1["common_evaluation_period"]["start"], "2021-11-29")
+        self.assertEqual(s1["common_evaluation_period"]["end"], "2022-01-31")
+        self.assertTrue(s1["calendar_consecutiveness"]["consecutive"])
+        self.assertEqual(s1["unchanged_settings"], {"min_supporting_areas": 2, "persistence_days": 2, "persistence_window": 3})
+        for c in s1["configurations"]:
+            self.assertEqual(c["eligible_area_days"], 512)
+        default = next(c for c in s1["configurations"] if c["window_size"] == 21 and c["threshold"] == 3.5)
+        self.assertEqual(default["anomaly_area_days"], 24)
+        self.assertEqual(default["regional_signal_days"], 6)
+        self.assertEqual(default["review_required_days"], 5)
+        self.assertTrue(default["all_three_representative_days_review_required"])
+        artifact = Path(__file__).resolve().parents[1] / "docs" / "HISTORICAL_REPLAY_SENSITIVITY.json"
+        self.assertTrue(artifact.is_file())
+        self.assertEqual(json.loads(artifact.read_text(encoding="utf-8")), json.loads(json.dumps(s1, ensure_ascii=False)))
 
 
 if __name__ == "__main__":

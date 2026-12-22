@@ -1287,3 +1287,39 @@ Objectif : inclure l'implémentation fédérée comme module expérimental isol�
 - Limites : dataset historique statique (pas de temps réel) ; pas de labels de vérité terrain ; pas d'ajustement démographique ; le replay n'est pas une preuve blockchain. La preuve Hedera existante reste indépendante.
 
 Aucune erreur applicative non corrigée restante dans les tests finaux. Aucune donnée patient, aucun secret, aucune écriture blockchain.
+
+## 2026-12-22 — FIRAS-F02 : correction méthodologique, robustesse et validation navigateur du replay historique
+
+### 1) Contexte et publication
+- Suite de FIRAS-F01 sur la même branche `feature/finals-real-data`, worktree isolé `/home/firas/2 FIRAS/ISIMM/Projects/MONITUS/.worktrees/finals-real-data`, base `886d406`.
+- Publication autorisée : commit F01 `886d406` poussé sur `origin/feature/finals-real-data` (`886d4066f0158e03879da2730ab06a0640d1c577`), sans force-push ni merge. Aucune modification de `master`, de `feature/finals-ux` ni des branches protégées.
+- Aucune nouvelle extraction NYC, aucun appel réseau externe pour les données, aucune transaction blockchain, aucun credential.
+
+### 2) Corrections méthodologiques
+- Terminologie harmonisée dans code, manifeste, rapport et UI : **replay historique rétrospectif sur snapshot fixe `2022-12-05`**, **zones géographiques résidentielles (`mod_zcta`), jamais des hôpitaux**, **visites ILI/pneumonie pour 100 visites ED (proportion normalisée, pas incidence populationnelle)**, **signaux statistiques nécessitant revue, pas épidémies confirmées**.
+- Séparation explicite : prévention de fuite par **date d'observation** (fenêtre de `window_size` observations précédentes uniquement) ≠ **disponibilité du snapshot d'extraction** (`2022-12-05` couvre rétrospectivement toute la période ; donc pas de prédiction temps réel as-of).
+- Méthode réelle des 8 ZCTA documentée sans invention rétrospective : top 20 par `sum(total_ed_visits)` sur le snapshot/période, puis choix manuel de 8 zones pour couverture de 4 arrondissements et 92/92 jours ; limites explicites (non aléatoire, non stratifié, biais de sélection, non représentatif de NYC, Staten Island absent).
+- Vérification du préservage des taux flottants exacts (aucun arrondi/troncature d'entier dans `ili_pne_rate_percent`/`respiratory_cases`/`observed_rate_percent` ; le champ `observed_cases` du moteur inchangé reste un affichage entier non utilisé pour l'indicateur). Identité `ZCTA_*` conservée.
+- Contrôle des jours calendaires consécutifs (`check_calendar_consecutiveness` : 0 écart), MAD nul (fallback documenté du moteur existant `MIN_SCALE_FALLBACK=1.0`), persistance calendaire (2/3) et dénominateur invalide (exclusion + signalement, pas d'imputation). Moteurs de détection originaux inchangés.
+
+### 3) Analyse de robustesse hors ligne
+- Nouvelle fonction `run_sensitivity_analysis` dans `ai_service/historical_replay.py` et artefacts `docs/HISTORICAL_REPLAY_SENSITIVITY.json` + section 10 du rapport.
+- Période commune équitable après la plus grande fenêtre (28) : `2021-11-29`..`2022-01-31`, 512 jours-zone par configuration ; corroboration >=2 et persistance 2/3 inchangés ; défaut 21/3.5 conservé.
+- Résultats réels : jours-zone anormaux de 11 (`w14_t4.0`) à 57 (`w28_t3.0`) ; jours revue requise de 0 à 12 ; défaut `w21_t3.5` = 24 anormaux, 6 signaux régionaux, 5 revue requise. Les 18/19/20 déc. 2021 restent en `REGIONAL_SIGNAL_REQUIRES_REVIEW` dans 6/9 configurations. Accord par paires (36 paires) : Jaccard anormaux 0.10–0.761905 (moy. 0.385897), accord exact global 0.902344–0.990234 (moy. 0.950738). Conclusion : fenêtre de décembre robuste sous le défaut et la plupart des variantes, mais comptages sensibles aux paramètres ; aucune vérité terrain ni métrique clinique.
+
+### 4) Composant Streamlit et vérification navigateur réelle
+- Amélioration uniquement de `demo/historical_replay.py` : terminologie, raw counts + proportion normalisée, garde explicite quand aucune observation valide n'est disponible (plus de `KeyError`/traceback sur dataset invalide), interface `render_historical_replay(dataset_path=None)` inchangée.
+- Lanceur temporaire hors dépôt (`/tmp/opencode/monitus-f02-browser/launcher.py`) + Chromium réel via Playwright (distinct des tests mockés).
+- Observations navigateur réelles : rendu par défaut (source `2nwg-uqyg`, snapshot `2022-12-05`, 8 zones, 568 jours-zone, 5 jours revue requise, wording résidentiel et « not population incidence »), sélection de `Manhattan (ZCTA 10029)` et `2021-12-19` → bandeau `REGIONAL_SIGNAL_REQUIRES_REVIEW` avec 6 zones, comptes bruts visibles, `scrollWidth == clientWidth`, 0 erreur console/page, 0 requête externe, 0 requête Hedera/credential.
+- Cas invalide (dénominateur 0) : message « No valid observations were available for historical replay (no imputation applied). » sans traceback. Cas fichier absent : message d'erreur + indication de régénération hors ligne, sans traceback ni requête externe.
+
+### 5) Tests et préservation
+- Tests ciblés : `python -m unittest tests.test_historical_replay -v` → **25 tests, OK**.
+- Régression complète unique : `PYTHONPATH="$PWD" MONITUS_RUN_REAL_HEDERA_TEST=0 MONITUS_ALLOW_HCS_WRITE=0 .../MONITUS/.venv/bin/python -m unittest discover -s tests -p 'test_*.py'` → **511 tests, OK (skipped=1)** (510 réussis, 0 échec, 0 erreur, 1 skip intentionnel).
+- CSV synthétiques réécrits en fin de ligne par la suite de tests restaurés avant commit ; aucun changement conservé.
+- Preuves Hedera inchangées byte-for-byte : `docs/evidence/hedera-testnet-proof.json` `34910c1377a4290c5ff9c00f9293eac6492f084f48190a680e3bfcb72b74ad23` ; `docs/evidence/hedera-command-center-proof.json` `391eae8008ea3fd5cae0e5c31582c993125d30b32f65c8a9261785f567f35a01`.
+
+### 6) Erreurs corrigées et leçons
+- Erreur de test : `NameError: name 'date' is not defined` corrigé par import `date, timedelta`. Sélecteurs Playwright ajustés (options BaseWeb en `DIV[role=option]`, liste virtualisée avec défilement pour `2021-12-19`).
+- Défaut réel découvert dans le navigateur sur dataset invalide : `KeyError: 'date'` dû à une tentative de tracé sans observations ; corrigé par garde explicite et figure vide protégée, puis revérifié en Chromium.
+- Leçons : séparer strictement prévention de fuite par date d'observation et disponibilité du snapshot ; documenter la méthode réelle de sélection plutôt qu'une justification a posteriori ; valider les cas dégradés dans un vrai navigateur en plus des tests mockés.

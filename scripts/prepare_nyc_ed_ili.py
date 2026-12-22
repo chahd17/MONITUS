@@ -39,7 +39,8 @@ AGENCY = "NYC Department of Health and Mental Hygiene (DOHMH)"
 # Deterministic selection (justified in docs/HISTORICAL_REPLAY_REPORT.md):
 # - latest extraction snapshot to avoid cross-snapshot duplicate counting
 # - winter 2021-2022 respiratory season window with complete per-area coverage
-# - 8 high-volume residential ZCTAs across Bronx/Manhattan/Brooklyn/Queens
+# - 8 high-volume residential ZCTAs manually chosen from a top-20 total_ed_visits
+#   query across Bronx/Manhattan/Brooklyn/Queens (not random/representative)
 SELECTED_EXTRACT_DATE = "2022-12-05T00:00:00.000"
 DATE_START = "2021-11-01T00:00:00.000"
 DATE_END = "2022-01-31T00:00:00.000"
@@ -281,8 +282,16 @@ def main() -> int:
             "date_end": DATE_END[:10],
             "selected_mod_zctas": SELECTED_ZCTAS,
             "borough_by_mod_zcta": BOROUGH_BY_ZCTA,
-            "snapshot_policy": "Use latest available extract_date (2022-12-05) as the single retrospective snapshot; deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
-            "as_of_note": "As-of replay is constrained by observation date (no future leakage). The dataset is historical/static; extract_date is recorded for provenance.",
+            "snapshot_policy": "Retrospective historical replay using fixed extraction snapshot 2022-12-05 (latest available when prepared); deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
+            "area_selection_method": "Actual F01 method: top-20 ZCTAs by sum(total_ed_visits) in the fixed snapshot and 2021-11-01..2022-01-31 window were queried; eight ZCTAs were manually chosen from that list for borough breadth (Bronx/Brooklyn/Manhattan/Queens) and complete 92/92 day coverage. Not random, not population-stratified.",
+            "area_selection_limitations": "Selection bias and non-representativeness: high-volume urban ZCTAs are overrepresented; no Staten Island; no statistical weighting to NYC population or all 178 ZCTAs.",
+            "terminology": {
+                "analysis_type": "Retrospective historical replay on fixed 2022-12-05 extraction snapshot",
+                "geographical_unit": "Residential geographical areas (mod_zcta), never hospitals",
+                "indicator": "ILI/pneumonia visits per 100 emergency department visits (normalized visit proportion, not population incidence)",
+                "signal_meaning": "Statistical signals requiring review, not confirmed outbreaks",
+            },
+            "as_of_note": "Observation-date baselines prevent future-observation leakage. Extraction-snapshot availability (2022-12-05) is separate and does not establish historically available real-time predictions.",
         },
         "query": build_query(),
         "source_mode": source_mode,
@@ -300,9 +309,11 @@ def main() -> int:
         },
         "prepared_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
     }
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    manifest["integrity"]["manifest_sha256"] = sha256_file(manifest_path)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Self-referential hash is computed over the canonical manifest document
+    # excluding the manifest_sha256 field itself, then written once.
+    manifest_bytes = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    manifest["integrity"]["manifest_sha256"] = hashlib.sha256(manifest_bytes).hexdigest()
+    manifest_path.write_bytes((json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
     print(json.dumps({
         "raw": str(raw_path),

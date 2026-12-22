@@ -31,8 +31,16 @@
       "11226": "Brooklyn",
       "11368": "Queens"
     },
-    "snapshot_policy": "Use latest available extract_date (2022-12-05) as the single retrospective snapshot; deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
-    "as_of_note": "As-of replay is constrained by observation date (no future leakage). The dataset is historical/static; extract_date is recorded for provenance."
+    "snapshot_policy": "Retrospective historical replay using fixed extraction snapshot 2022-12-05 (latest available when prepared); deduplicate by (extract_date,date,mod_zcta); reject conflicting duplicates.",
+    "area_selection_method": "Actual F01 method: top-20 ZCTAs by sum(total_ed_visits) in the fixed snapshot and 2021-11-01..2022-01-31 window were queried; eight ZCTAs were manually chosen from that list for borough breadth (Bronx/Brooklyn/Manhattan/Queens) and complete 92/92 day coverage. Not random, not population-stratified.",
+    "area_selection_limitations": "Selection bias and non-representativeness: high-volume urban ZCTAs are overrepresented; no Staten Island; no statistical weighting to NYC population or all 178 ZCTAs.",
+    "terminology": {
+      "analysis_type": "Retrospective historical replay on fixed 2022-12-05 extraction snapshot",
+      "geographical_unit": "Residential geographical areas (mod_zcta), never hospitals",
+      "indicator": "ILI/pneumonia visits per 100 emergency department visits (normalized visit proportion, not population incidence)",
+      "signal_meaning": "Statistical signals requiring review, not confirmed outbreaks"
+    },
+    "as_of_note": "Observation-date baselines prevent future-observation leakage. Extraction-snapshot availability (2022-12-05) is separate and does not establish historically available real-time predictions."
   },
   "query": {
     "$select": "extract_date,date,mod_zcta,total_ed_visits,ili_pne_visits,ili_pne_admissions",
@@ -40,7 +48,7 @@
     "$order": "date ASC, mod_zcta ASC",
     "$limit": "5000"
   },
-  "source_mode": "downloaded_from_api",
+  "source_mode": "existing_raw_file",
   "preparation": {
     "raw_rows": 736,
     "prepared_rows": 736,
@@ -82,7 +90,7 @@
   "integrity": {
     "raw_sha256": "872c7b01f89bdd2e1b9d08a514fe02971779fcb44c9bf434e36763fd7bfb8b2e",
     "prepared_csv_sha256": "d8446399dce2cf1c7c2efd9090bf21eb0ed25bdf1c9e19ae99948cbdaf8be230",
-    "manifest_sha256": "7d2ab25dde3699d127d8e64b746b15fb1d906d78b8549a85adc272bd131a120f"
+    "manifest_sha256": "34fed036230326e1aa0c7bc7033fc1acf652f42e5e9386037a3369c42004b630"
   },
-  "prepared_at_utc": "2026-12-21T23:00:06+00:00"
+  "prepared_at_utc": "2026-12-22T13:19:45+00:00"
 }

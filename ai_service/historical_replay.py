@@ -116,18 +116,19 @@ def prepare_area_observations(rows: List[Dict], rate_scale: float = 100.0) -> Tu
         area_id = f"ZCTA_{zcta}"
         obs = {
             "date": obs_date,
-            "hospital_id": area_id,  # detector field name; represents a residential ZCTA area
+            "hospital_id": area_id,  # engine field name only; represents a residential ZCTA area, not a hospital
             "area_id": area_id,
             "mod_zcta": zcta,
             "city": f"{borough} (ZCTA {zcta})",
             "borough": borough,
             # Detector uses this numeric field for median/MAD scoring.
+            # Full floating-point rate is passed to the detector; no integer rounding or truncation.
             "respiratory_cases": rate,
             # Preserved genuine source values for display/audit.
             "total_ed_visits": total_ed,
             "ili_pne_visits": ili_pne,
             "ili_pne_admissions": ili_adm,
-            "ili_pne_rate_percent": round(rate, 4),
+            "ili_pne_rate_percent": rate,
             "extract_date": str(row.get("extract_date", "")).strip(),
         }
         by_area.setdefault(area_id, []).append(obs)
@@ -175,14 +176,16 @@ def run_replay(
         obs = observations_by_area[area_id]
         results = detector.detect_anomalies_for_hospital(obs)
         # Enrich results with real-world fields while keeping detector-computed scores.
+        # Note: the unchanged engine casts `respiratory_cases` to int for its
+        # `observed_cases` display field. The exact floating-point rate is
+        # exposed separately as `observed_rate_percent` with no truncation.
         by_date = {o["date"]: o for o in obs}
         enriched = []
         for r in results:
             src = by_date.get(r["date"], {})
             enriched.append({
                 **r,
-                # Keep detector's computed anomaly fields; fix observed_cases to be the real rate.
-                "observed_rate_percent": src.get("ili_pne_rate_percent", r["observed_cases"]),
+                "observed_rate_percent": src.get("ili_pne_rate_percent", float(r.get("observed_cases", 0))),
                 "observed_cases_raw_ili_pne": src.get("ili_pne_visits"),
                 "total_ed_visits": src.get("total_ed_visits"),
                 "ili_pne_admissions": src.get("ili_pne_admissions"),
@@ -209,6 +212,13 @@ def run_replay(
         "individual_results": individual_results,
         "regional_reports": regional_reports,
         "assessments": assessments,
+        "methodology": {
+            "analysis_type": "Retrospective historical replay on fixed extraction snapshot 2022-12-05",
+            "geographical_unit": "Residential geographical areas (mod_zcta), never hospitals",
+            "indicator": "ILI/pneumonia visits per 100 emergency department visits (normalized visit proportion, not population incidence)",
+            "signal_meaning": "Statistical signals requiring review, not confirmed outbreaks",
+            "leakage_scope": "Observation-date baseline uses previous window only (no future observation leakage); extraction-snapshot availability is not real-time historical availability",
+        },
     }
 
 
@@ -290,6 +300,141 @@ def summarize_replay(replay: Dict, observations_by_area: Dict[str, List[Dict]], 
         "representative_signals": representative,
         "data_quality_issues": issues,
         "data_quality_issue_count": len(issues),
+    }
+
+
+def check_calendar_consecutiveness(observations_by_area: Dict[str, List[Dict]]) -> Dict:
+    """Report consecutive calendar-day integrity for each area.
+
+    The unchanged detector uses a fixed number of previous *observations* (not
+    calendar days). This helper makes date gaps explicit so that persistence
+    and baseline-window interpretations remain scientifically honest.
+    """
+    gaps = []
+    for area_id, obs in sorted(observations_by_area.items()):
+        dates = [r["date"] for r in obs]
+        for prev, curr in zip(dates, dates[1:]):
+            d_prev = date.fromisoformat(prev)
+            d_curr = date.fromisoformat(curr)
+            delta = (d_curr - d_prev).days
+            if delta != 1:
+                gaps.append({
+                    "area_id": area_id,
+                    "mod_zcta": obs[0].get("mod_zcta"),
+                    "from_date": prev,
+                    "to_date": curr,
+                    "missing_calendar_days": delta - 1,
+                })
+    return {"consecutive": len(gaps) == 0, "gap_count": len(gaps), "gaps": gaps}
+
+
+def run_sensitivity_analysis(
+    dataset_path: Path = DEFAULT_DATASET_PATH,
+    manifest_path: Path = DEFAULT_MANIFEST_PATH,
+    windows: Tuple[int, ...] = (14, 21, 28),
+    thresholds: Tuple[float, ...] = (3.0, 3.5, 4.0),
+) -> Dict:
+    """Offline bounded sensitivity analysis across baseline windows/thresholds.
+
+    Corroboration (>=2 areas) and persistence (2 of 3 days) stay unchanged.
+    A common eligible evaluation period is used for fair comparisons:
+    the date range after the largest baseline window (28 days) across all areas.
+    """
+    rows = load_prepared_rows(dataset_path)
+    observations_by_area, issues = prepare_area_observations(rows)
+    if issues:
+        raise ValueError(f"Prepared dataset contains data quality issues: {issues}")
+    calendar = check_calendar_consecutiveness(observations_by_area)
+    if not calendar["consecutive"]:
+        raise ValueError(f"Expected consecutive calendar days for sensitivity analysis: {calendar}")
+
+    all_dates = sorted({o["date"] for obs in observations_by_area.values() for o in obs})
+    max_window = max(windows)
+    common_start = all_dates[max_window]
+    common_end = all_dates[-1]
+    representative_dates = ("2021-12-18", "2021-12-19", "2021-12-20")
+
+    configs = []
+    for window in windows:
+        for threshold in thresholds:
+            cfg = ReplayConfig(window_size=window, threshold=threshold)
+            replay = run_replay(observations_by_area, config=cfg)
+            individual = replay["individual_results"]
+            assessments = replay["assessments"]
+            # Common eligible evaluation period for all configurations
+            eligible_rows = [
+                r for area_rows in individual.values() for r in area_rows
+                if common_start <= r["date"] <= common_end
+            ]
+            eligible_assessments = [
+                a for a in assessments if common_start <= a["date"] <= common_end
+            ]
+            anomaly_rows = [r for r in eligible_rows if r.get("anomaly_flag")]
+            regional_days = [
+                a for a in eligible_assessments
+                if a.get("status") in {"REGIONAL_SIGNAL_REQUIRES_REVIEW", "REGIONAL_SIGNAL_UNCONFIRMED"}
+            ]
+            review_days = [
+                a for a in eligible_assessments if a.get("status") == "REGIONAL_SIGNAL_REQUIRES_REVIEW"
+            ]
+            rep_details = {}
+            for d in representative_dates:
+                a = next((x for x in eligible_assessments if x["date"] == d), None)
+                rep_details[d] = {
+                    "status": a.get("status") if a else None,
+                    "supporting_areas": a.get("num_supporting_sites", 0) if a else 0,
+                    "review_required": bool(a and a.get("status") == "REGIONAL_SIGNAL_REQUIRES_REVIEW"),
+                    "regional_signal": bool(a and a.get("status") in {"REGIONAL_SIGNAL_REQUIRES_REVIEW", "REGIONAL_SIGNAL_UNCONFIRMED"}),
+                }
+            configs.append({
+                "window_size": window,
+                "threshold": threshold,
+                "eligible_area_days": len(eligible_rows),
+                "anomaly_area_days": len(anomaly_rows),
+                "anomaly_proportion": round(len(anomaly_rows) / len(eligible_rows), 6) if eligible_rows else 0.0,
+                "regional_signal_days": len(regional_days),
+                "review_required_days": len(review_days),
+                "representative_dec_18_20": rep_details,
+                "all_three_representative_days_review_required": all(
+                    rep_details[d]["review_required"] for d in representative_dates
+                ),
+                "review_dates": [a["date"] for a in review_days],
+                "anomaly_area_day_keys": sorted(
+                    (r["date"], r.get("mod_zcta") or r.get("hospital_id"))
+                    for r in anomaly_rows
+                ),
+            })
+
+    # Pairwise agreement on eligible area-day anomaly flags (Jaccard + exact agreement)
+    pairwise = []
+    universe_keys = sorted({
+        (o["date"], o.get("mod_zcta")) for obs in observations_by_area.values() for o in obs
+        if common_start <= o["date"] <= common_end
+    })
+    for i, ca in enumerate(configs):
+        for cb in configs[i + 1:]:
+            sa = set(ca["anomaly_area_day_keys"])
+            sb = set(cb["anomaly_area_day_keys"])
+            inter = len(sa & sb)
+            union = len(sa | sb)
+            union_all = len(universe_keys)
+            agree = union_all - len(sa ^ sb)
+            pairwise.append({
+                "a": f"w{ca['window_size']}_t{ca['threshold']}",
+                "b": f"w{cb['window_size']}_t{cb['threshold']}",
+                "jaccard_anomaly_area_days": round(inter / union, 6) if union else 1.0,
+                "agreement_all_area_days": round(agree / union_all, 6) if union_all else 1.0,
+            })
+
+    return {
+        "analysis_type": "Offline descriptive sensitivity analysis; not outbreak ground truth",
+        "common_evaluation_period": {"start": common_start, "end": common_end, "dates": len(set(all_dates) - set(all_dates[:max_window]))},
+        "areas": sorted(observations_by_area.keys()),
+        "calendar_consecutiveness": calendar,
+        "unchanged_settings": {"min_supporting_areas": 2, "persistence_days": 2, "persistence_window": 3},
+        "default_configuration": {"window_size": 21, "threshold": 3.5},
+        "configurations": configs,
+        "pairwise_agreement": pairwise,
     }
 
 
