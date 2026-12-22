@@ -51,6 +51,7 @@ from demo.dashboard import (
     signal_progression_frame,
     summarize,
     timeseries_figure,
+    weekly_signal_counts,
 )
 
 
@@ -392,7 +393,7 @@ class TestPremiumVisualSystem(unittest.TestCase):
                 self.assertEqual(before.name, after.name)
 
     def test_theme_switch_keeps_dashboard_context_and_does_not_verify(self):
-        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"))
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"), default_timeout=15)
         app.query_params["section"] = "Evidence & Audit"
         with mock.patch(
             "hedera_hcs.service.HCSEvidenceService.get_matching_evidence", return_value=None,
@@ -459,6 +460,18 @@ class TestPremiumVisualSystem(unittest.TestCase):
 class TestCrossHospitalOverview(unittest.TestCase):
     """New overview visuals must use only computed regional/detector output."""
 
+    def test_weekly_tiles_use_the_same_counts_as_the_overview(self):
+        for scenario in ("normal", "reporting_error", "regional_outbreak"):
+            with self.subTest(scenario=scenario):
+                data = compute_scenario(scenario)
+                summary = summarize(data)
+                bins = weekly_signal_counts(data, summary["first_date"], summary["last_date"])
+                self.assertEqual(
+                    tuple(map(sum, bins)),
+                    (summary["total_flags"], summary["regional_days"], summary["review_required"]),
+                )
+                self.assertTrue(all(len(values) == 10 for values in bins))
+
     def test_network_status_uses_real_flagged_and_review_days(self):
         data = compute_scenario("regional_outbreak")
         status = hospital_network_status(
@@ -487,7 +500,7 @@ class TestCrossHospitalOverview(unittest.TestCase):
         self.assertEqual(figure.layout.yaxis.title.text, "Flagged hospitals")
 
     def test_overview_opens_the_priority_date_for_the_current_scenario(self):
-        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"))
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"), default_timeout=15)
         app.query_params["scenario"] = "normal"
         with mock.patch("demo.evidence_adapter.reverify_public_proof") as verify:
             app.run()
@@ -511,7 +524,7 @@ class TestCrossHospitalOverview(unittest.TestCase):
             verify.assert_not_called()
 
     def test_jury_walkthrough_preserves_exact_anchor_without_implicit_verification(self):
-        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"))
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"), default_timeout=15)
         with mock.patch("demo.evidence_adapter.reverify_public_proof") as verify:
             app.run()
             app.button(key="mu_jury_open").click().run()

@@ -15,8 +15,29 @@ WHITE = "#FFFFFF"
 GRAY = "#374151"
 
 DEFAULT_THEME = "Dark"
+ICONS = {
+    "pulse": '<path d="M2 12h5l3-7 4 14 3-7h5"/>',
+    "hospital": '<path d="M3 21V7h5V3h8v4h5v14H3Zm6 0v-5h6v5M9 10h6m-3-3v6"/>',
+    "network": '<circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="m10.5 8-4 8m7-8 4 8M8 19h8"/>',
+    "calendar": '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 10h18m-13 6 2 2 5-5"/>',
+    "shield": '<path d="m12 2 8 3v6c0 4.5-3 8-8 11-5-3-8-6.5-8-11V5l8-3Zm-4 10 3 3 5-6"/>',
+}
+
+
+def icon(name: str) -> str:
+    return (
+        '<span class="mu-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
+        'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+        f"{ICONS[name]}</svg></span>"
+    )
+
+
 THEMES = {
     "Dark": {
+        "chrome": "#101F36",
+        "panel": "#132B46",
+        "ambient": "rgba(0,155,196,.17)",
+        "panel-accent": "rgba(0,229,255,.10)",
         "background": DEEP,
         "surface": DEEP,
         "secondary": GRAY,
@@ -35,6 +56,10 @@ THEMES = {
         "positive": GREEN,
     },
     "Light": {
+        "chrome": "#EAF2FA",
+        "panel": "#F1F7FB",
+        "ambient": "rgba(0,76,135,.17)",
+        "panel-accent": "rgba(0,155,196,.12)",
         "background": WHITE,
         "surface": WHITE,
         "secondary": MEDICAL,

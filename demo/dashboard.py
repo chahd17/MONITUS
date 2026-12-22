@@ -35,7 +35,7 @@ from ai_service.anomaly_detector import AnomalyDetector
 from ai_service.regional_detector import RegionalDetector
 from ai_service.alert_verifier import AlertVerifier
 from demo.theme import (
-    DEFAULT_THEME, GREEN, HEDERA, THEMES, local_image_data_uri, stylesheet,
+    DEFAULT_THEME, GREEN, HEDERA, THEMES, icon, local_image_data_uri, stylesheet,
 )
 from hedera_hcs.query import EvidenceQuery, build_evidence_query
 from demo.evidence_adapter import (
@@ -91,11 +91,11 @@ SECTIONS = (
 )
 
 SECTION_CONTEXT = {
-    "Overview": ("Surveillance intelligence", "Respiratory signals across the synthetic hospital network"),
-    "Hospital Network": ("Site monitoring", "Compare local observations and shared flagged dates"),
-    "Incident Center": ("Signal investigation", "Trace the checks behind a selected assessment"),
-    "Evidence & Audit": ("Hedera testnet · Read-only", "Inspect an exact assessment and its integrity evidence"),
-    "Response Coordination": ("Human-led simulation", "Review the selected signal before any human decision"),
+    "Overview": "Surveillance intelligence",
+    "Hospital Network": "Site monitoring",
+    "Incident Center": "Signal investigation",
+    "Evidence & Audit": "Hedera testnet · Read-only",
+    "Response Coordination": "Human-led simulation",
 }
 
 JURY_STOPS = (
@@ -774,7 +774,9 @@ def timeseries_figure(
             y=frame["observed_cases"],
             mode="lines",
             name="Observed",
-            line={"color": colors["observed"], "width": 3},
+            line={"color": colors["observed"], "width": 2.7},
+            fill="tozeroy",
+            fillcolor=colors["panel-accent"],
             hovertemplate="%{x|%d %b %Y}<br>Observed cases: %{y}<extra></extra>",
         )
     )
@@ -887,7 +889,8 @@ def signal_progression_figure(reports: List[Dict], *, mode: str = DEFAULT_THEME)
         line={"color": colors["baseline"], "dash": "dash", "width": 1.5},
     )
     fig.update_layout(
-        **chart_layout(245, mode),
+        **chart_layout(265, mode),
+        barcornerradius=4,
         title={
             "text": "Same-day corroboration",
             "x": 0.04,
@@ -945,14 +948,16 @@ def robust_score_figure(frame: pd.DataFrame, city: str, mode: str) -> go.Figure:
 
 
 def network_figure(
-    individual: Dict[str, List[Dict]], assessments: List[Dict], *, mode: str = DEFAULT_THEME
+    individual: Dict[str, List[Dict]], assessments: List[Dict], *,
+    mode: str = DEFAULT_THEME, compact: bool = False,
 ) -> go.Figure:
     """Topology of the three real hospital IDs and their shared flagged dates."""
     colors = THEMES[mode]
     fig = go.Figure()
+    height = 176 if compact else 260
     if not individual:
         fig.update_layout(
-            **chart_layout(240, mode),
+            **chart_layout(height, mode),
             xaxis={"visible": False},
             yaxis={"visible": False},
             annotations=[
@@ -979,7 +984,7 @@ def network_figure(
                 x=[x0, x1, None],
                 y=[y0, y1, None],
                 mode="lines",
-                line={"color": colors["observed"], "width": 2, "dash": "dot"},
+                line={"color": colors["observed"], "width": min(5, 1.5 + len(shared) * .25)},
                 hoverinfo="skip",
                 showlegend=False,
             )
@@ -1032,10 +1037,10 @@ def network_figure(
             y=ys,
             mode="markers+text",
             marker={
-                "size": 20,
+                "size": 23,
                 "color": node_colors,
                 "symbol": symbols,
-                "line": {"color": colors["surface"], "width": 2},
+                "line": {"color": colors["surface"], "width": 3},
             },
             text=labels,
             textposition="top center",
@@ -1046,7 +1051,7 @@ def network_figure(
         )
     )
     fig.update_layout(
-        **chart_layout(240, mode),
+        **chart_layout(height, mode),
         title={
             "text": "Shared flagged dates · synthetic sites",
             "x": 0.04,
@@ -1064,6 +1069,8 @@ def network_figure(
             "range": [-0.1, 1.25],
         },
     )
+    if compact:
+        fig.update_layout(title_text="", margin={"l": 20, "r": 20, "t": 10, "b": 8})
     return fig
 
 
@@ -1241,13 +1248,9 @@ def render_jury_walkthrough() -> None:
                 request_navigation(section, assessment_date, scenario=scenario)
 
 
-def render_sidebar() -> Tuple[str, str]:
-    """Compact navigation plus scenario selection.
+def render_sidebar() -> str:
+    """Render navigation; keep query defaults and cross-page session state."""
 
-    Query parameters (``section`` and ``scenario``) only preselect known
-    options; all widgets remain user-controlled afterwards. They make exact
-    viewport QA possible without changing detection or evidence behaviour.
-    """
     params = st.query_params
     section_default = option_from_query(
         params.get("section"), SECTIONS, SECTIONS[0]
@@ -1267,63 +1270,124 @@ def render_sidebar() -> Tuple[str, str]:
         '<div class="mu-sidebar-brand">'
         f'<div class="mu-brand-mark">{mark_html}</div>'
         '<div><div class="mu-brand-name">MONITUS</div>'
-        '<div class="mu-brand-sub">Surveillance Command</div></div></div>',
+        '<div class="mu-brand-sub">Surveillance intelligence</div></div></div>',
         unsafe_allow_html=True,
     )
-    scenario = st.sidebar.selectbox(
-        "Scenario",
-        list(SCENARIOS),
-        format_func=lambda key: SCENARIOS[key][0],
-        key="mu_scenario",
-    )
-    st.sidebar.caption(SCENARIOS[scenario][1])
     section = st.sidebar.radio("Workspace", SECTIONS, key="mu_section")
-    st.sidebar.radio(
-        "Appearance", tuple(THEMES), index=tuple(THEMES).index(DEFAULT_THEME),
-        horizontal=True, key="mu_theme",
-    )
     render_jury_walkthrough()
-    return section, scenario
+    st.sidebar.markdown(
+        '<div class="mu-rail-note"><strong>Research prototype</strong>'
+        '<span>Statistical signals for human review</span></div>', unsafe_allow_html=True,
+    )
+    return section
 
 
-def render_header(section: str, scenario: str, summary: Dict) -> None:
-    """Keep a single page title and visible data context across sections."""
+def render_workspace(section: str) -> Tuple[str, str, Dict, Dict]:
+    """Keep scenario and theme next to the title and its evaluated period."""
+    with st.container(key="mu_workspace"):
+        title_col, scenario_col, theme_col = st.columns([2.35, 1.23, .82], vertical_alignment="center")
+        with title_col:
+            heading = st.empty()
+        with scenario_col:
+            scenario = st.selectbox(
+                "Scenario", list(SCENARIOS),
+                format_func=lambda key: SCENARIOS[key][0], key="mu_scenario",
+            )
+        with theme_col:
+            mode = st.radio(
+                "Appearance", tuple(THEMES), horizontal=True,
+                index=tuple(THEMES).index(DEFAULT_THEME), key="mu_theme",
+            )
+    data = load_scenario(scenario)
+    summary = summarize(data)
     period = ""
     if summary["first_date"] and summary["last_date"]:
         start = date.fromisoformat(summary["first_date"])
         end = date.fromisoformat(summary["last_date"])
-        period = f'<span><small>Evaluated period</small>{start:%d %b} – {end:%d %b %Y}</span>'
-    context, description = SECTION_CONTEXT[section]
-    st.markdown(
+        period = f'<span title="Evaluated period">{start:%d %b} – {end:%d %b %Y}</span>'
+    heading.markdown(
         '<header class="mu-page-header">'
-        '<div class="mu-page-title">'
-        f'<p class="mu-eyebrow">{html.escape(context)}</p>'
-        f"<h1>{html.escape(section)}</h1><p>{html.escape(description)}</p></div>"
-        '<div class="mu-page-context">'
-        f'<span><small>Scenario</small><strong>{html.escape(SCENARIOS[scenario][0])}</strong></span>'
-        '<span class="mu-data-disclosure">Synthetic data · No patient data</span>'
+        f'<p class="mu-eyebrow">{SECTION_CONTEXT[section]}</p>'
+        f"<h1>{html.escape(section)}</h1>"
+        '<div class="mu-page-context"><span>Synthetic data · No patient data</span>'
         f"{period}</div></header>",
+        unsafe_allow_html=True,
+    )
+    return scenario, mode, data, summary
+
+
+def weekly_signal_counts(data: Dict, first_date: str, last_date: str) -> Tuple[List[int], List[int], List[int]]:
+    """Sum detector output into seven-day bins starting on the first evaluated date."""
+    start = date.fromisoformat(first_date)
+    size = (date.fromisoformat(last_date) - start).days // 7 + 1
+    local, regional, review = ([0] * size for _ in range(3))
+    for report in data["regional_reports"]:
+        index = (date.fromisoformat(report["date"]) - start).days // 7
+        local[index] += report["num_supporting_sites"]
+        regional[index] += int(report["regional_signal"])
+    for assessment in data["assessments"]:
+        if assessment["status"] == "REGIONAL_SIGNAL_REQUIRES_REVIEW":
+            index = (date.fromisoformat(assessment["date"]) - start).days // 7
+            review[index] += 1
+    return local, regional, review
+
+
+def mini_bars(values: List[int], label: str) -> str:
+    if not values:
+        return ""
+    scale = max(1, max(values))
+    step = 100 / len(values)
+    bars = []
+    for index, value in enumerate(values):
+        height = 20 * value / scale
+        bars.append(
+            f'<rect x="{index * step:.2f}" y="{22 - height:.2f}" width="{step * .65:.2f}" '
+            f'height="{height:.2f}" rx="1"/>'
+        )
+    title = html.escape(f"{label} per seven-day bin: {', '.join(map(str, values))}")
+    return (
+        f'<svg class="mu-microchart" viewBox="0 0 100 24" role="img" aria-label="{title}">'
+        f'<title>{title}</title><path d="M0 22h100"/>{"".join(bars)}</svg>'
+    )
+
+
+def render_metrics(
+    metrics: List[Tuple[str, object, str]], *,
+    trends: Optional[List[List[int]]] = None, attention: int = 0,
+) -> None:
+    icons = ("hospital", "pulse", "network", "calendar")
+    items = []
+    for index, (label, value, detail) in enumerate(metrics):
+        highlight = " attention" if attention and index == len(metrics) - 1 else ""
+        chart = mini_bars(trends[index], label) if trends else ""
+        chart = f'<dd class="mu-stat-detail mu-stat-trend">{chart}</dd>' if chart else ""
+        items.append(
+            f'<div class="mu-stat{highlight}">'
+            f'<dt>{icon(icons[index])}{html.escape(label)}</dt>'
+            f'<dd>{html.escape(str(value))}</dd>{chart}'
+            f'<dd class="mu-stat-detail">{html.escape(detail)}</dd></div>'
+        )
+    st.markdown(f'<dl class="mu-stats">{"".join(items)}</dl>', unsafe_allow_html=True)
+
+
+def panel_heading(title: str, glyph: str, description: str = "") -> None:
+    detail = f"<p>{html.escape(description)}</p>" if description else ""
+    st.markdown(
+        '<header class="mu-panel-heading">'
+        f'{icon(glyph)}<div><h2>{html.escape(title)}</h2>{detail}</div></header>',
         unsafe_allow_html=True,
     )
 
 
-def render_metrics(metrics: List[Tuple[str, object, str]], *, attention: int = 0) -> None:
-    items = "".join(
-        f'<div class="mu-stat{" attention" if attention and index == len(metrics) - 1 else ""}">'
-        f"<dt>{html.escape(label)}</dt><dd>{html.escape(str(value))}</dd>"
-        f'<dd class="mu-stat-detail">{html.escape(detail)}</dd></div>'
-        for index, (label, value, detail) in enumerate(metrics)
-    )
-    st.markdown(f'<dl class="mu-stats">{items}</dl>', unsafe_allow_html=True)
+def render_embedded_plot(figure: go.Figure) -> None:
+    figure.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(figure, width="stretch", theme=None, config={"displayModeBar": False})
 
 
 def render_priority_assessment(data: Dict, priority: Optional[Dict]) -> None:
     if priority is None:
-        st.markdown(
-            '<div class="mu-priority ok"><h2>No active signal</h2>'
-            "<p>No local anomalies or regional signals were flagged in this scenario.</p></div>",
-            unsafe_allow_html=True,
-        )
+        with st.container(key="mu_priority"):
+            panel_heading("No active signal", "pulse", "No local anomalies or regional signals were flagged in the evaluated observations.")
         return
 
     assessment_date = priority["date"]
@@ -1340,14 +1404,17 @@ def render_priority_assessment(data: Dict, priority: Optional[Dict]) -> None:
     with st.container(key="mu_priority"):
         st.markdown(
             f'<div class="mu-priority {tone}">'
-            f'<p class="mu-eyebrow">Priority assessment · <time datetime="{html.escape(assessment_date)}">'
-            f"{date.fromisoformat(assessment_date):%d %b %Y}</time></p>"
-            f"<h2>{html.escape(label)} <span>· {html.escape(names)}</span></h2>"
-            f'<p><strong>Same-day corroboration: {quorum.lower()}</strong> · '
-            f'{priority["num_supporting_sites"]}/{investigation["quorum_required"]} required sites</p>'
-            f'<p><strong>Persistence: {persistence.lower()}</strong> · '
-            f'{len(investigation["persistence_dates"])}/{investigation["persistence_required"]} '
-            f'required signal days over {investigation["persistence_window"]} days</p>'
+            '<div class="mu-priority-band">'
+            f'{icon("pulse")}<div><p class="mu-eyebrow">Priority assessment</p>'
+            f'<h2>{html.escape(label)}</h2></div>'
+            f'<time datetime="{html.escape(assessment_date)}">{date.fromisoformat(assessment_date):%d %b}</time></div>'
+            f'<p class="mu-priority-sites">{html.escape(names)}</p>'
+            '<dl class="mu-priority-checks">'
+            f'<div><dt>Same-day corroboration: {quorum.lower()}</dt>'
+            f'<dd>{priority["num_supporting_sites"]}/{investigation["quorum_required"]}</dd><dd>Required sites</dd></div>'
+            f'<div><dt>Persistence: {persistence.lower()}</dt>'
+            f'<dd>{len(investigation["persistence_dates"])}/{investigation["persistence_required"]}</dd>'
+            f'<dd>Regional days in {investigation["persistence_window"]} days</dd></div></dl>'
             f"<p>{html.escape(next_step)}</p></div>",
             unsafe_allow_html=True,
         )
@@ -1358,9 +1425,9 @@ def render_priority_assessment(data: Dict, priority: Optional[Dict]) -> None:
 def render_site_status(status: Dict[str, Dict[str, object]]) -> None:
     rows = "".join(
         '<li>'
-        f'<strong>{HOSPITALS[hid]}</strong>'
-        f'<span class="mu-status {info["tone"]}">{html.escape(str(info["label"]))}</span>'
-        f'<span>{info["flags"]} flagged days · {info["review_days"]} review dates supported</span>'
+        f'{icon("hospital")}<div><strong>{HOSPITALS[hid]}</strong>'
+        f'<span class="mu-status {info["tone"]}">{html.escape(str(info["label"]))}</span></div>'
+        f'<span>{info["flags"]} flagged · {info["review_days"]} review dates</span>'
         "</li>"
         for hid, info in status.items()
     )
@@ -1374,68 +1441,71 @@ def render_scenario_comparison(data: Dict) -> None:
 
     comparison_rows = ""
     for row in scenario_comparison(load_comparison_scenario):
+        current = row["scenario"] == data["scenario"]
         label = html.escape(row["label"])
-        if row["scenario"] == data["scenario"]:
-            label += ' <span class="mu-current">· Selected</span>'
         if row["available"]:
             detail = (
-                f'{row["flagged_site_days"]} anomalous hospital-days · '
-                f'{row["regional_signal_days"]} regional-signal days · '
-                f'{row["review_required"]} review-required dates · '
-                f'{row["unconfirmed"]} unconfirmed · {row["isolated"]} isolated'
+                '<dl class="mu-compare-stats">'
+                f'<div><dt>Flagged hospital-days</dt><dd>{row["flagged_site_days"]}</dd></div>'
+                f'<div><dt>Regional days</dt><dd>{row["regional_signal_days"]}</dd></div>'
+                f'<div><dt>Review dates</dt><dd>{row["review_required"]}</dd></div></dl>'
+                f'<p>{row["unconfirmed"]} unconfirmed · {row["isolated"]} isolated</p>'
             )
         else:
-            detail = "Scenario data unavailable."
+            detail = "<p>Scenario data unavailable.</p>"
         if row["representative_date"]:
             names = ", ".join(HOSPITALS.get(hid, hid) for hid in row["representative_hospitals"])
-            detail += f' · Example: {row["representative_date"]} ({names})'
+            detail += f'<p>Example: {row["representative_date"]} · {html.escape(names)}</p>'
         comparison_rows += (
-            f'<li><strong>{label}</strong><span>{html.escape(row["headline"])}</span>'
-            f"<span>{html.escape(detail)}</span></li>"
+            f'<li class="{"current" if current else ""}"><strong>{label}'
+            f'{" · Selected" if current else ""}</strong><span>{html.escape(row["headline"])}</span>{detail}</li>'
         )
     st.markdown(
-        '<h2 class="mu-section">Scenario comparison</h2>'
-        f'<ul class="mu-summary-list mu-comparison">{comparison_rows}</ul>',
+        f'<ul class="mu-comparison">{comparison_rows}</ul>',
         unsafe_allow_html=True,
     )
 
 
 def render_overview(data: Dict, summary: Dict, mode: str = DEFAULT_THEME) -> None:
-    """Lead with the surveillance result and a path to the matching incident."""
-    render_metrics([
-        ("Monitored hospitals", summary["sites"], "Synthetic sites"),
-        ("Anomalous hospital-days", summary["total_flags"], "One flag per site and day"),
-        ("Regional signal days", summary["regional_days"], f"≥ {MIN_SUPPORTING_HOSPITALS} sites on the same day"),
-        ("Dates requiring review", summary["review_required"], "Corroborated and persistent"),
-    ], attention=summary["review_required"])
+    """Compose the priority, measured activity and network as one workspace."""
     reports = data.get("regional_reports", [])
     individual = data.get("individual", {})
     assessments = data.get("assessments", [])
+    trends = None
+    if summary["first_date"] and summary["last_date"]:
+        trends = [[], *weekly_signal_counts(data, summary["first_date"], summary["last_date"])]
     with st.container(key="mu_intelligence"):
-        priority, activity = st.columns([1, 1.45])
+        priority, network = st.columns([1.23, 1])
         with priority:
             render_priority_assessment(data, summary["priority"])
+            render_metrics(
+                [
+                    ("Monitored hospitals", summary["sites"], "Synthetic sites"),
+                    ("Anomalous hospital-days", summary["total_flags"], "Weekly totals"),
+                    ("Regional signal days", summary["regional_days"], "Weekly totals"),
+                    ("Dates requiring review", summary["review_required"], "Weekly totals"),
+                ], trends=trends, attention=summary["review_required"],
+            )
+        with network:
+            with st.container(key="mu_network_panel"):
+                panel_heading("Cross-hospital footprint", "network", "Shared flagged dates across synthetic sites")
+                render_embedded_plot(network_figure(individual, assessments, mode=mode, compact=True))
+                render_site_status(hospital_network_status(individual, assessments))
+                network_caption()
+    with st.container(key="mu_activity_comparison"):
+        activity, comparisons = st.columns([1.23, 1])
         with activity:
-            st.plotly_chart(
-                signal_progression_figure(reports, mode=mode),
-                width="stretch", theme=None, config={"displayModeBar": False},
-            )
-            st.caption(
-                f"A regional signal needs {MIN_SUPPORTING_HOSPITALS} flagged hospitals on the same day "
-                "(dashed line). Bars show dates with at least one flag."
-            )
-    st.markdown('<h2 class="mu-section">Network posture</h2>', unsafe_allow_html=True)
-    with st.container(key="mu_network_charts"):
-        shared, sites = st.columns([1, 1.2])
-        with shared:
-            st.plotly_chart(
-                network_figure(individual, assessments, mode=mode),
-                width="stretch", theme=None, config={"displayModeBar": False},
-            )
-            network_caption()
-        with sites:
-            render_site_status(hospital_network_status(individual, assessments))
-    render_scenario_comparison(data)
+            with st.container(key="mu_activity_panel"):
+                panel_heading("Regional activity", "pulse", "Same-day pattern across flagged sites")
+                render_embedded_plot(signal_progression_figure(reports, mode=mode))
+                st.caption(
+                    f"The dashed line marks the {MIN_SUPPORTING_HOSPITALS}-site criterion. "
+                    "Bars show dates with at least one flag."
+                )
+        with comparisons:
+            with st.container(key="mu_scenarios_panel"):
+                panel_heading("Scenario comparison", "calendar")
+                render_scenario_comparison(data)
     if summary["warnings"]:
         st.caption(f'{summary["warnings"]} data-quality notes are available on the relevant incident assessments.')
     st.caption(f"{evidence_readiness_label()}. Integrity checks are separate from surveillance assessment.")
@@ -1470,49 +1540,44 @@ def render_hospital_network(data: Dict, mode: str = DEFAULT_THEME) -> None:
     city = HOSPITALS[hospital_id]
     frame = hospital_frame(individual, hospital_id)
     site = status[hospital_id]
-    st.markdown(
-        f'<p class="mu-site-context"><strong>{city} · {hospital_id}</strong> · '
-        f'<span class="mu-status {site["tone"]}">{site["label"]}</span>'
-        f' · {site["review_days"]} review-required dates supported</p>',
-        unsafe_allow_html=True,
-    )
-    render_metrics([
-        ("Evaluated days", len(frame), "Days with enough history"),
-        ("Flagged days", site["flags"], "Local anomalies"),
-        ("Highest robust score", _format_number(frame["anomaly_score"].max() if not frame.empty else None), "Dimensionless score"),
-    ])
-    with st.container(key="mu_hospital_controls"):
-        selector, toggle = st.columns([2.3, 1], vertical_alignment="bottom")
-        with selector:
+    with st.container(key="mu_hospital_body"):
+        trace_col, profile_col = st.columns([2.15, 1])
+        with trace_col, st.container(key="mu_trace_panel"):
+            panel_heading("Site analysis", "pulse")
             chart = st.radio(
                 "Analysis view", ("Case counts", "Robust scores", "Shared dates"),
-                horizontal=True, key="mu_hospital_chart",
+                horizontal=True, key="mu_hospital_chart", label_visibility="collapsed",
             )
-        with toggle:
             show_baseline = st.checkbox("Show rolling median", value=True, disabled=chart != "Case counts")
-    if chart == "Shared dates":
-        figure = network_figure(individual, assessments, mode=mode)
-    elif chart == "Robust scores":
-        figure = robust_score_figure(frame, city, mode)
-    else:
-        figure = timeseries_figure(frame, hospital_id, city, show_baseline, mode=mode)
-    st.plotly_chart(figure, width="stretch", theme=None, config={"displayModeBar": False})
-    if chart == "Shared dates":
-        network_caption()
-    elif chart == "Robust scores":
-        st.caption(f"The dashed line marks the threshold, > {ANOMALY_THRESHOLD}. Diamonds mark the detector's actual flags.")
-    else:
-        st.caption(
-            f"Reference: median of the previous {WINDOW_SIZE} days. Diamonds mark observations "
-            f"with a robust score above {ANOMALY_THRESHOLD}. The score is dimensionless; "
-            "the chart axis shows respiratory cases per day."
-        )
+            if chart == "Shared dates":
+                render_embedded_plot(network_figure(individual, assessments, mode=mode))
+                network_caption()
+            elif chart == "Robust scores":
+                render_embedded_plot(robust_score_figure(frame, city, mode))
+                st.caption(f"Dashed line: flag threshold > {ANOMALY_THRESHOLD}. Diamonds mark flagged scores.")
+            else:
+                render_embedded_plot(timeseries_figure(frame, hospital_id, city, show_baseline, mode=mode))
+                st.caption(
+                    f"Reference: median of the previous {WINDOW_SIZE} days. Diamonds mark flagged "
+                    f"observations. The flag threshold is a unitless score > {ANOMALY_THRESHOLD}."
+                )
+        with profile_col, st.container(key="mu_site_profile"):
+            panel_heading(city, "hospital", hospital_id)
+            st.markdown(
+                f'<p class="mu-site-context"><strong>{city}</strong> · '
+                f'<span class="mu-status {site["tone"]}">{site["label"]}</span>'
+                f' · {site["review_days"]} review-required dates supported</p>',
+                unsafe_allow_html=True,
+            )
+            scores = _format_number(frame["anomaly_score"].max() if not frame.empty else None)
+            render_metrics([
+                ("Evaluated days", len(frame), "Days with enough history"),
+                ("Flagged days", site["flags"], "Local anomalies"),
+                ("Highest robust score", scores, "Dimensionless"),
+            ])
 
     flagged = frame[frame["anomaly_flag"]] if not frame.empty else frame
-    st.markdown(
-        '<h2 class="mu-section">Flagged observations</h2>',
-        unsafe_allow_html=True,
-    )
+    panel_heading("Flagged observations", "calendar", "Observed cases, rolling reference and robust score")
     if frame.empty:
         st.info("No observations were evaluated at this site.")
     elif flagged.empty:
@@ -1581,12 +1646,15 @@ def render_score_comparison(hospitals: List[Dict]) -> None:
         role = "Contributing" if site["contributing"] else "Not contributing"
         tone = "critical" if site["contributing"] else "info"
         items.append(
-            f'<li><strong>{html.escape(site["city"])}</strong>'
-            f'<span class="mu-score-track {tone}" style="--threshold:{threshold:.2f}%;--position:{position:.2f}%" aria-hidden="true"></span>'
-            f'<span class="mu-mono">{_format_number(score)}</span><span>{role}</span></li>'
+            f'<li><div class="mu-score-site">{icon("hospital")}<div><strong>{html.escape(site["city"])}</strong>'
+            f'<small>{role}</small></div></div>'
+            f'<dl class="mu-observation"><div><dt>Observed</dt><dd>{_format_number(site["observed_cases"], 0)}</dd></div>'
+            f'<div><dt>Median</dt><dd>{_format_number(site["baseline_median"], 1)}</dd></div></dl>'
+            f'<div class="mu-score-value"><strong class="mu-mono">{_format_number(score)}</strong>'
+            f'<small>Robust score</small><span class="mu-score-track {tone}" '
+            f'style="--threshold:{threshold:.2f}%;--position:{position:.2f}%" aria-hidden="true"></span></div></li>'
         )
     st.markdown(
-        '<h2 class="mu-section">Compare hospital scores</h2>'
         f'<ul class="mu-score-list">{"".join(items)}</ul>',
         unsafe_allow_html=True,
     )
@@ -1636,27 +1704,29 @@ def render_incident_center(data: Dict, scenario: str, mode: str = DEFAULT_THEME)
     persistence = "Met" if investigation["persistence_met"] else "Not met"
     persistence_dates = ", ".join(investigation["persistence_dates"]) or "None"
     supporting = len(investigation["supporting_hospitals"])
-    st.markdown(
-        f'<div class="mu-verdict {tone}"><p class="mu-eyebrow">Selected assessment / {selected_date}</p>'
-        f'<h2>{label} · {html.escape(names)}</h2>'
-        f'<p>{html.escape(investigation["explanation"])}</p><code>{query.incident_id}</code></div>',
-        unsafe_allow_html=True,
-    )
-    render_sequence([
-        ("Local anomalies", f"{supporting} flagged sites", f"{names} · score > {ANOMALY_THRESHOLD}"),
-        ("Regional corroboration", quorum, f'{supporting} of {investigation["quorum_required"]} required sites on the same day'),
-        ("Persistence", persistence, f'{len(investigation["persistence_dates"])} of {investigation["persistence_required"]} required days in {investigation["persistence_window"]} calendar days · {persistence_dates}'),
-        ("Human review", label, "A human assesses the signal. No outbreak is confirmed."),
-    ])
-    action_left, action_right = st.columns(2)
-    with action_left:
-        if st.button("Continue to Evidence & Audit", key="incident_to_evidence", type="primary"):
-            request_navigation("Evidence & Audit", selected_date)
-    with action_right:
-        if st.button("Continue to Response Coordination", key="incident_to_response"):
-            request_navigation("Response Coordination", selected_date)
+    with st.container(key="mu_incident_body"):
+        decision, observations = st.columns([1, 1.35])
+        with decision, st.container(key="mu_decision_panel"):
+            st.markdown(
+                f'<div class="mu-verdict {tone}"><p class="mu-eyebrow">Selected assessment / {selected_date}</p>'
+                f'<h2>{label} · {html.escape(names)}</h2>'
+                f'<p>{html.escape(investigation["explanation"])}</p><code>{query.incident_id}</code></div>',
+                unsafe_allow_html=True,
+            )
+            render_sequence([
+                ("Local anomalies", f"{supporting} flagged sites", f"{names} · score > {ANOMALY_THRESHOLD}"),
+                ("Regional corroboration", quorum, f'{supporting} of {investigation["quorum_required"]} required sites on the same day'),
+                ("Persistence", persistence, f'{len(investigation["persistence_dates"])} of {investigation["persistence_required"]} required days in {investigation["persistence_window"]} calendar days · {persistence_dates}'),
+                ("Human review", label, "A human assesses the signal. No outbreak is confirmed."),
+            ])
+        with observations, st.container(key="mu_observations_panel"):
+            panel_heading("Hospital anomaly evidence", "hospital", "Respiratory cases and unitless detector scores")
+            render_score_comparison(investigation["hospitals"])
+            if st.button("Continue to Evidence & Audit", key="incident_to_evidence", type="primary", width="stretch"):
+                request_navigation("Evidence & Audit", selected_date)
+            if st.button("Continue to Response Coordination", key="incident_to_response", width="stretch"):
+                request_navigation("Response Coordination", selected_date)
 
-    render_score_comparison(investigation["hospitals"])
     if investigation["hospitals"]:
         detector_rows = []
         for hospital in investigation["hospitals"]:
@@ -1688,7 +1758,7 @@ def render_incident_center(data: Dict, scenario: str, mode: str = DEFAULT_THEME)
                     ),
                 }
             )
-        with st.expander("Hospital observations, baselines and thresholds", expanded=True):
+        with st.expander("Hospital observations, baselines and thresholds"):
             render_grid(pd.DataFrame(detector_rows), mode)
             st.caption(f'{investigation["indicator"]} · {selected_date} · unavailable values shown as n/a.')
     else:
@@ -1744,70 +1814,76 @@ def render_evidence_audit(data: Dict, scenario: str) -> None:
     )
     selected = next(item for item in assessments if str(item["date"]) == selected_date)
     query = build_evidence_query(selected, scenario=scenario)
-    with st.container(key="mu_proof_actions"):
-        verdict = st.empty()
-        detail = st.empty()
-        verify_col, refresh_col = st.columns([1.45, 1])
-        with refresh_col:
-            refresh = st.button("Refresh evidence lookup")
-        raw = hedera_evidence_for_assessment(selected, scenario, refresh=refresh)
-        provider = _evidence_provider
-        if isinstance(provider, ReadOnlyHederaEvidenceProvider) and provider.can_reverify(query, raw):
-            with verify_col:
-                if st.button("Verify with Hedera Mirror Node (read-only)", type="primary"):
-                    raw = provider.reverify(query)
-        evidence = normalize_evidence(raw, query)
-        state = evidence["state"] if evidence is not None else "missing"
-        meta = EVIDENCE_STATE_META[state]
-        verdict.markdown(
-            f'<div class="mu-verdict mu-proof {meta["tone"]}"><p class="mu-eyebrow">Integrity verdict</p>'
-            f'<h2>{html.escape(meta["label"])}</h2><p>{html.escape(meta["detail"])}</p></div>',
-            unsafe_allow_html=True,
-        )
-        note = evidence["note"] if evidence else (
-            "No exact provider record for this assessment. Publication status cannot be established here."
-        )
-        if note:
-            detail.caption(note)
-
-    provenance = evidence["provenance"] if evidence else None
-    if provenance in PROVENANCE_NOTES:
-        st.caption(f"Provenance: {PROVENANCE_NOTES[provenance]}")
-    if evidence and evidence["is_verified"]:
-        freshness = (
-            evidence["verified_at"] or "not supplied · captured verification only"
-        )
-        st.caption(f"Verification freshness: {freshness}")
-
-    fields = evidence["fields"] if evidence else {}
-    proof_fields = ("topic_id", "sequence_number", "transaction_id", "explorer_url", "mirror_node_url")
-    query_fields = ("assessment_date", "scenario", "incident_id", "payload_hash")
     with st.container(key="mu_ledger"):
-        assessment_panel, anchor_panel = st.columns([1.25, 1])
-        with assessment_panel:
+        verification, identity = st.columns([1.12, 1])
+        with verification, st.container(key="mu_proof_actions"):
+            verdict = st.empty()
+            detail = st.empty()
+            verify_slot = st.empty()
+            refresh = st.button("Refresh evidence lookup")
+            raw = hedera_evidence_for_assessment(selected, scenario, refresh=refresh)
+            provider = _evidence_provider
+            if isinstance(provider, ReadOnlyHederaEvidenceProvider) and provider.can_reverify(query, raw):
+                if verify_slot.button("Verify with Hedera Mirror Node (read-only)", type="primary", width="stretch"):
+                    raw = provider.reverify(query)
+            evidence = normalize_evidence(raw, query)
+            state = evidence["state"] if evidence is not None else "missing"
+            meta = EVIDENCE_STATE_META[state]
+            verdict.markdown(
+                f'<div class="mu-verdict mu-proof {meta["tone"]}">{icon("shield")}'
+                '<p class="mu-eyebrow">Integrity verdict</p>'
+                f'<h2>{html.escape(meta["label"])}</h2><p>{html.escape(meta["detail"])}</p></div>',
+                unsafe_allow_html=True,
+            )
+            note = evidence["note"] if evidence else (
+                "No exact provider record for this assessment. Publication status cannot be established here."
+            )
+            if note:
+                detail.caption(note)
+            provenance = evidence["provenance"] if evidence else None
+            if provenance in PROVENANCE_NOTES:
+                st.caption(f"Provenance: {PROVENANCE_NOTES[provenance]}")
+            if evidence and evidence["is_verified"]:
+                freshness = evidence["verified_at"] or "not supplied · captured verification only"
+                st.caption(f"Verification freshness: {freshness}")
+
+        with identity, st.container(key="mu_identity_panel"):
+            panel_heading("Canonical identity", "shield")
             label, _ = human_status(selected["status"])
             names = ", ".join(HOSPITALS.get(hid, hid) for hid in selected["supporting_hospitals"])
             st.markdown(
-                '<div class="mu-ledger-panel"><h2>Exact query</h2>'
-                f'<p>{html.escape(label)} · {html.escape(names or "No supporting sites")}</p>'
-                f'{evidence_fields_markup(query.to_dict(), query_fields)}</div>', unsafe_allow_html=True,
+                f'<p class="mu-site-context">{html.escape(label)} · {html.escape(names or "No supporting sites")}</p>'
+                f'{evidence_fields_markup(query.to_dict(), ("assessment_date", "scenario"))}', unsafe_allow_html=True,
             )
-        with anchor_panel:
-            st.markdown(
-                '<div class="mu-ledger-panel"><h2>HCS commitment</h2>'
-                f'{evidence_fields_markup(fields, proof_fields)}</div>', unsafe_allow_html=True,
-            )
-    render_sequence([
-        ("Assessment", "Exact identity", "Date, scenario and incident ID select the assessment."),
-        ("Canonical hash", "Payload fingerprint", "The agreed canonical assessment bytes determine the SHA-256 digest."),
-        ("HCS commitment", "Consensus record", "The topic, sequence and transaction locate the public commitment when supplied."),
-        ("Independent check", meta["label"], "A read-only Mirror Node check can authenticate the record. It cannot confirm an outbreak."),
-    ])
+            st.caption("Incident ID")
+            st.code(query.incident_id, language=None, wrap_lines=True)
+            st.caption("Canonical payload hash · SHA-256")
+            st.code(query.payload_hash, language=None, wrap_lines=True)
+
+    fields = evidence["fields"] if evidence else {}
+    proof_fields = ("topic_id", "sequence_number", "transaction_id", "consensus_timestamp", "explorer_url", "mirror_node_url")
+    with st.container(key="mu_proof_body"):
+        commitment, pathway = st.columns([1, 1.12])
+        with commitment, st.container(key="mu_commitment_panel"):
+            panel_heading("HCS commitment", "network", "Public network coordinates, when supplied")
+            st.markdown(evidence_fields_markup(fields, proof_fields), unsafe_allow_html=True)
+        with pathway, st.container(key="mu_proof_path"):
+            panel_heading("Verification pathway", "pulse")
+            render_sequence([
+                ("Assessment", "Exact identity", "Date, scenario and incident ID select the assessment."),
+                ("Canonical hash", "Payload fingerprint", "The canonical assessment bytes determine the SHA-256 digest."),
+                ("HCS commitment", "Consensus record", "Topic, sequence and transaction identify the public commitment."),
+                ("Independent check", meta["label"], "Mirror Node verification checks integrity, not clinical status."),
+            ])
     with st.expander("Technical metadata"):
         st.markdown(
             evidence_fields_markup(fields, tuple(key for key in EVIDENCE_PUBLIC_FIELDS if key not in proof_fields)),
             unsafe_allow_html=True,
         )
+        for key in ("topic_id", "transaction_id", "sequence_number", "consensus_timestamp"):
+            if key in fields:
+                st.caption(EVIDENCE_FIELD_LABELS[key])
+                st.code(fields[key], language=None, wrap_lines=True)
     st.caption(
         f"Contract {EVIDENCE_CONTRACT_STATUS}. Verification is independent "
         "and read-only."
@@ -1835,49 +1911,45 @@ def render_response_coordination(data: Dict, scenario: str) -> None:
         if selected_date:
             investigation = incident_investigation(data, selected_date)
 
-    if investigation is not None:
-        label, tone = human_status(investigation["status"])
-        names = ", ".join(investigation["supporting_names"]) or "none"
-        query = build_evidence_query(
-            investigation["assessment"], scenario=scenario
-        )
-        st.markdown(
-            f'<div class="mu-verdict {tone}"><p class="mu-eyebrow">Consultation / Simulation only</p>'
-            f'<h2>{label} · {html.escape(names)}</h2>'
-            f'<p>Selected assessment: <time>{selected_date}</time></p>'
-            f'<code>{html.escape(query.incident_id)}</code></div>',
-            unsafe_allow_html=True,
-        )
-    else:
-        st.markdown(
-            '<div class="mu-note">No flagged assessment is available in this '
-            "scenario, so no incident is awaiting response coordination.</div>",
-            unsafe_allow_html=True,
-        )
+    with st.container(key="mu_response_body"):
+        briefing, controls = st.columns([1, 1.12])
+        if investigation is not None:
+            with briefing, st.container(key="mu_briefing_panel"):
+                panel_heading("Consultation brief", "network", "Simulation only")
+                label, tone = human_status(investigation["status"])
+                names = ", ".join(investigation["supporting_names"]) or "None"
+                query = build_evidence_query(investigation["assessment"], scenario=scenario)
+                st.markdown(
+                    f'<div class="mu-verdict {tone}"><p class="mu-eyebrow">Selected assessment</p>'
+                    f'<h2>{label} · {html.escape(names)}</h2><p><time>{selected_date}</time></p>'
+                    f'<code>{html.escape(query.incident_id)}</code>'
+                    f'<p>{html.escape(investigation["explanation"])}</p></div>',
+                    unsafe_allow_html=True,
+                )
+                if st.button("Back to Evidence & Audit", key="response_to_evidence"):
+                    request_navigation("Evidence & Audit", selected_date)
+        else:
+            briefing.info("No flagged assessment is available in this scenario.")
 
-    render_sequence([
-        ("Local validation", "Site consultation", "Review the local counts and reporting context."),
-        ("Network review", "Cross-site consultation", "Compare same-day signals and persistence."),
-        ("Decision boundary", "Human decision", "The demonstration neither authorizes nor initiates a response."),
-    ])
-    with st.container(key="mu_consultation"):
-        st.markdown('<h2 class="mu-section">Simulated acknowledgements</h2>', unsafe_allow_html=True)
-        local_col, network_col = st.columns(2)
-        with local_col:
+        with controls, st.container(key="mu_consultation"):
+            panel_heading("Simulated acknowledgements", "shield", "No operational or clinical action")
             local = st.checkbox("Simulated local acknowledgement", value=False)
-        with network_col:
             network = st.checkbox("Simulated cross-hospital acknowledgement", value=False)
-    state = response_simulation_state(local, network)
-    st.markdown(
-        f'<div class="mu-verdict info"><p class="mu-eyebrow">Simulation state</p><h2>{state}</h2>'
-        "<p>Display only. No authorization, clinical instruction, dispatch, resource transfer or on-chain record.</p></div>",
-        unsafe_allow_html=True,
-    )
-
-    if investigation is not None and st.button(
-        "Back to Evidence & Audit", key="response_to_evidence"
-    ):
-        request_navigation("Evidence & Audit", selected_date)
+            state = response_simulation_state(local, network)
+            st.markdown(
+                f'<div class="mu-verdict info"><p class="mu-eyebrow">Simulation state</p><h2>{state}</h2>'
+                "<p>No authorization, clinical instruction, dispatch, resource transfer or on-chain record.</p></div>",
+                unsafe_allow_html=True,
+            )
+    with st.container(key="mu_response_path"):
+        panel_heading("Human consultation pathway", "pulse")
+        render_sequence([
+            ("Local validation", "Acknowledged in demo" if local else "Awaiting acknowledgement",
+             "Review the local counts and reporting context."),
+            ("Network review", "Acknowledged in demo" if network else "Awaiting acknowledgement",
+             "Compare same-day signals and persistence."),
+            ("Decision boundary", "Human authorization only", "The demonstration does not authorize or initiate a response."),
+        ])
 
 
 def main() -> None:
@@ -1892,16 +1964,13 @@ def main() -> None:
     apply_pending_navigation()
     ensure_default_evidence_provider(st.session_state)
 
-    section, scenario = render_sidebar()
-    mode = st.session_state["mu_theme"]
+    section = render_sidebar()
+    scenario, mode, data, summary = render_workspace(section)
     st.html(stylesheet(mode))
     if st.session_state.get("mu_last_scenario") != scenario:
         st.session_state["mu_last_scenario"] = scenario
         # A new scenario must never inherit a stale incident date.
         st.session_state["mu_selected_date"] = None
-    data = load_scenario(scenario)
-    summary = summarize(data)
-    render_header(section, scenario, summary)
 
     if not data.get("available"):
         st.warning(
