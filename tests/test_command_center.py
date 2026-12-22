@@ -371,7 +371,7 @@ class TestPremiumVisualSystem(unittest.TestCase):
         self.assertIn('[data-testid="stWidgetLabel"] p', css)
         self.assertIn('[data-testid="stCheckbox"] label', css)
         self.assertIn(":focus-visible", css)
-        self.assertIn(".mu-workflow { grid-template-columns: 1fr; }", css)
+        self.assertIn(".mu-sequence", css)
 
     def test_chart_themes_change_presentation_without_changing_data(self):
         data = compute_scenario("regional_outbreak")
@@ -413,9 +413,9 @@ class TestPremiumVisualSystem(unittest.TestCase):
             self.assertFalse(app.checkbox[1].value)
             self.assertEqual(app.selectbox(key="mu_scenario").value, "regional_outbreak")
             app.radio(key="mu_section").set_value("Hospital Network").run()
-            next(box for box in app.selectbox if box.label == "Select hospital").set_value("HOSP_SOU").run()
+            app.radio(key="mu_hospital").set_value("HOSP_SOU").run()
             app.radio(key="mu_theme").set_value("Light").run()
-            self.assertEqual(next(box.value for box in app.selectbox if box.label == "Select hospital"), "HOSP_SOU")
+            self.assertEqual(app.radio(key="mu_hospital").value, "HOSP_SOU")
             self.assertFalse(app.exception)
             verify.assert_not_called()
 
@@ -491,7 +491,7 @@ class TestCrossHospitalOverview(unittest.TestCase):
         app.query_params["scenario"] = "normal"
         with mock.patch("demo.evidence_adapter.reverify_public_proof") as verify:
             app.run()
-            self.assertFalse(app.button)
+            self.assertNotIn("overview_to_incident", [button.key for button in app.button])
             self.assertTrue(any("No active signal" in block.value for block in app.markdown))
             for scenario, explanation in (
                 ("reporting_error", "Same-day corroboration: not met"),
@@ -507,6 +507,24 @@ class TestCrossHospitalOverview(unittest.TestCase):
                     self.assertEqual(app.radio(key="mu_section").value, "Incident Center")
                     self.assertEqual(app.selectbox(key="mu_selected_date").value, priority["date"])
                     app.radio(key="mu_section").set_value("Overview").run()
+            self.assertFalse(app.exception)
+            verify.assert_not_called()
+
+    def test_jury_walkthrough_preserves_exact_anchor_without_implicit_verification(self):
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"))
+        with mock.patch("demo.evidence_adapter.reverify_public_proof") as verify:
+            app.run()
+            app.button(key="mu_jury_open").click().run()
+            self.assertEqual(app.selectbox(key="mu_scenario").value, "normal")
+            app.selectbox(key="mu_jury_stop").set_value(3).run()
+            app.button(key="mu_jury_open").click().run()
+            self.assertEqual(app.radio(key="mu_section").value, "Incident Center")
+            self.assertEqual(app.selectbox(key="mu_selected_date").value, "2024-03-18")
+            app.button(key="incident_to_evidence").click().run()
+            self.assertEqual(app.selectbox(key="mu_selected_date").value, "2024-03-18")
+            self.assertTrue(any("Evidence pending" in block.value for block in app.markdown))
+            app.selectbox(key="mu_selected_date").set_value("2024-03-26").run()
+            self.assertFalse(any("Verify with Hedera Mirror Node" in button.label for button in app.button))
             self.assertFalse(app.exception)
             verify.assert_not_called()
 
