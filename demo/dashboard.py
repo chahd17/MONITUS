@@ -34,6 +34,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from ai_service.anomaly_detector import AnomalyDetector
 from ai_service.regional_detector import RegionalDetector
 from ai_service.alert_verifier import AlertVerifier
+from demo.historical_replay import render_historical_replay
 from demo.theme import (
     DEFAULT_THEME, GREEN, HEDERA, THEMES, icon, local_image_data_uri, stylesheet,
 )
@@ -1190,6 +1191,7 @@ def apply_pending_navigation() -> None:
     requested_section = st.session_state.pop("mu_requested_section", None)
     if requested_section in SECTIONS:
         st.session_state["mu_section"] = requested_section
+        st.session_state["mu_historical_replay"] = False
 
 
 def request_navigation(
@@ -1275,6 +1277,13 @@ def render_sidebar() -> str:
     )
     section = st.sidebar.radio("Workspace", SECTIONS, key="mu_section")
     render_jury_walkthrough()
+    if st.sidebar.button(
+        "Historical public aggregate replay",
+        key="mu_open_historical_replay",
+        width="stretch",
+    ):
+        st.session_state["mu_historical_replay"] = True
+        st.rerun()
     st.sidebar.markdown(
         '<div class="mu-rail-note"><strong>Research prototype</strong>'
         '<span>Statistical signals for human review</span></div>', unsafe_allow_html=True,
@@ -1971,6 +1980,17 @@ def main() -> None:
         st.session_state["mu_last_scenario"] = scenario
         # A new scenario must never inherit a stale incident date.
         st.session_state["mu_selected_date"] = None
+
+    if st.session_state.get("mu_historical_replay"):
+        st.caption(
+            "Historical public aggregate data (NYC DOHMH) · Residential geographical areas "
+            "(mod_zcta), not hospitals · Separate from synthetic scenarios and Hedera evidence."
+        )
+        if st.button("Return to synthetic command center", key="mu_close_historical_replay"):
+            st.session_state["mu_historical_replay"] = False
+            st.rerun()
+        render_historical_replay()
+        return
 
     if not data.get("available"):
         st.warning(

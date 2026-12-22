@@ -558,6 +558,24 @@ class TestCrossHospitalOverview(unittest.TestCase):
         )
         self.assertTrue(all(item["tone"] == "ok" for item in status.values()))
 
+    def test_historical_replay_entry_point_is_isolated_from_synthetic_scenarios(self):
+        from demo import dashboard
+        from demo.historical_replay import render_historical_replay
+
+        self.assertIs(dashboard.render_historical_replay, render_historical_replay)
+        app = AppTest.from_file(str(CONFIG_PATH.parent.parent / "demo/dashboard.py"), default_timeout=20)
+        app.run()
+        self.assertEqual(app.radio(key="mu_section").value, "Overview")
+        app.button(key="mu_open_historical_replay").click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("Historical Replay" in block.value for block in app.subheader))
+        self.assertTrue(any("Residential geographical areas" in block.value for block in app.caption))
+        self.assertFalse(any("Verify with Hedera Mirror Node" in button.label for button in app.button))
+        app.button(key="mu_close_historical_replay").click().run()
+        self.assertEqual(app.radio(key="mu_section").value, "Overview")
+        self.assertEqual(app.selectbox(key="mu_scenario").value, "regional_outbreak")
+        self.assertFalse(app.exception)
+
 
 if __name__ == "__main__":
     unittest.main()
